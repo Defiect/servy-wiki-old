@@ -1,3 +1,6 @@
+
+## Running an Executable as a Service
+
 1. Open **Servy** as administrator.
 2. Fill in the service details:
    - **Service Name** – required
@@ -13,5 +16,9 @@
    - **Recovery Action** – optional (Restart Service, Restart Process, Restart Computer, None)
    - **Max Restart Attempts** – optional (default: 3)
 3. Click **Install** to register the service.
-4. Start/stop the service from Servy, `services.msc`, or any service manager.
+4. Start/Stop/Restart the service from Servy, `services.msc`, or any service manager.
 
+## Managing Services
+- **Start/Stop/Restart** the service from the UI or Windows Services tool.
+- **Install/Uninstall** the service from the UI
+- Real-time monitoring of status and logs.
