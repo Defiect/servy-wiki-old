@@ -1,5 +1,3 @@
-# Servy Architecture Documentation
-
 ## Table of Contents
 - [Overview](#overview)
 - [Project Structure](#project-structure)
