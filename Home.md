@@ -9,5 +9,3 @@ It supports Windows 7 SP1 through Windows 11 and Windows Server, and is designed
 - Set a custom working directory
 - Built-in health checks and automatic recovery
 - Modern UI with real-time monitoring
-
-[Installation Guide](Installation-Guide) • [Usage](Usage) • [Architecture](Architecture) • [FAQ](FAQ) • [Troubleshooting](Troubleshooting)
