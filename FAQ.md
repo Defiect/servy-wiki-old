@@ -1,5 +1,3 @@
-# FAQ
-
 **Q:** Why do I need admin privileges?  
 **A:** Creating and controlling Windows services requires elevated permissions.
 
