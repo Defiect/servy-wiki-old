@@ -42,7 +42,7 @@ The system follows a layered architecture pattern:
 ├─────────────────────────────────────┤
 │          Service Layer              │
 │       (Servy.Service.exe)           │
-├─────────────────────────────────────┤
+└─────────────────────────────────────┘
 ```
 
 ## Project Details
