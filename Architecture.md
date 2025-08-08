@@ -193,18 +193,15 @@ classDiagram
 Shared library containing common functionality used across all projects.
 
 **Key Responsibilities:**
-- Provide shared data models and configurations
 - Implement common utilities and helper classes
 - Define interfaces and contracts
-- Handle serialization/deserialization of service configurations
-- Provide logging and error handling utilities
 
 **Core Components:**
-- `ServiceConfig` - Configuration data model
-- `Logger` - Centralized logging functionality
-- `FileRotator` - Log file rotation management
-- `ProcessHelper` - Process management utilities
-- `ConfigurationManager` - Configuration persistence
+- `ServiceManager` - Provides methods to install, uninstall, start, stop, restart, and update Windows services.
+- `ServiceControllerWrapper` - Defines an abstraction for controlling and monitoring the status of a Windows service.
+- `WindowsServiceApi` - Provides an abstraction for invoking native Windows Service API functions.
+- `Win32ErrorProvider` - Provides access to the last Win32 error code.
+- `RotatingStreamWriter` - Writes text to a file with automatic log rotation based on file size.
 
 #### Class Diagram - Servy.Core (Core Library)
 ```mermaid
@@ -377,7 +374,6 @@ Windows Service executable that wraps and manages target processes.
 **Service Lifecycle:**
 1. **OnStart** - Load configuration and start target process
 2. **OnStop** - Gracefully terminate target process
-4. **OnShutdown** - Handle system shutdown
 
 #### Class Diagram - Servy.Service (Windows Service)
 ```mermaid
@@ -736,7 +732,7 @@ sequenceDiagram
 
 ### System Requirements
 - **Operating System**: Windows 7 SP1 / 8 / 10 / 11 (x64) / Windows Server
-- **Runtime**: .NET 8.0 / .NET Framework 4.8 Runtime
+- **Runtime**: .NET 8.0 / .NET Framework 4.8
 - **Privileges**: Administrator privileges (required for service installation)
 
 ## Contributing
