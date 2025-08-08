@@ -681,6 +681,7 @@ The Servy architecture implements several well-established design patterns:
 
 | Pattern | Usage | Location |
 |---------|-------|----------|
+| Model-View-ViewModel (MVVM) | Separates the UI (View) from the business logic (Model) using a ViewModel. This pattern is extensively used in the Servy UI project for data binding and command handling. | `Servy/ViewModels`, `Servy/Models`, `Servy/MainWindow.xaml` |
 | Factory Method | Used for creating instances of `IServiceControllerWrapper`, `IProcessWrapper`, `IStreamWriter`, and `ITimer`. This decouples the client code from the concrete implementations of these interfaces. | `Servy.Core/Services/ServiceManager.cs`, `Servy.Service/ProcessManagement/ProcessFactory.cs`, `Servy.Service/StreamWriters/StreamWriterFactory.cs`, `Servy.Service/Timers/TimerFactory.cs` |
 | Adapter | `ServiceControllerWrapper` adapts `System.ServiceProcess.ServiceController` to the `IServiceControllerWrapper` interface. `RotatingStreamWriterAdapter` adapts `Servy.Core.IO.RotatingStreamWriter` to `IStreamWriter`. `TimerAdapter` adapts `System.Timers.Timer` to `ITimer`. | `Servy.Core/Services/ServiceControllerWrapper.cs`, `Servy.Service/StreamWriters/RotatingStreamWriterAdapter.cs`, `Servy.Service/Timers/TimerAdapter.cs` |
 | Singleton | The `StartOptionsParser` is a static class, effectively providing a single point of access for parsing command-line arguments. | `Servy.Service/CommandLine/StartOptionsParser.cs` |
