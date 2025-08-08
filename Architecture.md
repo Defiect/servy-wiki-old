@@ -1,20 +1,747 @@
-# Architecture
+# Servy Architecture Documentation
 
-Servy is composed of three main executables:
+## Table of Contents
+- [Overview](#overview)
+- [Project Structure](#project-structure)
+- [Architecture Layers](#architecture-layers)
+- [Project Details](#project-details)
+  - [Servy (Main Application)](#servy-main-application)
+  - [Servy.Core (Core Library)](#servycore-core-library)
+  - [Servy.Service (Windows Service)](#servyservice-windows-service)
+  - [Servy.Restarter (Restart Manager)](#servyrestarter-restart-manager)
+- [Design Patterns](#design-patterns)
+- [Integration Flow](#integration-flow)
+- [Technology Stack](#technology-stack)
 
-## Servy.exe
-- WPF frontend using MVVM.
-- Manages service configuration and user interaction.
+## Overview
 
-## Servy.Service.exe
-- Windows Service process.
-- Runs the target executable, monitors health, applies recovery actions.
+Servy is a Windows application that allows you to run any executable as a Windows service using a simple graphical interface. It provides a reliable and compatible solution for automating app startup, monitoring, and background execution across Windows 7 SP1 to Windows 11 and Windows Server.
 
-## Servy.Restarter.exe
-- Small helper utility.
-- Restarts a Windows service when triggered by Servy.Service.
+The solution is designed as a fully managed, open-source alternative to NSSM, built entirely in C# for simplicity, transparency, and ease of integration.
 
-These components work together to provide:
-- Service lifecycle management
-- Health monitoring
-- Automatic recovery (process restart, service restart, or full system reboot)
+## Project Structure
+
+The Servy solution consists of four main projects:
+
+| Project | Type | Description |
+|---------|------|-------------|
+| **Servy** | WPF Application | Main user interface for service configuration and management |
+| **Servy.Core** | Class Library | Shared functionality, utilities, and data models |
+| **Servy.Service** | Console Application | Windows Service executable that wraps target processes |
+| **Servy.Restarter** | Console Application | Service restart utility |
+
+## Architecture Layers
+
+The system follows a layered architecture pattern:
+
+```
+┌─────────────────────────────────────┐
+│        Presentation Layer           │
+│         (Servy WPF App)             │
+├─────────────────────────────────────┤
+│        Business Logic Layer         │
+│          (Servy.Core)               │
+├─────────────────────────────────────┤
+│          Service Layer              │
+│       (Servy.Service.exe)           │
+├─────────────────────────────────────┤
+```
+
+## Project Details
+
+### Servy (Main Application)
+
+The main WPF application provides the user interface for creating and managing Windows services. The application is built using the MVVM (Model-View-ViewModel) design pattern to ensure clean separation of concerns and maintainable code architecture.
+
+**Key Responsibilities:**
+- Provide user-friendly WPF interface for service configuration
+- Handle user input validation
+- Communicate with Windows Service Control Manager
+- Manage service installation, uninstallation, and configuration
+- Handle UAC elevation requests
+
+**Key Features:**
+- Service name & description configuration
+- Startup type selection (Automatic, Manual, Disabled)
+- Process priority settings (Idle to Real Time)
+- Custom working directory and parameters
+- Output redirection with log rotation
+- Health checks and automatic service recovery
+- Monitor and manage services in real-time
+- Admin privilege management
+
+#### Class Diagram - Servy (Main Application)
+```mermaid
+classDiagram
+  direction LR
+
+  class App {
+    +OnStartup(e: StartupEventArgs)
+    -KillServyServiceIfRunning()
+    -CopyEmbeddedResource(fileName: string)
+    -GetEmbeddedResourceLastWriteTime(assembly: Assembly): DateTime
+  }
+
+  class MainWindow {
+    +MainWindow()
+  }
+
+  class ServiceConfiguration {
+    +Name: string
+    +Description: string
+    +ExecutablePath: string
+    +StartupDirectory: string
+    +Parameters: string
+    +StartupType: ServiceStartType
+    +Priority: ProcessPriority
+    +StdoutPath: string
+    +StderrPath: string
+    +EnableRotation: bool
+    +RotationSize: string
+    +EnableHealthMonitoring: bool
+    +HeartbeatInterval: string
+    +MaxFailedChecks: string
+    +RecoveryAction: RecoveryAction
+    +MaxRestartAttempts: string
+  }
+
+  class IFileDialogService {
+    <<interface>>
+    +OpenExecutable(): string
+    +OpenFolder(): string
+    +SaveFile(title: string): string
+  }
+
+  class DesignTimeFileDialogService {
+    +OpenExecutable(): string
+    +OpenFolder(): string
+    +SaveFile(title: string): string
+  }
+
+  class FileDialogService {
+    +OpenExecutable(): string
+    +OpenFolder(): string
+    +SaveFile(title: string): string
+  }
+
+  class IMessageBoxService {
+    <<interface>>
+    +ShowInfo(message: string, caption: string)
+    +ShowWarning(message: string, caption: string)
+    +ShowError(message: string, caption: string)
+  }
+
+  class MessageBoxService {
+    +ShowInfo(message: string, caption: string)
+    +ShowWarning(message: string, caption: string)
+    +ShowError(message: string, caption: string)
+  }
+
+  class IServiceCommands {
+    <<interface>>
+    +InstallService(...)
+    +UninstallService(serviceName: string)
+    +StartService(serviceName: string)
+    +StopService(serviceName: string)
+    +RestartService(serviceName: string)
+  }
+
+  class ServiceCommands {
+    -IServiceManager _serviceManager
+    -IMessageBoxService _messageBoxService
+    +ServiceCommands(serviceManager: IServiceManager, messageBoxService: IMessageBoxService)
+    +InstallService(...)
+    +UninstallService(serviceName: string)
+    +StartService(serviceName: string)
+    +StopService(serviceName: string)
+    +RestartService(serviceName: string)
+  }
+
+  class MainViewModel {
+    +MainViewModel(fileDialogService: IFileDialogService, serviceCommands: IServiceCommands)
+  }
+
+  App ..> Servy.Service : uses
+  MainWindow ..> MainViewModel : uses
+  MainWindow ..> FileDialogService : uses
+  MainWindow ..> ServiceCommands : uses
+  MainWindow ..> Servy.Core.Services.ServiceManager : uses
+  MainWindow ..> Servy.Core.Services.ServiceControllerWrapper : uses
+  MainWindow ..> Servy.Core.Services.WindowsServiceApi : uses
+  MainWindow ..> Servy.Core.Services.Win32ErrorProvider : uses
+
+  ServiceConfiguration ..> Servy.Core.Enums.ServiceStartType : uses
+  ServiceConfiguration ..> Servy.Core.Enums.ProcessPriority : uses
+  ServiceConfiguration ..> Servy.Core.Enums.RecoveryAction : uses
+
+  IFileDialogService <|-- DesignTimeFileDialogService
+  IFileDialogService <|-- FileDialogService
+  IMessageBoxService <|-- MessageBoxService
+  IServiceCommands <|-- ServiceCommands
+
+  ServiceCommands ..> Servy.Core.Interfaces.IServiceManager : uses
+  ServiceCommands ..> IMessageBoxService : uses
+  ServiceCommands ..> Servy.Core.Helpers.Helper : uses
+  ServiceCommands ..> Servy.Core.Enums.ServiceStartType : uses
+  ServiceCommands ..> Servy.Core.Enums.ProcessPriority : uses
+  ServiceCommands ..> Servy.Core.Enums.RecoveryAction : uses
+
+  MainViewModel ..> IFileDialogService : uses
+  MainViewModel ..> IServiceCommands : uses
+```
+
+### Servy.Core (Core Library)
+
+Shared library containing common functionality used across all projects.
+
+**Key Responsibilities:**
+- Provide shared data models and configurations
+- Implement common utilities and helper classes
+- Define interfaces and contracts
+- Handle serialization/deserialization of service configurations
+- Provide logging and error handling utilities
+
+**Core Components:**
+- `ServiceConfig` - Configuration data model
+- `Logger` - Centralized logging functionality
+- `FileRotator` - Log file rotation management
+- `ProcessHelper` - Process management utilities
+- `ConfigurationManager` - Configuration persistence
+
+#### Class Diagram - Servy.Core (Core Library)
+```mermaid
+classDiagram
+  direction LR
+
+  class ProcessPriority {
+    <<enum>>
+    Idle
+    BelowNormal
+    Normal
+    AboveNormal
+    High
+    RealTime
+  }
+
+  class RecoveryAction {
+    <<enum>>
+    None
+    RestartService
+    RestartProcess
+    RestartComputer
+  }
+
+  class ServiceStartType {
+    <<enum>>
+    Automatic
+    Manual
+    Disabled
+  }
+
+  class Helper {
+    +IsValidPath(path: string): bool
+    +CreateParentDirectory(path: string): bool
+    +Quote(input: string): string
+  }
+
+  class RotatingStreamWriter {
+    -FileInfo _file
+    -StreamWriter _writer
+    -long _rotationSize
+    -object _lock
+    +RotatingStreamWriter(path: string, rotationSizeInBytes: long)
+    -CreateWriter(): StreamWriter
+    +WriteLine(line: string)
+    -GenerateUniqueFileName(basePath: string): string
+    -Rotate()
+    +Dispose()
+  }
+
+  class IServiceControllerWrapper {
+    <<interface>>
+    +Status: ServiceControllerStatus
+    +Start()
+    +Stop()
+    +Refresh()
+    +WaitForStatus(desiredStatus: ServiceControllerStatus, timeout: TimeSpan)
+    +Dispose()
+  }
+
+  class IServiceManager {
+    <<interface>>
+    +InstallService(...)
+    +UninstallService(serviceName: string): bool
+    +StartService(serviceName: string): bool
+    +StopService(serviceName: string): bool
+    +RestartService(serviceName: string): bool
+  }
+
+  class IWin32ErrorProvider {
+    <<interface>>
+    +GetLastWin32Error(): int
+  }
+
+  class IWindowsServiceApi {
+    <<interface>>
+    +OpenSCManager(...): IntPtr
+    +CreateService(...): IntPtr
+    +OpenService(...): IntPtr
+    +DeleteService(...): bool
+    +CloseServiceHandle(...): bool
+    +ControlService(...): bool
+    +ChangeServiceConfig(...): bool
+    +ChangeServiceConfig2(...): bool
+  }
+
+  class NativeMethods {
+    <<static>>
+    +SERVICE_DESCRIPTION
+    +SC_MANAGER_ALL_ACCESS: int
+    +SERVICE_ALL_ACCESS: int
+    +SERVICE_QUERY_STATUS: int
+    +SERVICE_DEMAND_START: int
+    +SERVICE_NO_CHANGE: uint
+    +SERVICE_CONTROL_STOP: int
+    +SERVICE_STATUS
+    +OpenSCManager(...): IntPtr
+    +CreateService(...): IntPtr
+    +OpenService(...): IntPtr
+    +DeleteService(...): bool
+    +CloseServiceHandle(...): bool
+    +ControlService(...): bool
+    +ChangeServiceConfig(...): bool
+    +ChangeServiceConfig2(...): bool
+  }
+
+  class ServiceControllerWrapper {
+    -ServiceController _controller
+    +ServiceControllerWrapper(serviceName: string)
+    +Status: ServiceControllerStatus
+    +Start()
+    +Stop()
+    +Refresh()
+    +WaitForStatus(desiredStatus: ServiceControllerStatus, timeout: TimeSpan)
+    +Dispose()
+  }
+
+  class ServiceManager {
+    -Func<string, IServiceControllerWrapper> _controllerFactory
+    -IWindowsServiceApi _windowsServiceApi
+    -IWin32ErrorProvider _win32ErrorProvider
+    +ServiceManager(controllerFactory: Func<string, IServiceControllerWrapper>, windowsServiceApi: IWindowsServiceApi, win32ErrorProvider: IWin32ErrorProvider)
+    +UpdateServiceConfig(...): bool
+    +SetServiceDescription(serviceHandle: IntPtr, description: string)
+    +InstallService(...): bool
+    +UninstallService(serviceName: string): bool
+    +StartService(serviceName: string): bool
+    +StopService(serviceName: string): bool
+    +RestartService(serviceName: string): bool
+  }
+
+  class Win32ErrorProvider {
+    +GetLastWin32Error(): int
+  }
+
+  IServiceControllerWrapper <|-- ServiceControllerWrapper
+  IServiceManager <|-- ServiceManager
+  IWin32ErrorProvider <|-- Win32ErrorProvider
+  IWindowsServiceApi <|-- NativeMethods
+
+  ServiceManager --> IServiceControllerWrapper : uses
+  ServiceManager --> IWindowsServiceApi : uses
+  ServiceManager --> IWin32ErrorProvider : uses
+  ServiceManager --> Helper : uses
+  ServiceManager --> ProcessPriority : uses
+  ServiceManager --> RecoveryAction : uses
+  ServiceManager --> ServiceStartType : uses
+  ServiceControllerWrapper --> ServiceController : uses
+  RotatingStreamWriter --> Helper : uses
+
+  NativeMethods ..> SERVICE_DESCRIPTION
+  NativeMethods ..> SERVICE_STATUS
+
+  ServiceManager ..> NativeMethods : uses
+```
+
+### Servy.Service (Windows Service)
+
+Windows Service executable that wraps and manages target processes.
+
+**Key Responsibilities:**
+- Act as Windows Service host
+- Launch and manage target executables
+- Handle process monitoring and restart logic
+- Redirect stdout/stderr with rotation
+- Apply process priority and working directory settings
+- Health checks and automatic service recovery
+- Handle service lifecycle operations
+
+**Service Lifecycle:**
+1. **OnStart** - Load configuration and start target process
+2. **OnStop** - Gracefully terminate target process
+4. **OnShutdown** - Handle system shutdown
+
+#### Class Diagram - Servy.Service (Windows Service)
+```mermaid
+classDiagram
+  direction LR
+
+  class ICommandLineProvider {
+    <<interface>>
+    +GetArgs(): string[]
+  }
+
+  class CommandLineProvider {
+    +GetArgs(): string[]
+  }
+
+  class StartOptionsParser {
+    <<static>>
+    +Parse(fullArgs: string[]): StartOptions
+  }
+
+  class ILogger {
+    <<interface>>
+    +Info(message: string)
+    +Warning(message: string)
+    +Error(message: string, ex: Exception)
+  }
+
+  class EventLogLogger {
+    -EventLog _eventLog
+    +EventLogLogger(source: string)
+    +Info(message: string)
+    +Warning(message: string)
+    +Error(message: string, ex: Exception)
+  }
+
+  class NativeMethods {
+    <<static>>
+    +CreateJobObject(lpJobAttributes: IntPtr, lpName: string): IntPtr
+    +SetInformationJobObject(hJob: IntPtr, infoClass: JOBOBJECTINFOCLASS, lpJobObjectInfo: IntPtr, cbJobObjectInfoLength: uint): bool
+    +AssignProcessToJobObject(hJob: IntPtr, hProcess: IntPtr): bool
+    +CloseHandle(hObject: IntPtr): bool
+    +JOBOBJECTINFOCLASS
+    +LimitFlags
+    +JOBOBJECT_EXTENDED_LIMIT_INFORMATION
+    +JOBOBJECT_BASIC_LIMIT_INFORMATION
+    +IO_COUNTERS
+  }
+
+  class IProcessFactory {
+    <<interface>>
+    +Create(startInfo: ProcessStartInfo): IProcessWrapper
+  }
+
+  class IProcessWrapper {
+    <<interface>>
+    +ProcessHandle: IntPtr
+    +OutputDataReceived: event
+    +ErrorDataReceived: event
+    +Exited: event
+    +Id: int
+    +HasExited: bool
+    +Handle: IntPtr
+    +ExitCode: int
+    +EnableRaisingEvents: bool
+    +Start()
+    +Kill()
+    +WaitForExit(milliseconds: int): bool
+    +WaitForExit()
+    +CloseMainWindow(): bool
+    +MainWindowHandle: IntPtr
+    +PriorityClass: ProcessPriorityClass
+    +BeginOutputReadLine()
+    +BeginErrorReadLine()
+    +Dispose()
+  }
+
+  class ProcessFactory {
+    +Create(startInfo: ProcessStartInfo): IProcessWrapper
+  }
+
+  class ProcessWrapper {
+    -Process _process
+    +ProcessHandle: IntPtr
+    +ProcessWrapper(psi: ProcessStartInfo)
+    +OutputDataReceived: event
+    +ErrorDataReceived: event
+    +Exited: event
+    +Id: int
+    +HasExited: bool
+    +Handle: IntPtr
+    +ExitCode: int
+    +MainWindowHandle: IntPtr
+    +EnableRaisingEvents: bool
+    +PriorityClass: ProcessPriorityClass
+    +Start()
+    +Kill()
+    +WaitForExit(milliseconds: int): bool
+    +WaitForExit()
+    +CloseMainWindow(): bool
+    +BeginOutputReadLine()
+    +BeginErrorReadLine()
+    +Dispose()
+  }
+
+  class IServiceHelper {
+    <<interface>>
+    +GetServyServiceExecutablePath(): string
+    +GetServyRestarterExecutablePath(): string
+  }
+
+  class ServiceHelper {
+    +GetServyServiceExecutablePath(): string
+    +GetServyRestarterExecutablePath(): string
+  }
+
+  class StartOptions {
+    +ExecutablePath: string
+    +ExecutableArgs: string
+    +WorkingDirectory: string
+    +Priority: ProcessPriorityClass
+    +StdOutPath: string
+    +StdErrPath: string
+    +RotationSizeInBytes: int
+    +HeartbeatInterval: int
+    +MaxFailedChecks: int
+    +RecoveryAction: RecoveryAction
+    +ServiceName: string
+    +MaxRestartAttempts: int
+  }
+
+  class IStreamWriter {
+    <<interface>>
+    +WriteLine(line: string)
+  }
+
+  class IStreamWriterFactory {
+    <<interface>>
+    +Create(path: string, rotationSizeInBytes: long): IStreamWriter
+  }
+
+  class RotatingStreamWriterAdapter {
+    -RotatingStreamWriter _writer
+    +RotatingStreamWriterAdapter(path: string, rotationSizeInBytes: long)
+    +WriteLine(line: string)
+  }
+
+  class StreamWriterFactory {
+    +Create(path: string, rotationSizeInBytes: long): IStreamWriter
+  }
+
+  class ITimer {
+    <<interface>>
+    +Elapsed: event
+    +Interval: double
+    +AutoReset: bool
+    +Enabled: bool
+    +Start()
+    +Stop()
+    +Dispose()
+  }
+
+  class ITimerFactory {
+    <<interface>>
+    +Create(): ITimer
+  }
+
+  class TimerAdapter {
+    -Timer _timer
+    +TimerAdapter()
+    +Elapsed: event
+    +Interval: double
+    +AutoReset: bool
+    +Enabled: bool
+    +Start()
+    +Stop()
+    +Dispose()
+  }
+
+  class TimerFactory {
+    +Create(): ITimer
+  }
+
+  class IPathValidator {
+    <<interface>>
+    +IsValid(path: string): bool
+  }
+
+  class PathValidator {
+    +IsValid(path: string): bool
+  }
+
+  class Program {
+    +Main(args: string[])
+  }
+
+  class Service {
+    -ILogger _logger
+    -IProcessFactory _processFactory
+    -IStreamWriterFactory _streamWriterFactory
+    -ITimerFactory _timerFactory
+    -IPathValidator _pathValidator
+    -IProcessWrapper? _process
+    -ITimer? _heartbeatTimer
+    -int _failedChecksCount
+    -StartOptions _options
+    +Service(logger: ILogger, processFactory: IProcessFactory, streamWriterFactory: IStreamWriterFactory, timerFactory: ITimerFactory, pathValidator: IPathValidator)
+    +OnStart(args: string[])
+    +OnStop()
+    +OnShutdown()
+    -StartProcess()
+    -StopProcess()
+    -HandleProcessExit(sender: object, e: EventArgs)
+    -HandleHeartbeat(sender: object, e: ElapsedEventArgs)
+    -LogOutput(sender: object, e: DataReceivedEventArgs)
+    -LogError(sender: object, e: DataReceivedEventArgs)
+    -PerformRecoveryAction()
+  }
+
+  ICommandLineProvider <|-- CommandLineProvider
+  ILogger <|-- EventLogLogger
+  IProcessFactory <|-- ProcessFactory
+  IProcessWrapper <|-- ProcessWrapper
+  IServiceHelper <|-- ServiceHelper
+  IStreamWriter <|-- RotatingStreamWriterAdapter
+  IStreamWriterFactory <|-- StreamWriterFactory
+  ITimer <|-- TimerAdapter
+  ITimerFactory <|-- TimerFactory
+  IPathValidator <|-- PathValidator
+
+  StartOptionsParser ..> StartOptions : creates
+  StartOptionsParser ..> RecoveryAction : uses
+  StartOptionsParser ..> ProcessPriorityClass : uses
+
+  Service ..> ILogger : uses
+  Service ..> IProcessFactory : uses
+  Service ..> IStreamWriterFactory : uses
+  Service ..> ITimerFactory : uses
+  Service ..> IPathValidator : uses
+  Service ..> StartOptions : uses
+  Service ..> RecoveryAction : uses
+  Service ..> ProcessPriorityClass : uses
+
+  Program ..> ICommandLineProvider : uses
+  Program ..> StartOptionsParser : uses
+  Program ..> ILogger : uses
+  Program ..> Service : uses
+  Program ..> IProcessFactory : uses
+  Program ..> IStreamWriterFactory : uses
+  Program ..> ITimerFactory : uses
+  Program ..> IPathValidator : uses
+
+  RotatingStreamWriterAdapter ..> Servy.Core.IO.RotatingStreamWriter : uses
+
+  NativeMethods ..> JOBOBJECT_EXTENDED_LIMIT_INFORMATION
+  NativeMethods ..> JOBOBJECT_BASIC_LIMIT_INFORMATION
+  NativeMethods ..> IO_COUNTERS
+
+  ServiceHelper ..> System.Reflection.Assembly : uses
+  ServiceHelper ..> System.IO.Path : uses
+
+  TimerAdapter ..> System.Timers.Timer : uses
+
+  PathValidator ..> Servy.Core.Helpers.Helper : uses
+```
+
+### Servy.Restarter (Restart Manager)
+
+Utility component for handling service restart.
+
+#### Class Diagram - Servy.Restarter (Restart Manager)
+```mermaid
+classDiagram
+  direction LR
+
+  class IServiceController {
+    <<interface>>
+    +Status: ServiceControllerStatus
+    +WaitForStatus(desiredStatus: ServiceControllerStatus, timeout: TimeSpan)
+    +Start()
+    +Stop()
+    +Dispose()
+  }
+
+  class ServiceController {
+    -System.ServiceProcess.ServiceController _controller
+    +ServiceController(serviceName: string)
+    +Status: ServiceControllerStatus
+    +Start()
+    +Stop()
+    +WaitForStatus(desiredStatus: ServiceControllerStatus, timeout: TimeSpan)
+    +Dispose()
+  }
+
+  IServiceController <|-- ServiceController
+  ServiceController --> System.ServiceProcess.ServiceController : wraps
+```
+
+## Design Patterns
+
+The Servy architecture implements several well-established design patterns:
+
+| Pattern | Usage | Location |
+|---------|-------|----------|
+| Factory Method | Used for creating instances of `IServiceControllerWrapper`, `IProcessWrapper`, `IStreamWriter`, and `ITimer`. This decouples the client code from the concrete implementations of these interfaces. | `Servy.Core/Services/ServiceManager.cs`, `Servy.Service/ProcessManagement/ProcessFactory.cs`, `Servy.Service/StreamWriters/StreamWriterFactory.cs`, `Servy.Service/Timers/TimerFactory.cs` |
+| Adapter | `ServiceControllerWrapper` adapts `System.ServiceProcess.ServiceController` to the `IServiceControllerWrapper` interface. `RotatingStreamWriterAdapter` adapts `Servy.Core.IO.RotatingStreamWriter` to `IStreamWriter`. `TimerAdapter` adapts `System.Timers.Timer` to `ITimer`. | `Servy.Core/Services/ServiceControllerWrapper.cs`, `Servy.Service/StreamWriters/RotatingStreamWriterAdapter.cs`, `Servy.Service/Timers/TimerAdapter.cs` |
+| Singleton | The `StartOptionsParser` is a static class, effectively providing a single point of access for parsing command-line arguments. | `Servy.Service/CommandLine/StartOptionsParser.cs` |
+| Strategy | The `Service` class uses various interfaces (`ILogger`, `IProcessFactory`, `IStreamWriterFactory`, `ITimerFactory`, `IPathValidator`) which represent different strategies for logging, process creation, stream writing, timing, and path validation. The specific implementation can be swapped at runtime. | `Servy.Service/Service.cs` |
+| Observer | The `IProcessWrapper` defines events (`OutputDataReceived`, `ErrorDataReceived`, `Exited`) that allow other components to observe changes in the process state. | `Servy.Service/ProcessManagement/IProcessWrapper.cs` |
+| Dependency Injection | The constructors of many classes (e.g., `ServiceManager`, `ServiceCommands`, `Service`) take interfaces as parameters, allowing their dependencies to be injected, promoting loose coupling and testability. | Throughout the `Servy.Core`, `Servy.Service`, and `Servy` projects |
+
+
+## Integration Flow
+
+```mermaid
+sequenceDiagram
+    participant User
+    participant WPF as Servy WPF App
+    participant Core as Servy.Core
+    participant SCM as Windows SCM
+    participant Service as Servy.Service
+    participant Target as Target Process
+    participant Restarter as Servy.Restarter
+
+    User->>WPF: Configure service
+    WPF->>Core: Validate configuration
+    Core->>WPF: Validation result
+    WPF->>SCM: Install service
+    SCM->>Service: Create service entry
+    WPF->>SCM: Start service
+    SCM->>Service: OnStart()
+    Service->>Service: Load configuration
+    Service->>Target: Start process
+    Service->>Service: Begin monitoring
+    Service->>Service: Health check
+    Note over Target: Process runs
+    Service->>Service: Failure detected
+    Service->>Target: Restart process
+    Service->>Restarter: Restart service
+```
+
+## Technology Stack
+
+### Core Technologies
+- **.NET 8.0** - Primary development framework
+- **.NET Framework 4.8** - Development framework for compatibility with older Windows versions
+- **WPF (Windows Presentation Foundation)** - User interface
+- **Windows API** - Service management and system integration
+- **Windows Services** - Background process hosting
+
+### Development Tools
+- **C#** - Primary programming language
+- **Visual Studio** - IDE
+- **Inno Setup** - Installer creation
+- **Mermaid** - Architecture diagrams
+
+### System Requirements
+- **Operating System**: Windows 7 SP1 / 8 / 10 / 11 (x64) / Windows Server
+- **Runtime**: .NET 8.0 / .NET Framework 4.8 Runtime
+- **Privileges**: Administrator privileges (required for service installation)
+
+## Contributing
+
+This architecture documentation is part of the open-source Servy project. Contributions to improve the documentation or codebase are welcome through GitHub issues and pull requests.
+
+For more information about using Servy, see the main [README](https://github.com/aelassas/servy/blob/main/README.md) file.
