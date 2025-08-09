@@ -5,7 +5,7 @@
 **Service won't start**  
 - Verify the executable path is correct.  
 - Ensure the working directory is set if the app relies on relative paths.
-- Check event viewer `eventvwr.msc`, and Check logs under Application.
+- Open event viewer `eventvwr.msc`, and check logs under Application.
 
 **"Access Denied" errors**  
 - Run Servy as administrator.
