@@ -1,6 +1,8 @@
 Servy provides a CLI for full scripting, automated deployments and integration into CI/CD pipelines.
 
-Once you install Servy, the CLI executable is available at `C:\Program Files\Servy\cli\servy-cli.exe`. You can also download the portable version if you don't want to install Servy.
+You can also download the portable CLI executable or install Servy.
+
+If you install Servy, the CLI executable is available at `C:\Program Files\Servy\cli\servy-cli.exe`. 
 
 ## Basic Usage
 To get started, open a command prompt or PowerShell window, navigate to the CLI folder, and run:
