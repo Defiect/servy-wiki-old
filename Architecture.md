@@ -24,6 +24,7 @@ The Servy solution consists of four main projects:
 | Project | Type | Description |
 |---------|------|-------------|
 | **Servy** | WPF Application | Main user interface for service configuration and management |
+| **Servy.CLI** | Console Application | Main CLI for service configuration and management |
 | **Servy.Core** | Class Library | Shared functionality, utilities, and data models |
 | **Servy.Service** | Windows Service | Windows Service executable that wraps target processes |
 | **Servy.Restarter** | Console Application | Service restart utility |
@@ -35,7 +36,7 @@ The system follows a layered architecture pattern:
 ```
 ┌─────────────────────────────────────┐
 │        Presentation Layer           │
-│         (Servy WPF App)             │
+│         (Servy Apps)                │
 ├─────────────────────────────────────┤
 │        Business Logic Layer         │
 │          (Servy.Core)               │
