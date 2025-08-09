@@ -22,3 +22,4 @@ Servy is available in two versions to support different environments for maximum
 2. Run the installer (you will be prompted for admin rights).
 3. Launch Servy from the Start Menu or desktop shortcut.
 
+Alternatively, you can download and run the portable version without installation.
