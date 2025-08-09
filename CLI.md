@@ -1,0 +1,118 @@
+Servy provides a CLI for full scripting, automated deployments and integration into CI/CD pipelines.
+
+Once you install Servy, the CLI executable is available at `C:\Program Files\Servy\cli\servy-cli.exe`. You can also download the portable version if you don't want to install Servy.
+
+## Basic Usage
+To get started, open a command prompt or PowerShell window, navigate to the CLI folder, and run:
+```
+PS C:\Program Files\Servy\cli> .\servy-cli --help
+Servy.CLI 1.0.0+98dbe218852cc1ca08a0734aee4003a039dae976
+Copyright © 2025 Akram El Assas. All rights reserved.
+
+  install      Install a new service.
+
+  uninstall    Uninstall a service.
+
+  start        Start a Windows service.
+
+  stop         Stop a Windows service.
+
+  restart      Restart a Windows service.
+
+  help         Display more information on a specific command.
+
+  version      Display version information.
+```
+
+## Command Help
+For detailed help on any command, append the command name after `--help`. For example, to get help for the `start` command:
+```
+PS C:\Program Files\Servy\cli> .\servy-cli --help start
+Servy.CLI 1.0.0+98dbe218852cc1ca08a0734aee4003a039dae976
+Copyright © 2025 Akram El Assas. All rights reserved.
+
+  -n, --name    Required. Name of the service to start.
+
+  --help        Display this help screen.
+
+  --version     Display version information.
+```
+
+## Install Command
+The main command for installing a Windows service is `install`. Here is its detailed usage:
+
+```
+PS C:\Program Files\Servy\cli> .\servy-cli --help install
+Servy.CLI 1.0.0+98dbe218852cc1ca08a0734aee4003a039dae976
+Copyright © 2025 Akram El Assas. All rights reserved.
+
+  -n, --name              Required. Unique service name to install.
+
+  -d, --description       Description of the service.
+
+  -p, --path              Required. Path to the executable process.
+
+  --startupDir            Startup directory for the process.
+
+  --params                Additional parameters for the process.
+
+  --startupType           Service startup type. Options: Automatic, Manual, Disabled.
+
+  --priority              Process priority level. Options: Idle, BelowNormal, Normal, AboveNormal, High, RealTime.
+
+  --stdout                Path to stdout log file.
+
+  --stderr                Path to stderr log file.
+
+  --enableRotation        Enable log rotation.
+
+  --rotationSize          Log rotation size in bytes.
+
+  --enableHealth          Enable health monitoring.
+
+  --heartbeatInterval     Heartbeat interval in seconds.
+
+  --maxFailedChecks       Maximum allowed failed health checks.
+
+  --recoveryAction        Recovery action on failure. Options: None, RestartService, RestartProcess, RestartComputer.
+
+  --maxRestartAttempts    Maximum restart attempts on failure.
+
+  --help                  Display this help screen.
+
+  --version               Display version information.
+```
+
+Here is an example:
+````
+.\servy-cli install `
+  --name "MyService" `
+  --description "My custom service" `
+  --path "C:\Apps\MyService.exe" `
+  --startupDir "C:\Apps" `
+  --params "--mode production" `
+  --startupType Automatic `
+  --priority Normal `
+  --stdout "C:\Logs\myservice_stdout.log" `
+  --stderr "C:\Logs\myservice_stderr.log" `
+  --enableRotation true `
+  --rotationSize 10485760 `
+  --enableHealth true `
+  --heartbeatInterval 10 `
+  --maxFailedChecks 3 `
+  --recoveryAction RestartService `
+  --maxRestartAttempts 5
+````
+
+## Additional Commands
+* `uninstall` — Uninstall an existing service by name.
+* `start` — Start a Windows service by name.
+* `stop` — Stop a Windows service by name.
+* `restart` — Restart a Windows service by name.
+* `version` — Show CLI version.
+
+## Tips
+* Always run the CLI with Administrator privileges for commands that modify services.
+* Use --help with any command to see all available options.
+* When scripting or using in CI/CD pipelines, check the CLI exit code for success or failure.
+* Log files paths should be writable by the user running the service.
