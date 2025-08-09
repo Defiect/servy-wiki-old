@@ -8,7 +8,7 @@ Servy is available in two versions to support different environments for maximum
 - Supported OS: Windows 10, 11, or Windows Server (x64)
 
 ### .NET Framework 4.8 Version
-- For older systems that require .NET Framework support.
+- For older systems that require .NET Framework support
 - Supported OS: Windows 7, 8, 10, 11, or Windows Server (x64)
 - Requires [.NET Framework 4.8 Runtime](https://dotnet.microsoft.com/en-us/download/dotnet-framework/thank-you/net48-web-installer)
 
