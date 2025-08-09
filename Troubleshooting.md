@@ -1,5 +1,3 @@
-# Troubleshooting
-
 ## Common Issues
 
 **Service won't start**  
