@@ -1,5 +1,6 @@
 1. [Installation Guide](https://github.com/aelassas/servy/wiki/Installation-Guide)
 1. [Usage](https://github.com/aelassas/servy/wiki/Usage)
+1. [CLI](https://github.com/aelassas/servy/wiki/Servy-CLI)
 1. [Architecture](https://github.com/aelassas/servy/wiki/Architecture)
 1. [Troubleshooting](https://github.com/aelassas/servy/wiki/Troubleshooting)
 1. [FAQ](https://github.com/aelassas/servy/wiki/FAQ)
