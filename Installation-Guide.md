@@ -4,8 +4,8 @@ Servy is available in two versions to support different environments for maximum
 
 ### .NET 8.0 Version
 - Recommended for modern systems and includes the latest features and performance enhancements
+- Published as a self-contained executable and does not require installing the .NET 8.0 Desktop Runtime separately
 - Supported OS: Windows 10, 11, or Windows Server (x64)
-- Requires [.NET 8.0 Desktop Runtime](https://dotnet.microsoft.com/en-us/download/dotnet/8.0/runtime)
 
 ### .NET Framework 4.8 Version
 - For older systems that require .NET Framework support.
