@@ -4,6 +4,7 @@
 - [Architecture Layers](#architecture-layers)
 - [Project Details](#project-details)
   - [Servy (Main Application)](#servy-main-application)
+  - [Servy.CLI (CLI)](#servy-cli)
   - [Servy.Core (Core Library)](#servycore-core-library)
   - [Servy.Service (Windows Service)](#servyservice-windows-service)
   - [Servy.Restarter (Restart Manager)](#servyrestarter-restart-manager)
@@ -188,6 +189,34 @@ classDiagram
   MainViewModel ..> IFileDialogService : uses
   MainViewModel ..> IServiceCommands : uses
 ```
+
+### Servy CLI (CLI)
+
+The Servy CLI provides a text-based interface for advanced users and automation scenarios to create, configure, and manage Windows services. It complements the main WPF application by enabling scripting, CI/CD integration, and headless usage.
+
+**Key Responsibilities:**
+- Configure Windows services via command line parameters and scripts  
+- Install, uninstall, start, stop, and query services without UI  
+- Support all service settings (name, description, startup type, priority, working directory, parameters)  
+- Manage output redirection and log rotation programmatically  
+- Request UAC elevation when required  
+- Return meaningful exit codes for scripting automation and error handling  
+
+**Key Features:**
+- Full service lifecycle management (install, uninstall, start, stop)  
+- Service configuration (name, description, startup type: automatic/manual/disabled)  
+- Process priority adjustment (Idle to Real Time)  
+- Custom working directory and command-line parameters  
+- Stdout/stderr redirection with log rotation options  
+- Health monitoring and automatic service recovery triggers  
+- Designed for scripting, CI/CD pipelines, and remote management  
+- Admin privilege detection and elevation support  
+
+**Note:**  
+The CLI is designed as a lightweight, script-friendly alternative to the WPF interface, focusing on automation and headless scenarios while sharing core service management logic with the GUI application.
+
+#### Class Diagram - Servy.CLI (CLI)
+TODO
 
 ### Servy.Core (Core Library)
 
