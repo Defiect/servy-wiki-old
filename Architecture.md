@@ -216,7 +216,115 @@ The Servy CLI provides a text-based interface for advanced users and automation 
 The CLI is designed as a lightweight, script-friendly alternative to the WPF interface, focusing on automation and headless scenarios while sharing core service management logic with the GUI application.
 
 #### Class Diagram - Servy.CLI (CLI)
-TODO
+```mermaid
+classDiagram
+    class Program {
+        +static Main(string[] args)
+    }
+    class BaseCommand {
+        #ExecuteWithHandling(Func<CommandResult> action)
+        #ExecuteWithHandlingAsync(Func<Task<CommandResult>> action)
+    }
+    class InstallServiceCommand {
+        -IServiceManager _serviceManager
+        -ServiceInstallValidator _validator
+        +InstallServiceCommand(IServiceManager serviceManager, ServiceInstallValidator validator)
+        +Execute(InstallServiceOptions opts)
+    }
+    class StartServiceCommand {
+        -IServiceManager _serviceManager
+        +StartServiceCommand(IServiceManager serviceManager)
+        +Execute(StartServiceOptions opts)
+    }
+    class StopServiceCommand {
+        -IServiceManager _serviceManager
+        +StopServiceCommand(IServiceManager serviceManager)
+        +Execute(StopServiceOptions opts)
+    }
+    class RestartServiceCommand {
+        -IServiceManager _serviceManager
+        +RestartServiceCommand(IServiceManager serviceManager)
+        +Execute(RestartServiceOptions opts)
+    }
+    class UninstallServiceCommand {
+        -IServiceManager _serviceManager
+        +UninstallServiceCommand(IServiceManager serviceManager)
+        +Execute(UninstallServiceOptions opts)
+    }
+    class CommandResult {
+        +bool Success
+        +string Message
+        +static Ok(string message)
+        +static Fail(string message)
+    }
+    class ServiceInstallValidator {
+        +Validate(InstallServiceOptions opts)
+    }
+    class IServiceManager {
+        <<interface>>
+        +InstallService(...)
+        +StartService(string serviceName)
+        +StopService(string serviceName)
+        +RestartService(string serviceName)
+        +UninstallService(string serviceName)
+    }
+    class InstallServiceOptions {
+        +string ServiceName
+        +string ServiceDescription
+        +string ProcessPath
+        +string StartupDirectory
+        +string ProcessParameters
+        +string ServiceStartType
+        +string ProcessPriority
+        +string StdoutPath
+        +string StderrPath
+        +string RotationSize
+        +string HeartbeatInterval
+        +string MaxFailedChecks
+        +string RecoveryAction
+        +string MaxRestartAttempts
+    }
+    class StartServiceOptions {
+        +string ServiceName
+    }
+    class StopServiceOptions {
+        +string ServiceName
+    }
+    class RestartServiceOptions {
+        +string ServiceName
+    }
+    class UninstallServiceOptions {
+        +string ServiceName
+    }
+
+    Program --> InstallServiceCommand
+    Program --> StartServiceCommand
+    Program --> StopServiceCommand
+    Program --> RestartServiceCommand
+    Program --> UninstallServiceCommand
+    Program --> ServiceInstallValidator
+    Program --> IServiceManager
+
+    InstallServiceCommand --|> BaseCommand
+    StartServiceCommand --|> BaseCommand
+    StopServiceCommand --|> BaseCommand
+    RestartServiceCommand --|> BaseCommand
+    UninstallServiceCommand --|> BaseCommand
+
+    InstallServiceCommand --> IServiceManager
+    InstallServiceCommand --> ServiceInstallValidator
+    InstallServiceCommand --> InstallServiceOptions
+    StartServiceCommand --> IServiceManager
+    StartServiceCommand --> StartServiceOptions
+    StopServiceCommand --> IServiceManager
+    StopServiceCommand --> StopServiceOptions
+    RestartServiceCommand --> IServiceManager
+    RestartServiceCommand --> RestartServiceOptions
+    UninstallServiceCommand --> IServiceManager
+    UninstallServiceCommand --> UninstallServiceOptions
+
+    BaseCommand --> CommandResult
+```
 
 ### Servy.Core (Core Library)
 
