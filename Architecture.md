@@ -227,8 +227,8 @@ classDiagram
     }
     class InstallServiceCommand {
         -IServiceManager _serviceManager
-        -ServiceInstallValidator _validator
-        +InstallServiceCommand(IServiceManager serviceManager, ServiceInstallValidator validator)
+        -IServiceInstallValidator _validator
+        +InstallServiceCommand(IServiceManager serviceManager, IServiceInstallValidator validator)
         +Execute(InstallServiceOptions opts)
     }
     class StartServiceCommand {
@@ -258,6 +258,10 @@ classDiagram
         +static Fail(string message)
     }
     class ServiceInstallValidator {
+        +Validate(InstallServiceOptions opts)
+    }
+    class IServiceInstallValidator {
+        <<interface>>
         +Validate(InstallServiceOptions opts)
     }
     class IServiceManager {
@@ -302,7 +306,7 @@ classDiagram
     Program --> StopServiceCommand
     Program --> RestartServiceCommand
     Program --> UninstallServiceCommand
-    Program --> ServiceInstallValidator
+    Program --> IServiceInstallValidator
     Program --> IServiceManager
 
     InstallServiceCommand --|> BaseCommand
@@ -311,8 +315,10 @@ classDiagram
     RestartServiceCommand --|> BaseCommand
     UninstallServiceCommand --|> BaseCommand
 
+    ServiceInstallValidator --|> IServiceInstallValidator
+
     InstallServiceCommand --> IServiceManager
-    InstallServiceCommand --> ServiceInstallValidator
+    InstallServiceCommand --> IServiceInstallValidator
     InstallServiceCommand --> InstallServiceOptions
     StartServiceCommand --> IServiceManager
     StartServiceCommand --> StartServiceOptions
