@@ -4,7 +4,7 @@
 - [Architecture Layers](#architecture-layers)
 - [Project Details](#project-details)
   - [Servy (Main Application)](#servy-main-application)
-  - [Servy.CLI (CLI)](#servy-cli)
+  - [Servy.CLI (CLI)](#servy-cli-cli)
   - [Servy.Core (Core Library)](#servycore-core-library)
   - [Servy.Service (Windows Service)](#servyservice-windows-service)
   - [Servy.Restarter (Restart Manager)](#servyrestarter-restart-manager)
