@@ -122,4 +122,4 @@ Below is an example usage of the `install` command:
 * Always run the CLI with Administrator privileges for commands that modify services.
 * Use `--help` with any command to see all available options.
 * When scripting or using in CI/CD pipelines, check the CLI exit code for success or failure.
-* Log files paths should be writable by the user running the service.
+* Log file paths must be writable by the user account running the service.
