@@ -90,7 +90,7 @@ Copyright © 2025 Akram El Assas. All rights reserved.
   --version               Display version information.
 ```
 
-Here is an example:
+Below is an example usage of the `install` command:
 ````
 .\servy-cli install `
   --name "MyService" `
@@ -120,6 +120,6 @@ Here is an example:
 
 ## Tips
 * Always run the CLI with Administrator privileges for commands that modify services.
-* Use --help with any command to see all available options.
+* Use `--help` with any command to see all available options.
 * When scripting or using in CI/CD pipelines, check the CLI exit code for success or failure.
 * Log files paths should be writable by the user running the service.
