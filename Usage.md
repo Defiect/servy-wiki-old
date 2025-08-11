@@ -16,7 +16,7 @@
    - **Recovery Action** – optional (Restart Service, Restart Process, Restart Computer, None)
    - **Max Restart Attempts** – optional (default: 3)
    - **Environment Variables** – optional (Environment variables for the process. Enter variables in the format `varName=varValue`, one per line or separated by semicolons. Use `\=` to escape `=` and `\;` to escape `;`. To include a literal backslash before `=` or `;`, use double backslashes `\\`.)
-   - "Service Dependencies" - optional (One or more Windows service names (not display names) that this service depends on. Enter each service name on a new line or separate them with semicolons (;).)
+   - **Service Dependencies** - optional (One or more Windows service names (not display names) that this service depends on. Enter each service name on a new line or separate them with semicolons (;).)
 3. Click **Install** to register the service.
 4. Start/Stop/Restart the service from Servy, `services.msc`, or any service manager.
 
