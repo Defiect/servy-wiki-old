@@ -86,14 +86,15 @@ Copyright © 2025 Akram El Assas. All rights reserved.
   --maxRestartAttempts    Maximum restart attempts on failure.
 
   --env                   Environment variables for the process. Enter variables in the format varName=varValue,
-                          separated by semicolons (;). Use \= to escape '=' and \; to escape ';'. To include a literal
-                          backslash before '=' or ';', use double backslashes (\\).
+                          separated by semicolons (;). Use \= to escape '=' and \; to escape ';'. To include a 
+                          literal backslash before '=' or ';', use double backslashes (\\).
 
-  --deps                  Specify one or more Windows service names (not display names) that this service depends on 
-                          separated with semicolons (;). Use service key names without spaces or special characters.
-                          Each dependency service must be installed and running before this service can start. If a 
-                          dependency's start type is Automatic, Windows will try to start it automatically before this
-                          service. If a dependency fails to start or is disabled, this service will not start.
+  --deps                  Specify one or more Windows service names (not display names) that this service depends
+                          on separated with semicolons (;). Use service key names without spaces or special 
+                          characters. Each dependency service must be installed and running before this service 
+                          can start. If a dependency's start type is Automatic, Windows will try to start it 
+                          automatically before this service. If a dependency fails to start or is disabled, 
+                          this service will not start.
 
   --help                  Display this help screen.
 
