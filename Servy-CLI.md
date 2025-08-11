@@ -50,7 +50,7 @@ The main command for installing a Windows service is `install`. Here is its deta
 
 ```
 PS C:\Program Files\Servy\cli> .\servy-cli help install
-Servy.CLI 1.0.0+bb4ecbe109d79438f45fb90c7a5a16861ea6586e
+Servy.CLI 1.0.0+e3de428034acd3b7e9b50c3e856642a8d9d7570b
 Copyright © 2025 Akram El Assas. All rights reserved.
 
   -n, --name              Required. Unique service name to install.
@@ -85,9 +85,15 @@ Copyright © 2025 Akram El Assas. All rights reserved.
 
   --maxRestartAttempts    Maximum restart attempts on failure.
 
-  --env                   Environment variables for the process. Enter variables in the format varName=varValue, 
-                          separated by semicolons. Use \= to escape '=' and \; to escape ';'. To include a literal 
+  --env                   Environment variables for the process. Enter variables in the format varName=varValue,
+                          separated by semicolons (;). Use \= to escape '=' and \; to escape ';'. To include a literal
                           backslash before '=' or ';', use double backslashes (\\).
+
+  --deps                  Specify one or more Windows service names (not display names) that this service depends on 
+                          separated with semicolons (;). Use service key names without spaces or special characters.
+                          Each dependency service must be installed and running before this service can start. If a 
+                          dependency's start type is Automatic, Windows will try to start it automatically before this
+                          service. If a dependency fails to start or is disabled, this service will not start.
 
   --help                  Display this help screen.
 
@@ -113,7 +119,8 @@ Below is an example usage of the `install` command:
   --maxFailedChecks 3 `
   --recoveryAction RestartService `
   --maxRestartAttempts 5 `
-  --env "ENV_VAR1=VAL1; ENV_VAR2=VAL2;"
+  --env "ENV_VAR1=VAL1; ENV_VAR2=VAL2;" `
+  --deps "MongoDB;MySQL80"
 ````
 
 ## Additional Commands
