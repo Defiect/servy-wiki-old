@@ -20,7 +20,7 @@ Designed as an open-source alternative to NSSM, Servy is built entirely in C# fo
 
 ## Project Structure
 
-The Servy solution consists of four main projects:
+The Servy solution consists of five main projects:
 
 | Project | Type | Description |
 |---------|------|-------------|
