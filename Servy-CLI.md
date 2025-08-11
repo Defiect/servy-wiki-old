@@ -124,7 +124,8 @@ Below is an example usage of the `install` command:
 * `version` — Show CLI version.
 
 ## Tips
-* Always run the CLI with Administrator privileges for commands that modify services.
-* Use `--help` with any command to see all available options.
-* When scripting or using in CI/CD pipelines, check the CLI exit code for success or failure.
-* Log file paths must be writable by the user account running the service.
+* Always run the CLI with Administrator privileges when executing commands that modify Windows services.
+* Use the `--help` flag with any command to display detailed usage information and available options.
+* When automating with scripts or CI/CD pipelines, rely on the CLI's exit codes: `0` indicates success, any other value indicates failure.
+* Ensure that log file paths are writable by the user account under which the service runs to avoid permission issues.
+
