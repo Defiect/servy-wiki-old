@@ -14,9 +14,9 @@
 
 ## Overview
 
-Servy is a Windows application that allows you to run any executable as a Windows service using a simple graphical interface. It provides a reliable and compatible solution for automating app startup, monitoring, and background execution across Windows 7 SP1 to Windows 11 and Windows Server.
+Servy is a Windows application that lets you run any executable as a Windows service through a simple CLI or GUI interface. It provides a reliable, fully managed solution to automate app startup, monitor running processes, and ensure background execution on Windows platforms ranging from Windows 7 SP1 up to Windows 11 and Windows Server editions.
 
-The solution is designed as a fully managed, open-source alternative to NSSM, built entirely in C# for simplicity, transparency, and ease of integration.
+Designed as an open-source alternative to NSSM, Servy is built entirely in C# for simplicity, transparency, and seamless integration into your workflows and automation pipelines.
 
 ## Project Structure
 
