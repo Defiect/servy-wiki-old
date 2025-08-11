@@ -121,7 +121,7 @@ Below is an example usage of the `install` command:
   --recoveryAction RestartService `
   --maxRestartAttempts 5 `
   --env "ENV_VAR1=VAL1; ENV_VAR2=VAL2;" `
-  --deps "MongoDB;MySQL80"
+  --deps "MongoDB; MySQL80"
 ````
 
 ## Additional Commands
