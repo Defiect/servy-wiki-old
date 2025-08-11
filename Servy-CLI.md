@@ -50,7 +50,7 @@ The main command for installing a Windows service is `install`. Here is its deta
 
 ```
 PS C:\Program Files\Servy\cli> .\servy-cli help install
-Servy.CLI 1.0.0+e3de428034acd3b7e9b50c3e856642a8d9d7570b
+Servy.CLI 1.0.0+f378d8ba516abe3387f3c4975691ef97a133d555
 Copyright © 2025 Akram El Assas. All rights reserved.
 
   -n, --name              Required. Unique service name to install.
@@ -86,15 +86,18 @@ Copyright © 2025 Akram El Assas. All rights reserved.
   --maxRestartAttempts    Maximum restart attempts on failure.
 
   --env                   Environment variables for the process. Enter variables in the format varName=varValue,
-                          separated by semicolons (;). Use \= to escape '=' and \; to escape ';'. To include a 
-                          literal backslash before '=' or ';', use double backslashes (\\).
+                          separated by semicolons (;). Use \= to escape '=' and \; to escape ';'. To include a literal
+                          backslash before '=' or ';', use double backslashes (\\).
 
-  --deps                  Specify one or more Windows service names (not display names) that this service depends
-                          on separated with semicolons (;). Use service key names without spaces or special 
-                          characters. Each dependency service must be installed and running before this service 
-                          can start. If a dependency's start type is Automatic, Windows will try to start it 
-                          automatically before this service. If a dependency fails to start or is disabled, 
-                          this service will not start.
+  --deps                  Specify one or more Windows service names (not display names) that this service depends on
+                          separated with semicolons (;). Use service key names without spaces or special characters.
+                          Each dependency service must be installed and running before this service can start. If a 
+                          dependency's start type is Automatic, Windows will try to start it automatically before this
+                          service. If a dependency fails to start or is disabled, this service will not start.
+
+  --user                  The service account username (e.g., .\username, DOMAIN\username).
+
+  --password              The service account password.
 
   --help                  Display this help screen.
 
