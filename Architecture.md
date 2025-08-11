@@ -67,6 +67,8 @@ The main WPF application provides the user interface for creating and managing W
 - Custom working directory and parameters
 - Output redirection with log rotation
 - Health checks and automatic service recovery
+- Environment variables
+- Service dependencies
 - Monitor and manage services in real-time
 - Admin privilege management
 
@@ -209,6 +211,8 @@ The Servy CLI provides a text-based interface for advanced users and automation 
 - Custom working directory and command-line parameters  
 - Stdout/stderr redirection with log rotation options  
 - Health monitoring and automatic service recovery triggers  
+- Environment variables
+- Service dependencies
 - Designed for scripting, CI/CD pipelines, and remote management  
 - Admin privilege detection and elevation support  
 
