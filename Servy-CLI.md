@@ -85,8 +85,9 @@ Copyright © 2025 Akram El Assas. All rights reserved.
 
   --maxRestartAttempts    Maximum restart attempts on failure.
 
-  --env                   Environment variables for the process. Enter variables in the format varName=varValue, separated by semicolons. Use \= to escape '=' and \; to escape ';'. To include a literal
-                          backslash before '=' or ';', use double backslashes (\\).
+  --env                   Environment variables for the process. Enter variables in the format varName=varValue, separated by semicolons.
+                          Use \= to escape '=' and \; to escape ';'. To include a literal backslash before '=' or ';', 
+                          use double backslashes (\\).
 
   --help                  Display this help screen.
 
