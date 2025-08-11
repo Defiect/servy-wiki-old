@@ -113,7 +113,7 @@ Below is an example usage of the `install` command:
   --maxFailedChecks 3 `
   --recoveryAction RestartService `
   --maxRestartAttempts 5 `
-  --env "ENV_VAR1=VAL1; ENV_VAR2=VAL2; "
+  --env "ENV_VAR1=VAL1; ENV_VAR2=VAL2;"
 ````
 
 ## Additional Commands
