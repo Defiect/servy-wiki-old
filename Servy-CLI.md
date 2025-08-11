@@ -49,8 +49,8 @@ Copyright © 2025 Akram El Assas. All rights reserved.
 The main command for installing a Windows service is `install`. Here is its detailed usage:
 
 ```
-PS C:\Program Files\Servy\cli> .\servy-cli --help install
-Servy.CLI 1.0.0+98dbe218852cc1ca08a0734aee4003a039dae976
+PS C:\Program Files\Servy\cli> .\servy-cli help install
+Servy.CLI 1.0.0+bb4ecbe109d79438f45fb90c7a5a16861ea6586e
 Copyright © 2025 Akram El Assas. All rights reserved.
 
   -n, --name              Required. Unique service name to install.
@@ -85,6 +85,9 @@ Copyright © 2025 Akram El Assas. All rights reserved.
 
   --maxRestartAttempts    Maximum restart attempts on failure.
 
+  --env                   Environment variables for the process. Enter variables in the format varName=varValue, separated by semicolons. Use \= to escape '=' and \; to escape ';'. To include a literal
+                          backslash before '=' or ';', use double backslashes (\\).
+
   --help                  Display this help screen.
 
   --version               Display version information.
@@ -108,7 +111,8 @@ Below is an example usage of the `install` command:
   --heartbeatInterval 10 `
   --maxFailedChecks 3 `
   --recoveryAction RestartService `
-  --maxRestartAttempts 5
+  --maxRestartAttempts 5 `
+  --env "ENV_VAR1=VAL1; ENV_VAR2=VAL2; "
 ````
 
 ## Additional Commands
