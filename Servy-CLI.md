@@ -12,7 +12,7 @@ C:\Program Files\Servy\cli\servy-cli.exe
 ## Basic Usage
 To get started, open a command prompt or PowerShell window, navigate to the CLI folder, and run:
 ```
-PS C:\Program Files\Servy\cli> .\servy-cli --help
+PS C:\Program Files\Servy\cli> .\servy-cli help
 Servy.CLI 1.0.0+98dbe218852cc1ca08a0734aee4003a039dae976
 Copyright © 2025 Akram El Assas. All rights reserved.
 
@@ -34,7 +34,7 @@ Copyright © 2025 Akram El Assas. All rights reserved.
 ## Command Help
 For detailed help on any command, append the command name after `--help`. For example, to get help for the `start` command:
 ```
-PS C:\Program Files\Servy\cli> .\servy-cli --help start
+PS C:\Program Files\Servy\cli> .\servy-cli help start
 Servy.CLI 1.0.0+98dbe218852cc1ca08a0734aee4003a039dae976
 Copyright © 2025 Akram El Assas. All rights reserved.
 
