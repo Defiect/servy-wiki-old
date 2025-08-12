@@ -139,7 +139,7 @@ Copyright © 2025 Akram El Assas. All rights reserved.
 ```
 
 Below is an example usage of the `install` command:
-````
+````powershell
 .\servy-cli install `
   --name "My NodeJS Service" `
   --description "My NodeJS Server" `
@@ -162,6 +162,36 @@ Below is an example usage of the `install` command:
   --user ".\username" `
   --password "secret"
 ````
+
+Below is an example usage of the `install` command with a pre-launch script:
+```powershell
+.\servy-cli install `
+  -n MyLegacyService `
+  -d "Runs legacy app with dynamic config" `
+  -p "C:\Apps\LegacyApp\LegacyApp.exe" `
+  --startupDir "C:\Apps\LegacyApp" `
+  --params "--mode=production" `
+  --preLaunchPath "C:\Scripts\GenerateConfig.ps1" `
+  --preLaunchStartupDir "C:\Scripts" `
+  --preLaunchParams "-VaultUrl https://vault.example.com -SecretName AppSecrets" `
+  --preLaunchEnv "ENV=production;API_KEY=abcdef123" `
+  --preLaunchStdout "C:\Logs\prelaunch_stdout.log" `
+  --preLaunchStderr "C:\Logs\prelaunch_stderr.log" `
+  --preLaunchTimeout "60" `
+  --preLaunchRetryAttempts "2" `
+  --preLaunchIgnoreFailure `
+  --user ".\serviceuser" `
+  --password "P@ssw0rd!" `
+  --enableHealth `
+  --heartbeatInterval "30" `
+  --maxFailedChecks "3" `
+  --recoveryAction "RestartService" `
+  --maxRestartAttempts "5" `
+  --stdout "C:\Logs\service_stdout.log" `
+  --stderr "C:\Logs\service_stderr.log" `
+  --enableRotation `
+  --rotationSize "10485760"
+```
 
 ## Additional Commands
 * `uninstall` — Uninstall an existing service by name.
