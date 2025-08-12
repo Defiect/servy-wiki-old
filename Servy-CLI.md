@@ -144,7 +144,7 @@ Below is an example usage of the `install` command:
   --name "My NodeJS Service" `
   --description "My NodeJS Server" `
   --path "C:\Program Files\nodejs\node.exe" `
-  --startupDir "C:\Apps" `
+  --startupDir "C:\Apps\App" `
   --params "C:\Apps\App\index.js" `
   --startupType Automatic `
   --priority Normal `
