@@ -35,16 +35,16 @@ The Servy solution consists of five main projects:
 The system follows a layered architecture pattern:
 
 ```
-┌─────────────────────────────────────┐
-│        Presentation Layer           │
-│         (Servy Apps)                │
-├─────────────────────────────────────┤
-│        Business Logic Layer         │
-│          (Servy.Core)               │
-├─────────────────────────────────────┤
-│          Service Layer              │
-│       (Servy.Service.exe)           │
-└─────────────────────────────────────┘
+┌───────────────────────────────────┐
+│        Presentation Layer         │
+│         (Servy Apps)              │
+├───────────────────────────────────┤
+│        Business Logic Layer       │
+│          (Servy.Core)             │
+├───────────────────────────────────┤
+│          Service Layer            │
+│       (Servy.Service.exe)         │
+└───────────────────────────────────┘
 ```
 
 ## Project Details
