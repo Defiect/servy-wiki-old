@@ -36,21 +36,27 @@ Servy follows a layered architecture pattern, separating responsibilities into d
 
 ```
 ┌───────────────────────────────────┐
+│                                   │
 │        Presentation Layer         │
+│                                   │
 │    (Servy Apps - GUI & CLI)       │
 │ Handles user interaction, input,  │
 │ and output. Communicates with the │
 │ business logic layer.             │
 │                                   │
 ├───────────────────────────────────┤
+│                                   │
 │        Business Logic Layer       │
+│                                   │
 │            (Servy.Core)           │
 │ Implements the core functionality,│
 │ workflows, and service management │
 │ rules, independent of UI.         │
 │                                   │
 ├───────────────────────────────────┤
+│                                   │
 │          Service Layer            │
+│                                   │
 │          (Servy.Service)          │
 │ A Windows Service host that runs  │
 │ configured apps in the background,│
