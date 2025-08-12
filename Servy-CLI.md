@@ -13,7 +13,7 @@ C:\Program Files\Servy\cli\servy-cli.exe
 To get started, open a command prompt or PowerShell window, navigate to the CLI folder, and run:
 ```
 PS C:\Program Files\Servy\cli> .\servy-cli help
-Servy.CLI 1.0.0+98dbe218852cc1ca08a0734aee4003a039dae976
+Servy.CLI 1.0.0+d6103bb97232f378bcd5c3ac8ce4ccdc6a24d88f
 Copyright © 2025 Akram El Assas. All rights reserved.
 
   install      Install a new service.
@@ -23,6 +23,10 @@ Copyright © 2025 Akram El Assas. All rights reserved.
   start        Start a Windows service.
 
   stop         Stop a Windows service.
+
+  status       Get the current status of a Windows service. Possible results:
+               Stopped, StartPending, StopPending, Running, ContinuePending, 
+               PausePending, Paused.
 
   restart      Restart a Windows service.
 
@@ -49,74 +53,103 @@ Copyright © 2025 Akram El Assas. All rights reserved.
 The main command for installing a Windows service is `install`. Here is its detailed usage:
 
 ```
-PS C:\Program Files\Servy\cli> .\servy-cli help install
-Servy.CLI 1.0.0+f378d8ba516abe3387f3c4975691ef97a133d555
+PS C:\Program Files\Servy\cli> .\servy-cli install --help
+Servy.CLI 1.0.0+d6103bb97232f378bcd5c3ac8ce4ccdc6a24d88f
 Copyright © 2025 Akram El Assas. All rights reserved.
 
-  -n, --name              Required. Unique service name to install.
+  -n, --name                  Required. Unique service name to install.
 
-  -d, --description       Description of the service.
+  -d, --description           Description of the service.
 
-  -p, --path              Required. Path to the executable process.
+  -p, --path                  Required. Path to the executable process.
 
-  --startupDir            Startup directory for the process.
+  --startupDir                Startup directory for the process.
 
-  --params                Additional parameters for the process.
+  --params                    Additional parameters for the process.
 
-  --startupType           Service startup type. Options: Automatic, Manual, Disabled.
+  --startupType               Service startup type. Options: Automatic, Manual, Disabled.
 
-  --priority              Process priority level. Options: Idle, BelowNormal, Normal, AboveNormal, High, RealTime.
+  --priority                  Process priority level. Options: Idle, BelowNormal, Normal, AboveNormal,
+                              High, RealTime.
 
-  --stdout                Path to stdout log file.
+  --stdout                    Path to stdout log file.
 
-  --stderr                Path to stderr log file.
+  --stderr                    Path to stderr log file.
 
-  --enableRotation        Enable log rotation.
+  --enableRotation            Enable log rotation.
 
-  --rotationSize          Log rotation size in bytes.
+  --rotationSize              Log rotation size in bytes.
 
-  --enableHealth          Enable health monitoring.
+  --enableHealth              Enable health monitoring.
 
-  --heartbeatInterval     Heartbeat interval in seconds.
+  --heartbeatInterval         Heartbeat interval in seconds.
 
-  --maxFailedChecks       Maximum allowed failed health checks.
+  --maxFailedChecks           Maximum allowed failed health checks.
 
-  --recoveryAction        Recovery action on failure. Options: None, RestartService, RestartProcess, RestartComputer.
+  --recoveryAction            Recovery action on failure. Options: None, RestartService,
+                              RestartProcess, RestartComputer.
 
-  --maxRestartAttempts    Maximum restart attempts on failure.
+  --maxRestartAttempts        Maximum restart attempts on failure.
 
-  --env                   Environment variables for the process. Enter variables in the format varName=varValue,
-                          separated by semicolons (;). Use \= to escape '=' and \; to escape ';'. To include a 
-                          literal backslash before '=' or ';', use double backslashes (\\).
+  --env                       Environment variables for the process. Enter variables in the format
+                              varName=varValue, separated by semicolons (;). Use \= to escape '=' and
+                              \; to escape ';'. To include a literal backslash before '=' or ';', use
+                              double backslashes (\\).
 
-  --deps                  Specify one or more Windows service names (not display names) that this service depends 
-                          on separated with semicolons (;). Use service key names without spaces or special 
-                          characters. Each dependency service must be installed and running before this service 
-                          can start. If a dependency's start type is Automatic, Windows will try to start it 
-                          automatically before this service. If a dependency fails to start or is disabled, 
-                          this service will not start.
+  --deps                      Specify one or more Windows service names (not display names) that this
+                              service depends on separated with semicolons (;). Use service key names
+                              without spaces or special characters. Each dependency service must be
+                              installed and running before this service can start. If a dependency's
+                              start type is Automatic, Windows will try to start it automatically
+                              before this service. If a dependency fails to start or is disabled, this
+                              service will not start.
 
-  --user                  The service account username (e.g., .\username, DOMAIN\username).
+  --user                      The service account username (e.g., .\username, DOMAIN\username).
 
-  --password              The service account password.
+  --password                  The service account password.
 
-  --help                  Display this help screen.
+  --preLaunchPath             The pre-launch executable path. Configure an optional script or
+                              executable to run before the main service starts. This is useful for
+                              preparing configurations, fetching secrets, or other setup tasks. If the
+                              pre-launch script fails, the service will not start unless you enable
+                              --preLaunchIgnoreFailure.
 
-  --version               Display version information.
+  --preLaunchStartupDir       The pre-launch startup directory.
+
+  --preLaunchParams           Additional parameters for the pre-launch executable.
+
+  --preLaunchEnv              Environment variables for the pre-launch executable. Enter variables in
+                              the format varName=varValue, separated by semicolons (;). Use \= to
+                              escape '=' and \; to escape ';'. To include a literal backslash before
+                              '=' or ';', use double backslashes (\\).
+
+  --preLaunchStdout           Path to stdout log file of the pre-launch executable.
+
+  --preLaunchStderr           Path to stderr log file of the pre-launch executable.
+
+  --preLaunchTimeout          Timeout for the pre-launch executable.
+
+  --preLaunchRetryAttempts    Timeout for the pre-launch executable.
+
+  --preLaunchIgnoreFailure    Ignore failure and start service even if pre-launch executable fails.
+
+  --help                      Display this help screen.
+
+  --version                   Display version information.
 ```
 
 Below is an example usage of the `install` command:
 ````
 .\servy-cli install `
-  --name "MyService" `
-  --description "My custom service" `
-  --path "C:\Apps\MyService.exe" `
+  --name "My NodeJS Service" `
+  --description "My NodeJS Server" `
+  --path "C:\Program Files\nodejs\node.exe" `
   --startupDir "C:\Apps" `
-  --params "--mode production" `
+  --params "C:\Apps\App\index.js" `
   --startupType Automatic `
   --priority Normal `
-  --stdout "C:\Logs\myservice_stdout.log" `
-  --stderr "C:\Logs\myservice_stderr.log" `
+  --stdout "C:\Apps\App\stdout.log" `
+  --stderr "C:\Apps\App\stderr.log" `
   --enableRotation true `
   --rotationSize 10485760 `
   --enableHealth true `
