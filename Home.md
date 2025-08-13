@@ -6,30 +6,33 @@ It supports Windows 7 SP1 through Windows 11 and Windows Server editions, and is
 
 ## Key Benefits
 
-- Run any executable as a Windows service — Node.js, Python, .NET, Java, Go, Rust, PHP, Ruby, or any other app.
-- Custom working directory — ensures apps behave correctly even if they rely on relative paths, config files, or local assets.
-- Health checks and automatic recovery — keeps services running reliably with configurable restart policies.
-- Pre-launch scripts — execute tasks like fetching secrets or preparing configs before starting the main service.
-- Modern, user-friendly UI — real-time monitoring, logs, and status tracking for all services.
-- Full CLI support — automate service management in scripts, CI/CD pipelines, or batch deployments.
-- Set service name, description, startup type, priority, environment variables, dependencies, and parameters
-- Run services as Local System, local user, or domain account
-- Redirect stdout/stderr to log files with automatic size-based rotation
-- Prevent orphaned/zombie processes with improved lifecycle management and resource cleanup
-- Monitor and manage services in real-time
-- Compatible with Windows 7–11 x64 and Windows Server editions
+* Run any executable as a Windows service — Node.js, Python, .NET, Java, Go, Rust, PHP, Ruby, or any other app.
+* Custom working directory — ensures apps behave correctly even if they rely on relative paths, config files, or local assets.
+* Health checks and automatic recovery — keeps services running reliably with configurable restart policies.
+* Pre-launch scripts — execute tasks like fetching secrets or preparing configs before starting the main service.
+* Modern, user-friendly UI — real-time monitoring, logs, and status tracking for all services.
+* Full CLI support — automate service management in scripts, CI/CD pipelines, or batch deployments.
+* Set service name, description, startup type, priority, environment variables, dependencies, and parameters
+* Run services as Local System, local user, or domain account
+* Redirect stdout/stderr to log files with automatic size-based rotation
+* Prevent orphaned/zombie processes with improved lifecycle management and resource cleanup
+* Monitor and manage services in real-time
+* Compatible with Windows 7–11 x64 and Windows Server editions
 
 ## Who is it for?
 
-- Developers: Run development servers, scripts, or custom tools as services without extra setup.
-- Sysadmins & IT professionals: Ensure critical background processes stay alive, monitored, and properly logged.
-- Teams or organizations: Automate background services reliably across multiple machines.
+* Developers: Run development servers, scripts, or custom tools as services without extra setup.
+* Sysadmins & IT professionals: Ensure critical background processes stay alive, monitored, and properly logged.
+* Teams or organizations: Automate background services reliably across multiple machines.
 
 ## Quick Links
 
-- [Installation Guide](../Installation-Guide)
-- [Usage](../Usage)
-- [Servy CLI](../Servy-CLI)
-- [Architecture](../Architecture)
-- [Roadmap](https://github.com/aelassas/servy#roadmap)
-- [Troubleshooting](../Troubleshooting)
+* [Download](https://github.com/aelassas/servy/releases/latest)
+* [Installation Guide](https://github.com/aelassas/servy/wiki/Installation-Guide)
+* [Usage](https://github.com/aelassas/servy/wiki/Usage)
+* [CLI](https://github.com/aelassas/servy/wiki/Servy-CLI)
+* [Architecture](https://github.com/aelassas/servy/wiki/Architecture)
+* [Building from Source](https://github.com/aelassas/servy/wiki/Building-from-Source)
+* [Troubleshooting](https://github.com/aelassas/servy/wiki/Troubleshooting)
+* [FAQ](https://github.com/aelassas/servy/wiki/FAQ)
+* [Roadmap](https://github.com/aelassas/servy#roadmap)
