@@ -1,5 +1,5 @@
 1. [Home](../Home)
-1. [Installation Guide](../Installation-Guide)
+1. [Installation Guide](./Installation-Guide)
 1. [Usage](../Usage)
 1. [CLI](../Servy-CLI)
 1. [Architecture](../Architecture)
