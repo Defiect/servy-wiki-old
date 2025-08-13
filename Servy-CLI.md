@@ -54,7 +54,7 @@ The main command for installing a Windows service is `install`. Here is its deta
 
 ```
 PS C:\Program Files\Servy\cli> .\servy-cli install --help
-Servy.CLI 1.0.0+d6103bb97232f378bcd5c3ac8ce4ccdc6a24d88f
+Servy.CLI 1.0.0.0
 Copyright © 2025 Akram El Assas. All rights reserved.
 
   -n, --name                  Required. Unique service name to install.
@@ -69,8 +69,7 @@ Copyright © 2025 Akram El Assas. All rights reserved.
 
   --startupType               Service startup type. Options: Automatic, Manual, Disabled.
 
-  --priority                  Process priority level. Options: Idle, BelowNormal, Normal, AboveNormal,
-                              High, RealTime.
+  --priority                  Process priority level. Options: Idle, BelowNormal, Normal, AboveNormal, High, RealTime.
 
   --stdout                    Path to stdout log file.
 
@@ -86,42 +85,38 @@ Copyright © 2025 Akram El Assas. All rights reserved.
 
   --maxFailedChecks           Maximum allowed failed health checks.
 
-  --recoveryAction            Recovery action on failure. Options: None, RestartService,
-                              RestartProcess, RestartComputer.
+  --recoveryAction            Recovery action on failure. Options: None, RestartService, RestartProcess,
+                              RestartComputer.
 
   --maxRestartAttempts        Maximum restart attempts on failure.
 
-  --env                       Environment variables for the process. Enter variables in the format
-                              varName=varValue, separated by semicolons (;). Use \= to escape '=' and
-                              \; to escape ';'. To include a literal backslash before '=' or ';', use
-                              double backslashes (\\).
+  --env                       Environment variables for the process. Enter variables in the format varName=varValue,
+                              separated by semicolons (;). Use \= to escape '=' and \; to escape ';'. To include a
+                              literal backslash before '=' or ';', use double backslashes (\\).
 
-  --deps                      Specify one or more Windows service names (not display names) that this
-                              service depends on separated with semicolons (;). Use service key names
-                              without spaces or special characters. Each dependency service must be
-                              installed and running before this service can start. If a dependency's
-                              start type is Automatic, Windows will try to start it automatically
-                              before this service. If a dependency fails to start or is disabled, this
-                              service will not start.
+  --deps                      Specify one or more Windows service names (not display names) that this service depends on
+                              separated with semicolons (;). Use service key names without spaces or special characters.
+                              Each dependency service must be installed and running before this service can start. If a
+                              dependency's start type is Automatic, Windows will try to start it automatically before
+                              this service. If a dependency fails to start or is disabled, this service will not start.
 
   --user                      The service account username (e.g., .\username, DOMAIN\username).
 
   --password                  The service account password.
 
-  --preLaunchPath             The pre-launch executable path. Configure an optional script or
-                              executable to run before the main service starts. This is useful for
-                              preparing configurations, fetching secrets, or other setup tasks. If the
-                              pre-launch script fails, the service will not start unless you enable
-                              --preLaunchIgnoreFailure.
+  --preLaunchPath             The pre-launch executable path. Configure an optional script or executable to run before
+                              the main service starts. This is useful for preparing configurations, fetching secrets, or
+                              other setup tasks. If the pre-launch script fails, the service will not start unless you
+                              enable --preLaunchIgnoreFailure.
 
-  --preLaunchStartupDir       The pre-launch startup directory.
+  --preLaunchStartupDir       Specifies the directory in which the pre-launch executable will start. Defaults to the
+                              service working directory.
 
   --preLaunchParams           Additional parameters for the pre-launch executable.
 
-  --preLaunchEnv              Environment variables for the pre-launch executable. Enter variables in
-                              the format varName=varValue, separated by semicolons (;). Use \= to
-                              escape '=' and \; to escape ';'. To include a literal backslash before
-                              '=' or ';', use double backslashes (\\).
+  --preLaunchEnv              Environment variables for the pre-launch executable. Enter variables in the format
+                              varName=varValue, separated by semicolons (;). Use \= to escape '=' and \; to escape ';'.
+                              To include a literal backslash before '=' or ';', use double backslashes (\\).
 
   --preLaunchStdout           Path to stdout log file of the pre-launch executable.
 
@@ -129,7 +124,8 @@ Copyright © 2025 Akram El Assas. All rights reserved.
 
   --preLaunchTimeout          Timeout for the pre-launch executable.
 
-  --preLaunchRetryAttempts    Timeout for the pre-launch executable.
+  --preLaunchRetryAttempts    Number of retry attempts for the pre-launch executable if it fails. Must be greater or
+                              equal to 0.
 
   --preLaunchIgnoreFailure    Ignore failure and start service even if pre-launch executable fails.
 
