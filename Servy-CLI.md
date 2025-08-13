@@ -38,7 +38,7 @@ Copyright © 2025 Akram El Assas. All rights reserved.
 ## Command Help
 For detailed help on any command, append the command name after `--help`. For example, to get help for the `start` command:
 ```
-PS C:\Program Files\Servy\cli> .\servy-cli help start
+PS C:\Program Files\Servy\cli> .\servy-cli start --help
 Servy.CLI 1.0.0+98dbe218852cc1ca08a0734aee4003a039dae976
 Copyright © 2025 Akram El Assas. All rights reserved.
 
