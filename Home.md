@@ -1,11 +1,35 @@
 # Servy
 
-Servy is a Windows application that lets you run any executable as a Windows service, with a clean graphical interface.
+Servy is a Windows application that lets you run any executable as a Windows service, with full control over configuration, monitoring, and recovery — all via a clean graphical interface or CLI.
 
-It supports Windows 7 SP1 through Windows 11 and Windows Server, and is designed for developers, sysadmins, and IT professionals who want reliable background execution for apps without rewriting them as services.
+It supports Windows 7 SP1 through Windows 11 and Windows Server editions, and is designed for developers, sysadmins, and IT professionals who need reliable background execution for applications without rewriting them as services.
 
-**Key Benefits:**
-- Run any executable as a Windows service
-- Set a custom working directory
-- Built-in health checks and automatic recovery
-- Modern UI with real-time monitoring
+## Key Benefits
+
+- Run any executable as a Windows service — Node.js, Python, .NET, Java, Go, Rust, PHP, Ruby, or any other app.
+- Custom working directory — ensures apps behave correctly even if they rely on relative paths, config files, or local assets.
+- Health checks and automatic recovery — keeps services running reliably with configurable restart policies.
+- Pre-launch scripts — execute tasks like fetching secrets or preparing configs before starting the main service.
+- Modern, user-friendly UI — real-time monitoring, logs, and status tracking for all services.
+- Full CLI support — automate service management in scripts, CI/CD pipelines, or batch deployments.
+- Set service name, description, startup type, priority, environment variables, dependencies, and parameters
+- Run services as Local System, local user, or domain account
+- Redirect stdout/stderr to log files with automatic size-based rotation
+- Prevent orphaned/zombie processes with improved lifecycle management and resource cleanup
+- Monitor and manage services in real-time
+- Compatible with Windows 7–11 x64 and Windows Server editions
+
+## Who is it for?
+
+- Developers: Run development servers, scripts, or custom tools as services without extra setup.
+- Sysadmins & IT professionals: Ensure critical background processes stay alive, monitored, and properly logged.
+- Teams or organizations: Automate background services reliably across multiple machines.
+
+## Quick Links
+
+- [Installation Guide](../Installation-Guide)
+- [Usage](../Usage)
+- [Servy CLI](../Servy-CLI)
+- [Architecture](../Architecture)
+- [Roadmap](https://github.com/aelassas/servy#roadmap)
+- [Troubleshooting](../Troubleshooting)
