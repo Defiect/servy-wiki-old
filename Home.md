@@ -28,11 +28,11 @@ It supports Windows 7 SP1 through Windows 11 and Windows Server editions, and is
 ## Quick Links
 
 * [Download](https://github.com/aelassas/servy/releases/latest)
-* [Installation Guide](https://github.com/aelassas/servy/wiki/Installation-Guide)
-* [Usage](https://github.com/aelassas/servy/wiki/Usage)
-* [CLI](https://github.com/aelassas/servy/wiki/Servy-CLI)
-* [Architecture](https://github.com/aelassas/servy/wiki/Architecture)
-* [Building from Source](https://github.com/aelassas/servy/wiki/Building-from-Source)
-* [Troubleshooting](https://github.com/aelassas/servy/wiki/Troubleshooting)
-* [FAQ](https://github.com/aelassas/servy/wiki/FAQ)
+* [Installation Guide](../Installation-Guide)
+* [Usage](../Usage)
+* [CLI](../Servy-CLI)
+* [Architecture](../Architecture)
+* [Building from Source](../Building-from-Source)
+* [Troubleshooting](../Troubleshooting)
 * [Roadmap](https://github.com/aelassas/servy#roadmap)
+* [FAQ](../FAQ)
