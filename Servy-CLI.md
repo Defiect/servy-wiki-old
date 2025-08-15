@@ -203,8 +203,8 @@ Below is an example usage of the `install` command with a pre-launch script:
 * `start` — Start a Windows service by name.
 * `stop` — Stop a Windows service by name.
 * `restart` — Restart a Windows service by name.
-* `import` — Import a Windows service configuration into Servy's database.
 * `export` — Export a Servy Windows service configuration to a configuration file.
+* `import` — Import a Windows service configuration into Servy's database.
 * `version` — Show CLI version.
 
 ## Tips
