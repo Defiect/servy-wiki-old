@@ -12,8 +12,8 @@ C:\Program Files\Servy\cli\servy-cli.exe
 ## Basic Usage
 To get started, open a command prompt or PowerShell window, navigate to the CLI folder, and run:
 ```
-PS C:\Program Files\Servy\cli> .\servy-cli help
-Servy.CLI 1.0.0+d6103bb97232f378bcd5c3ac8ce4ccdc6a24d88f
+PS C:\Program Files\Servy\cli> .\servy-cli.exe help
+Servy.CLI 1.0.0+8991a88b22fbe4e6ab547a6583da826efdfe2932
 Copyright © 2025 Akram El Assas. All rights reserved.
 
   install      Install a new service.
@@ -24,11 +24,14 @@ Copyright © 2025 Akram El Assas. All rights reserved.
 
   stop         Stop a Windows service.
 
-  status       Get the current status of a Windows service. Possible results:
-               Stopped, StartPending, StopPending, Running, ContinuePending, 
-               PausePending, Paused.
+  status       Get the current status of a Windows service. Possible results: Stopped,
+               StartPending, StopPending, Running, ContinuePending, PausePending, Paused.
 
   restart      Restart a Windows service.
+
+  export       Export a Servy Windows service configuration to a configuration file.
+
+  import       Import a Windows service configuration into Servy's database.
 
   help         Display more information on a specific command.
 
@@ -200,6 +203,8 @@ Below is an example usage of the `install` command with a pre-launch script:
 * `start` — Start a Windows service by name.
 * `stop` — Stop a Windows service by name.
 * `restart` — Restart a Windows service by name.
+* `import` — Import a Windows service configuration into Servy's database.
+* `export` — Export a Servy Windows service configuration to a configuration file.
 * `version` — Show CLI version.
 
 ## Tips
