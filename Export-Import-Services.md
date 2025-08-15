@@ -1,0 +1,181 @@
+Servy allows you to export and import service configurations via both GUI and CLI.
+
+All services created through Servy (GUI or CLI) are stored in a dedicated database.
+
+The GUI can export both registered and non-registered services.
+
+The CLI can export only services already registered in the Servy database.
+
+# Export
+## GUI
+* Open Servy
+* Fill your service configuration
+* Click on `Export` menu on the top left
+* Choose your export format (XML or JSON)
+* Specify the export file path and confirm
+
+## CLI
+* Navigate to the directory where `servy-cli.exe` is installed
+* Run the following command to export in XML format: `.\servy-cli.exe export -n MyRegisteredService -c xml -p "C:\MyRegisteredService.xml"`
+* Run the following command to export in JSON format: `.\servy-cli.exe export -n MyRegisteredService -c json -p "C:\MyRegisteredService.json"`
+
+Servy registers all services created from GUI or CLI in its dedicated database. When the service is already registered you can export using CLI.
+
+# Import
+## Format
+You can import service configurations in XML or JSON formats.
+
+Only the `Name` and `ExecutablePath` fields are required; all others are optional.
+
+#### Fields
+
+| Field | Type | Required | Description |
+|-------|------|----------|-------------|
+| Name | string | Yes | The unique name of the service. |
+| Description | string? | No | Optional description of the service. |
+| ExecutablePath | string | Yes | Path to the executable of the service. |
+| StartupDirectory | string? | No | Optional startup directory for the service executable. |
+| Parameters | string? | No | Optional parameters to pass to the service executable. |
+| StartupType | int? | No | Startup type of the service (integer value from [StartupType](#startuptype) table). |
+| Priority | int? | No | Process priority of the service (integer value from [Priority](#priority) table). |
+| StdoutPath | string? | No | Optional path for the standard output log. |
+| StderrPath | string? | No | Optional path for the standard error log. |
+| EnableRotation | bool? | No | Whether log rotation is enabled. |
+| RotationSize | int? | No | Maximum size of the log file in bytes before rotation. |
+| EnableHealthMonitoring | bool? | No | Whether health monitoring is enabled. |
+| HeartbeatInterval | int? | No | Heartbeat interval in seconds for health monitoring. |
+| MaxFailedChecks | int? | No | Maximum number of consecutive failed health checks before triggering recovery. |
+| RecoveryAction | int? | No | Recovery action (integer value from [RecoveryAction](#recoveryaction) table). |
+| MaxRestartAttempts | int? | No | Maximum number of restart attempts if the service fails. |
+| EnvironmentVariables | string? | No | Optional environment variables, in `key=value` format separated by semicolons. |
+| ServiceDependencies | string? | No | Optional names of dependent services, separated by semicolons. |
+| RunAsLocalSystem | bool? | No | Whether to run the service as LocalSystem account. |
+| UserAccount | string? | No | Optional user account name to run the service under. |
+| Password | string? | No | Optional password for the user account (stored encrypted in the database). |
+| PreLaunchExecutablePath | string? | No | Optional path to an executable that runs before the service starts. |
+| PreLaunchStartupDirectory | string? | No | Optional startup directory for the pre-launch executable. |
+| PreLaunchParameters | string? | No | Optional parameters for the pre-launch executable. |
+| PreLaunchEnvironmentVariables | string? | No | Optional environment variables for the pre-launch executable, in `key=value` format. |
+| PreLaunchStdoutPath | string? | No | Optional path for the pre-launch executable's standard output log. |
+| PreLaunchStderrPath | string? | No | Optional path for the pre-launch executable's standard error log. |
+| PreLaunchTimeoutSeconds | int? | No | Maximum time in seconds to wait for the pre-launch executable to complete. |
+| PreLaunchRetryAttempts | int? | No | Maximum number of retry attempts for the pre-launch executable. |
+| PreLaunchIgnoreFailure | bool? | No | Whether to ignore failure of the pre-launch executable. |
+
+### StartupType
+
+| Value | Name      | Description |
+|-------|-----------|-------------|
+| 2     | Automatic | The service starts automatically by the Service Control Manager during system startup. |
+| 3     | Manual    | The service must be started manually by the user or an application. |
+| 4     | Disabled  | The service is disabled and cannot be started. |
+
+### Priority
+
+| Value | Name        | Description |
+|-------|-------------|-------------|
+| 0     | Idle        | The process runs only when the system is idle and other processes are not using the CPU. This is the lowest priority level. |
+| 1     | BelowNormal | The process has below normal priority, less than normal but higher than idle. |
+| 2     | Normal      | The process has normal priority, which is the default priority for processes. |
+| 3     | AboveNormal | The process has above normal priority, higher than normal but lower than high. |
+| 4     | High        | The process has high priority, it receives more CPU time compared to normal priority. |
+| 5     | RealTime    | The process has real-time priority, the highest priority. Use with caution as it can monopolize CPU resources and starve other processes. |
+
+### RecoveryAction
+
+| Value | Name             | Description |
+|-------|------------------|-------------|
+| 0     | None             | No action will be taken. |
+| 1     | RestartService   | Restart the service. |
+| 2     | RestartProcess   | Restart the process. |
+| 3     | RestartComputer  | Restart the computer. |
+ 
+## XML Sample
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<ServiceDto>
+  <Name>MyTestService</Name>
+  <Description>Sample service for testing import</Description>
+  <ExecutablePath>C:\Program Files\TestService\TestService.exe</ExecutablePath>
+  <StartupDirectory>C:\Program Files\TestService</StartupDirectory>
+  <Parameters>-arg1 -arg2</Parameters>
+  <StartupType>2</StartupType>
+  <Priority>1</Priority>
+  <StdoutPath>C:\Logs\TestService_out.log</StdoutPath>
+  <StderrPath>C:\Logs\TestService_err.log</StderrPath>
+  <EnableRotation>true</EnableRotation>
+  <RotationSize>1048576</RotationSize>
+  <EnableHealthMonitoring>true</EnableHealthMonitoring>
+  <HeartbeatInterval>30</HeartbeatInterval>
+  <MaxFailedChecks>3</MaxFailedChecks>
+  <RecoveryAction>1</RecoveryAction>
+  <MaxRestartAttempts>5</MaxRestartAttempts>
+  <EnvironmentVariables>PATH=C:\Windows\System32;TEMP=C:\Temp</EnvironmentVariables>
+  <ServiceDependencies>ServiceA;ServiceB</ServiceDependencies>
+  <RunAsLocalSystem>false</RunAsLocalSystem>
+  <UserAccount>.\TestUser</UserAccount>
+  <Password>secret123</Password>
+  <PreLaunchExecutablePath>C:\Program Files\TestService\PreLaunch.exe</PreLaunchExecutablePath>
+  <PreLaunchStartupDirectory>C:\Program Files\TestService</PreLaunchStartupDirectory>
+  <PreLaunchParameters>-preArg1 -preArg2</PreLaunchParameters>
+  <PreLaunchEnvironmentVariables>CONFIG=C:\Config;LOGS=C:\Logs</PreLaunchEnvironmentVariables>
+  <PreLaunchStdoutPath>C:\Logs\PreLaunch_out.log</PreLaunchStdoutPath>
+  <PreLaunchStderrPath>C:\Logs\PreLaunch_err.log</PreLaunchStderrPath>
+  <PreLaunchTimeoutSeconds>60</PreLaunchTimeoutSeconds>
+  <PreLaunchRetryAttempts>2</PreLaunchRetryAttempts>
+  <PreLaunchIgnoreFailure>true</PreLaunchIgnoreFailure>
+</ServiceDto>
+```
+### JSON Sample
+
+```json
+{
+  "Name": "MyTestService",
+  "Description": "Sample service for testing import",
+  "ExecutablePath": "C:\\Program Files\\TestService\\TestService.exe",
+  "StartupDirectory": "C:\\Program Files\\TestService",
+  "Parameters": "-arg1 -arg2",
+  "StartupType": 2,
+  "Priority": 1,
+  "StdoutPath": "C:\\Logs\\TestService_out.log",
+  "StderrPath": "C:\\Logs\\TestService_err.log",
+  "EnableRotation": true,
+  "RotationSize": 1048576,
+  "EnableHealthMonitoring": true,
+  "HeartbeatInterval": 30,
+  "MaxFailedChecks": 3,
+  "RecoveryAction": 1,
+  "MaxRestartAttempts": 5,
+  "EnvironmentVariables": "PATH=C:\\Windows\\System32;TEMP=C:\\Temp",
+  "ServiceDependencies": "ServiceA;ServiceB",
+  "RunAsLocalSystem": false,
+  "UserAccount": ".\\TestUser",
+  "Password": "secret123",
+  "PreLaunchExecutablePath": "C:\\Program Files\\TestService\\PreLaunch.exe",
+  "PreLaunchStartupDirectory": "C:\\Program Files\\TestService",
+  "PreLaunchParameters": "-preArg1 -preArg2",
+  "PreLaunchEnvironmentVariables": "CONFIG=C:\\Config;LOGS=C:\\Logs",
+  "PreLaunchStdoutPath": "C:\\Logs\\PreLaunch_out.log",
+  "PreLaunchStderrPath": "C:\\Logs\\PreLaunch_err.log",
+  "PreLaunchTimeoutSeconds": 60,
+  "PreLaunchRetryAttempts": 2,
+  "PreLaunchIgnoreFailure": true
+}
+```
+
+## GUI
+* Open Servy
+* Fill your service configuration
+* Click on `Export` menu on the top left
+* Choose your import format (XML or JSON)
+* Choose the file to import
+
+If valid, the configuration is saved in the database and displayed in the UI.
+
+## CLI
+* Navigate to the directory where `servy-cli.exe` is installed
+* Run the following command to export in XML format: `.\servy-cli.exe import -c xml -p "C:\MyRegisteredService.xml"`
+* Run the following command to export in JSON format: `.\servy-cli.exe import -c json -p "C:\MyRegisteredService.json"`
+
+If valid, the configuration is saved in the database and displayed in the UI.
