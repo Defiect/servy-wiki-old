@@ -10,22 +10,26 @@ The CLI can export only services already registered in the Servy database.
 ## GUI
 * Open Servy
 * Fill your service configuration
-* Click on `Export` menu on the top left
+* Click on **Export** menu on the top left
 * Choose your export format (XML or JSON)
 * Specify the export file path and confirm
 
 ## CLI
-* Navigate to the directory where `servy-cli.exe` is installed
-* Run the following command to export in XML format: `.\servy-cli.exe export -n MyRegisteredService -c xml -p "C:\MyRegisteredService.xml"`
-* Run the following command to export in JSON format: `.\servy-cli.exe export -n MyRegisteredService -c json -p "C:\MyRegisteredService.json"`
-
-Servy registers all services created from GUI or CLI in its dedicated database. When the service is already registered you can export using CLI.
+* Navigate to the directory containing **servy-cli.exe**
+* Run the following command to export in XML format:
+  ```
+  .\servy-cli.exe export -n MyRegisteredService -c xml -p "C:\MyRegisteredService.xml"
+  ```
+* Run the following command to export in JSON format:
+  ```
+  .\servy-cli.exe export -n MyRegisteredService -c json -p "C:\MyRegisteredService.json"
+  ```
 
 # Import
 ## Format
 You can import service configurations in XML or JSON formats.
 
-Only the `Name` and `ExecutablePath` fields are required; all others are optional.
+Only the **Name** and **ExecutablePath** fields are required; all others are optional.
 
 #### Fields
 
@@ -174,8 +178,14 @@ Only the `Name` and `ExecutablePath` fields are required; all others are optiona
 If valid, the configuration is saved in the database and displayed in the UI.
 
 ## CLI
-* Navigate to the directory where `servy-cli.exe` is installed
-* Run the following command to export in XML format: `.\servy-cli.exe import -c xml -p "C:\MyRegisteredService.xml"`
-* Run the following command to export in JSON format: `.\servy-cli.exe import -c json -p "C:\MyRegisteredService.json"`
+* Navigate to the directory containing **servy-cli.exe**
+* Run the following command to export in XML format:
+  ```
+  .\servy-cli.exe import -c xml -p "C:\MyRegisteredService.xml"
+  ```
+* Run the following command to export in JSON format:
+  ```
+  .\servy-cli.exe import -c json -p "C:\MyRegisteredService.json"
+  ```
 
 If valid, the configuration is saved in the database and displayed in the UI.
