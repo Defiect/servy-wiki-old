@@ -42,6 +42,11 @@ Servy supports running an **optional script or executable before the main servic
 
 The pre-launch script is executed **synchronously**. If it fails or times out (and **Ignore Failure** is disabled), the main service will not start.
 
+## Export/Import Services
+
+Servy allows you to export and import service configurations through both its GUI and CLI.
+
+For detailed instructions, see the full documentation: [Export/Import Services](../Export-Import-Services)
 
 ## Managing Services
 
