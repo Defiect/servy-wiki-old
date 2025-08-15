@@ -2,6 +2,7 @@
 1. [Installation Guide](./Installation-Guide)
 1. [Usage](./Usage)
 1. [CLI](./Servy-CLI)
+1. [Export/Import Services](./Export-Import-Services)
 1. [Architecture](./Architecture)
 1. [Building from Source](./Building-from-Source)
 1. [Troubleshooting](./Troubleshooting)
