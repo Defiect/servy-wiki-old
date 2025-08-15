@@ -46,7 +46,7 @@ The pre-launch script is executed **synchronously**. If it fails or times out (a
 
 Servy allows you to export and import service configurations through both its GUI and CLI.
 
-For detailed instructions, see the full documentation: [Export/Import Services](../Export-Import-Services)
+For detailed instructions, see the full documentation: [Export/Import Services](./Export-Import-Services)
 
 ## Managing Services
 
