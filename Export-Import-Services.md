@@ -171,7 +171,7 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
 ## GUI
 * Open Servy
 * Fill your service configuration
-* Click on `Export` menu on the top left
+* Click on **Import** menu on the top left
 * Choose your import format (XML or JSON)
 * Choose the file to import
 
