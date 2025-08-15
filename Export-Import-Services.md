@@ -1,10 +1,19 @@
-Servy allows you to export and import service configurations via both GUI and CLI.
+Servy supports exporting and importing service configurations through both the GUI and the CLI.
 
-All services created through Servy (GUI or CLI) are stored in a dedicated database.
+All services created via Servy, whether through the GUI or CLI, are stored in a dedicated SQLite database.
 
 The GUI can export both registered and non-registered services.
 
 The CLI can export only services already registered in the Servy database.
+
+The default database path is:
+```
+C:\ProgramData\Servy\db\Servy.db
+```
+
+You can change this path by editing:
+* `appsettings.json` – when running the .NET 8.0 version
+* `servy-cli.exe.config` – when running the .NET Framework 4.8 version
 
 # Export
 ## GUI
