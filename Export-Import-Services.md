@@ -25,6 +25,8 @@ The CLI can export only services already registered in the Servy database.
   .\servy-cli.exe export -n MyRegisteredService -c json -p "C:\MyRegisteredService.json"
   ```
 
+If the specified service is not found in Servy's database, the CLI will terminate with an exitCode of **1**.
+
 # Import
 ## Format
 You can import service configurations in XML or JSON formats.
