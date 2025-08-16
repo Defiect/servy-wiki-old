@@ -33,7 +33,7 @@ The Servy solution consists of six main projects:
 
 ## Architecture Layers
 
-Servy follows a layered architecture pattern, separating responsibilities into distinct tiers for clarity, maintainability, and testability:
+Servy follows  Clean Architecture principles, separating responsibilities into distinct tiers for clarity, maintainability, and testability:
 
 ```
 ┌───────────────────────────────────┐
@@ -75,6 +75,42 @@ Servy follows a layered architecture pattern, separating responsibilities into d
 │ checks and restart policies.      │
 │                                   │
 └───────────────────────────────────┘
+```
+
+The diagram below represents Servy’s layered architecture following Clean Architecture principles. At the center is the Core layer (`Servy.Core`), which contains the domain entities (`Service`) and abstractions/interfaces (`IServiceRepository`, `IServiceManager`). This layer is independent of external dependencies, ensuring business logic remains decoupled and testable.
+
+The Infrastructure layer (`Servy.Infrastructure`) implements the Core interfaces, providing concrete functionality like database persistence (`ServiceRepository`), XML/JSON serialization, and password encryption. External services and APIs are only referenced here, not in the Core, following the dependency inversion principle.
+
+The Application or Orchestrator layer (for example, `ServiceManager`) coordinates domain operations, calling repositories and services, without containing business rules itself. In Clean Architecture terms, dependencies point inwards toward the Core, ensuring the inner domain remains stable even as infrastructure changes.
+
+This separation allows for flexible testing, easier maintenance, and adaptability, as the domain logic does not rely on concrete implementations or frameworks.
+
+
+```mermaid
+flowchart TB
+    subgraph Core ["Servy.Core"]
+        A[Service Domain Model] 
+        B[IServiceRepository Interface]
+        C[IServiceManager Interface]
+    end
+
+    subgraph Infrastructure ["Servy.Infrastructure"]
+        D[ServiceRepository Implementation]
+        E[Xml/Json Serialization Services]
+        F[SecurePassword Service]
+    end
+
+    subgraph Application ["Application / Orchestrator"]
+        G[ServiceManager]
+    end
+
+    %% Dependencies
+    D --> B
+    E --> B
+    F --> B
+    G --> A
+    G --> B
+    G --> D
 ```
 
 ## Project Details
