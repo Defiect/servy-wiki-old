@@ -24,3 +24,13 @@ Servy is available in two versions to support different Windows environments, en
 3. Launch Servy from the Start Menu or desktop shortcut.
 
 Alternatively, you can download and run the portable (ZIP) version without installation.
+
+## Antivirus and Microsoft Defender Exclusion
+
+To ensure smooth operation of the Servy Windows services, it is recommended to add the following folder to your Microsoft Defender or third-party antivirus exclusion list:
+```
+C:\ProgramData\Servy
+```
+
+This prevents antivirus software from interfering with the execution of service binaries and log files managed by Servy.
+
