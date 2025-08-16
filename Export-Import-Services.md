@@ -6,14 +6,10 @@ The GUI can export both registered and non-registered services.
 
 The CLI can export only services already registered in the Servy database.
 
-The default database path is:
+The database is located here:
 ```
 C:\ProgramData\Servy\db\Servy.db
 ```
-
-You can change this path by editing:
-* `appsettings.json` – when running the .NET 8.0 version
-* `servy-cli.exe.config` – when running the .NET Framework 4.8 version
 
 # Export
 ## GUI
