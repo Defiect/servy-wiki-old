@@ -6,7 +6,7 @@ The GUI can export both registered and non-registered services.
 
 The CLI can export only services already registered in the Servy database.
 
-The database is located here:
+The database is located at:
 ```
 C:\ProgramData\Servy\db\Servy.db
 ```
