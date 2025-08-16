@@ -35,5 +35,5 @@ To ensure smooth operation of the Servy Windows services, it is recommended to a
 C:\ProgramData\Servy
 ```
 
-This prevents antivirus software from interfering with the execution of service binaries and log files managed by Servy.
+This prevents antivirus software from interfering with the execution of service binaries managed by Servy.
 
