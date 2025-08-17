@@ -177,12 +177,11 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
 
 ## GUI
 * Open Servy
-* Fill your service configuration
 * Click on **Import** menu on the top left
 * Choose your import format (XML or JSON)
 * Choose the file to import
 
-If valid, the configuration is saved in the database and displayed in the UI.
+If valid, the configuration is  displayed in the UI. If the service is installed, the configuration will be saved to the database.
 
 ## CLI
 * Navigate to the directory containing **servy-cli.exe**
@@ -195,4 +194,4 @@ If valid, the configuration is saved in the database and displayed in the UI.
   .\servy-cli.exe import -c json -p "C:\MyRegisteredService.json"
   ```
 
-If valid, the configuration is saved in the database and displayed in the UI.
+If valid, the configuration is saved to the database.
