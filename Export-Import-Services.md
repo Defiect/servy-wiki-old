@@ -30,7 +30,7 @@ C:\ProgramData\Servy\db\Servy.db
   .\servy-cli.exe export -n MyRegisteredService -c json -p "C:\MyRegisteredService.json"
   ```
 
-If the specified service is not found in Servy's database, the CLI will terminate with an exitCode of **1**.
+If the specified service is not found in Servy's database, the CLI will terminate with an `exitCode` of 1.
 
 # Import
 ## Format
