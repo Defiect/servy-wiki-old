@@ -32,6 +32,7 @@ It supports Windows 7 SP1 through Windows 11 and Windows Server editions, and is
 * [Usage](./Usage)
 * [CLI](./Servy-CLI)
 * [Export/Import Services](./Export-Import-Services)
+* [Security](./Security)
 * [Architecture](./Architecture)
 * [Building from Source](./Building-from-Source)
 * [Troubleshooting](./Troubleshooting)
