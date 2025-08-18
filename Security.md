@@ -27,5 +27,5 @@ Do this only if:
 
 ## Best Practices
 * **Backup first:** Always keep a secure backup of the existing key/IV before making changes.
-* **Restart required:** Restart the Servy services after modifying these files.
+* **Restart required:** Restart Servy App after modifying these files.
 * **Restrict access:** Ensure the security folder has restricted permissions so only trusted administrators can access it.
