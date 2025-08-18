@@ -11,6 +11,8 @@ The database is located at:
 C:\ProgramData\Servy\db\Servy.db
 ```
 
+Passwords are securely encrypt using AES encryption with a key and IV protected via Windows DPAPI. You can find detailed information in [Security](./Security) page.
+
 # Export
 ## GUI
 * Open Servy
