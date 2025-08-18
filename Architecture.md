@@ -6,6 +6,7 @@
   - [Servy (Main Application)](#servy-main-application)
   - [Servy.CLI (CLI)](#servy-cli-cli)
   - [Servy.Core (Core Library)](#servycore-core-library)
+  - [Servy.Infrastructure (Infrastructure layer)](#servyinfrastructure-infrastructure-layer)
   - [Servy.Service (Windows Service)](#servyservice-windows-service)
   - [Servy.Restarter (Restart Manager)](#servyrestarter-restart-manager)
 - [Design Patterns](#design-patterns)
@@ -572,6 +573,44 @@ classDiagram
   ServiceManager ..> NativeMethods : uses
 ```
 
+### Servy.Infrastructure (Infrastructure layer)
+
+The **Infrastructure Layer** is implemented in the `Servy.Infrastructure` project.  
+It is responsible for all **data persistence and retrieval operations**, as well as integration with external systems such as configuration files or platform APIs.  
+
+#### Responsibilities
+
+- **Database Access** – Interacts with Servy’s SQLite database (`Servy.db` by default in `C:\ProgramData\Servy\db\`).
+- **Data Persistence** – Reads and writes service configurations, logs, and related metadata.
+- **Configuration Management** – Loads and saves application-level settings from `appsettings.json` or `.exe.config`.
+- **External Integration** – Provides low-level communication with operating system components or external libraries.
+
+#### Dapper ORM
+
+Servy.Infrastructure uses **[Dapper](https://github.com/DapperLib/Dapper)**, a lightweight Object–Relational Mapper (ORM) for .NET, to map database rows to strongly-typed C# objects.  
+
+**Key benefits of using Dapper in Servy:**
+
+- **Performance** – Minimal overhead compared to raw ADO.NET, making it suitable for high-frequency queries.
+- **Simplicity** – Allows writing SQL directly for clarity and control.
+- **Type Safety** – Automatically maps query results to Servy’s DTOs and entity classes.
+
+#### Usage Pattern
+
+1. **Define SQL Queries** – Queries are written explicitly in the repository classes.  
+2. **Execute with Dapper** – `IDbConnection` is used with Dapper’s extension methods such as `Query<T>()` and `Execute()`.  
+3. **Return Mapped Objects** – Results are returned as domain entities or DTOs to the Business Logic Layer (`Servy.Core`).  
+```cs
+using (var connection = new SQLiteConnection(connectionString))
+{
+    return connection.Query<ServiceDto>(
+        "SELECT * FROM Services WHERE Name = @Name",
+        new { Name = serviceName }
+    ).FirstOrDefault();
+}
+```
+By keeping all persistence logic in `Servy.Infrastructure`, Servy maintains **separation of concerns**, ensuring that higher layers (Core, CLI, GUI) remain independent of the underlying storage mechanism.
+
 ### Servy.Service (Windows Service)
 
 Windows Service executable that wraps and manages target processes.
@@ -884,44 +923,6 @@ classDiagram
   IServiceController <|-- ServiceController
   ServiceController --> System.ServiceProcess.ServiceController : wraps
 ```
-
-### Servy.Infrastructure (Infrastructure layer)
-
-The **Infrastructure Layer** is implemented in the `Servy.Infrastructure` project.  
-It is responsible for all **data persistence and retrieval operations**, as well as integration with external systems such as configuration files or platform APIs.  
-
-#### Responsibilities
-
-- **Database Access** – Interacts with Servy’s SQLite database (`Servy.db` by default in `C:\ProgramData\Servy\db\`).
-- **Data Persistence** – Reads and writes service configurations, logs, and related metadata.
-- **Configuration Management** – Loads and saves application-level settings from `appsettings.json` or `.exe.config`.
-- **External Integration** – Provides low-level communication with operating system components or external libraries.
-
-#### Dapper ORM
-
-Servy.Infrastructure uses **[Dapper](https://github.com/DapperLib/Dapper)**, a lightweight Object–Relational Mapper (ORM) for .NET, to map database rows to strongly-typed C# objects.  
-
-**Key benefits of using Dapper in Servy:**
-
-- **Performance** – Minimal overhead compared to raw ADO.NET, making it suitable for high-frequency queries.
-- **Simplicity** – Allows writing SQL directly for clarity and control.
-- **Type Safety** – Automatically maps query results to Servy’s DTOs and entity classes.
-
-#### Usage Pattern
-
-1. **Define SQL Queries** – Queries are written explicitly in the repository classes.  
-2. **Execute with Dapper** – `IDbConnection` is used with Dapper’s extension methods such as `Query<T>()` and `Execute()`.  
-3. **Return Mapped Objects** – Results are returned as domain entities or DTOs to the Business Logic Layer (`Servy.Core`).  
-```cs
-using (var connection = new SQLiteConnection(connectionString))
-{
-    return connection.Query<ServiceDto>(
-        "SELECT * FROM Services WHERE Name = @Name",
-        new { Name = serviceName }
-    ).FirstOrDefault();
-}
-```
-By keeping all persistence logic in `Servy.Infrastructure`, Servy maintains **separation of concerns**, ensuring that higher layers (Core, CLI, GUI) remain independent of the underlying storage mechanism.
 
 
 ## Design Patterns
