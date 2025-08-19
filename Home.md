@@ -7,6 +7,7 @@ It supports Windows 7 SP1 through Windows 11 and Windows Server editions, and is
 ## Key Benefits
 
 * Run any executable as a Windows service — Node.js, Python, .NET, Java, Go, Rust, PHP, Ruby, or any other app.
+* Service management — Quickly monitor and manage all Servy services with Servy Manager
 * Custom working directory — ensures apps behave correctly even if they rely on relative paths, config files, or local assets.
 * Health checks and automatic recovery — keeps services running reliably with configurable restart policies.
 * Pre-launch scripts — execute tasks like fetching secrets or preparing configs before starting the main service.
