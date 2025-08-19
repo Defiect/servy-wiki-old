@@ -1,0 +1,65 @@
+# Servy Manager
+
+<img width="912" height="468" alt="servy-manager" src="https://github.com/user-attachments/assets/7217dc1a-24f4-42a1-aa7a-3b157260aca0" />
+
+Servy Manager is a utility for Servy that provides a centralized interface to manage all services installed or imported into Servy.  
+
+All services installed by Servy are persisted in a local database. Servy Manager displays these services and allows you to manage them easily:  
+
+- Search installed or imported services  
+- Install / Uninstall services  
+- Start / Stop / Restart services  
+- Remove services  
+- Export configurations in XML / JSON
+- Open and edit service configuration directly  
+
+In addition, Servy Manager allows you to import service configurations (XML/JSON) into Servy's database without immediately installing them. You can choose to install these imported services later.
+
+
+
+## Features
+
+- Service listing: View all services installed or imported in Servy  
+- Service control: Start, stop, and restart services  
+- Service installation: Install services from configuration files, uninstall/remove services
+- Export: Save service configuration in XML or JSON  
+- Import: Import configurations without installation  
+- Configuration editor: Open and edit service configurations  
+- Search: Quickly find a specific service  
+
+
+
+## Availability
+
+Servy Manager is distributed in multiple editions to cover modern and older systems:  
+
+- .NET 8.0 (recommended)  
+  - Self-contained installer  
+  - Self-contained portable (no installation required)
+  - Does not require any .NET runtime
+
+- .NET Framework 4.8 (for older systems)  
+  - Installer package  
+  - Portable package
+  - Requires .NET Framework 4.8 Runtime  
+
+
+
+## Usage
+
+1. Launch Servy Manager  
+2. Browse the list of services already installed or imported  
+3. Use the context menu to:  
+   - Start/stop/restart a service  
+   - Open/edit a configuration  
+   - Export a configuration to XML/JSON  
+   - Import a configuration into the database  
+4. To install a new service, import its configuration and then install it from the UI  
+
+
+## See Also
+
+- [Servy Overview](./Home)  
+- [Usage](./Usage)  
+- [Export/Import Services](./Export-Import-Services)
+
