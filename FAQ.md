@@ -1,7 +1,6 @@
 **Q: How does Servy compare to WinSW?**  
 **A:** WinSW is a solid tool but lacks some flexibility. It doesn't have a graphical user interface and is primarily an XML-configured Windows service wrapper for running executables as services. While WinSW supports setting a working directory via its `<workingdirectory>` XML element, its health check and automatic recovery features are limited compared to Servy. WinSW's restart strategies rely mainly on exit codes or service failures but don't provide active health checks (like heartbeat monitoring) or advanced recovery options such as restarting the child process or the entire system after repeated failures. Servy adds more granular health monitoring, flexible recovery actions, and a modern UI for easier management, which WinSW lacks.
 
-
 **Q: Why do I need admin privileges?**  
 **A:** Creating and controlling Windows services requires elevated permissions.
 
@@ -26,3 +25,5 @@
 **Q: Does Servy support automatic restarts?**  
 **A:** Yes, it includes health checks and configurable automatic recovery and restart policies.
 
+**Q: How do I update a service's configuration?**  
+**A:** If a service is already installed, you can update its configuration—such as description, executable path, user account, and other options—through Servy Manager. Simply open the service's configuration, make your changes, and click Install to apply them. Finally, restart the service to ensure all changes take effect.
