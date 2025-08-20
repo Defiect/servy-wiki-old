@@ -12,7 +12,7 @@ C:\Program Files\Servy\servy-cli.exe
 ## Basic Usage
 To get started, open a command prompt or PowerShell window, navigate to the CLI folder, and run:
 ```
-PS C:\Program Files\Servy\cli> .\servy-cli.exe help
+PS C:\Program Files\Servy> .\servy-cli.exe help
 Servy.CLI 1.0.0+8991a88b22fbe4e6ab547a6583da826efdfe2932
 Copyright © 2025 Akram El Assas. All rights reserved.
 
@@ -41,7 +41,7 @@ Copyright © 2025 Akram El Assas. All rights reserved.
 ## Command Help
 For detailed help on any command, append the command name after `--help`. For example, to get help for the `start` command:
 ```
-PS C:\Program Files\Servy\cli> .\servy-cli start --help
+PS C:\Program Files\Servy> .\servy-cli start --help
 Servy.CLI 1.0.0+98dbe218852cc1ca08a0734aee4003a039dae976
 Copyright © 2025 Akram El Assas. All rights reserved.
 
@@ -56,7 +56,7 @@ Copyright © 2025 Akram El Assas. All rights reserved.
 The main command for installing a Windows service is `install`. Here is its detailed usage:
 
 ```
-S C:\Program Files\Servy\cli> .\servy-cli install --help
+S C:\Program Files\Servy> .\servy-cli install --help
 Servy.CLI 1.0.0+d6103bb97232f378bcd5c3ac8ce4ccdc6a24d88f
 Copyright © 2025 Akram El Assas. All rights reserved.
 
