@@ -6,7 +6,7 @@ You can either download the standalone portable CLI executable or install the fu
 
 If you choose to install Servy, the CLI executable will be available at:
 ```
-C:\Program Files\Servy\cli\servy-cli.exe 
+C:\Program Files\Servy\servy-cli.exe 
 ```
 
 ## Basic Usage
