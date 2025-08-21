@@ -1,6 +1,9 @@
 ## Overview
 
-<img width="912" height="468" alt="servy-manager" src="https://github.com/user-attachments/assets/7217dc1a-24f4-42a1-aa7a-3b157260aca0" />
+<img width="986" height="593" alt="servy-gui-services" src="https://github.com/user-attachments/assets/20c462c5-fdd2-4da1-b398-ac8de3f009a1" />
+
+<img width="986" height="593" alt="servy-gui-logs" src="https://github.com/user-attachments/assets/4a2d5aca-478d-40ee-a9a2-860105b6f61f" />
+
 
 Servy Manager is a utility for Servy that provides a centralized interface to manage all services installed or imported into Servy.  
 
@@ -12,6 +15,7 @@ All services installed by Servy are persisted in a local database. Servy Manager
 - Remove services  
 - Export configurations in XML / JSON
 - Open and edit service configuration directly  
+- Service Logs with search by log level, date and keyword
 
 In addition, Servy Manager allows you to import service configurations (XML/JSON) into Servy's database without immediately installing them. You can choose to install these imported services later.
 
@@ -26,7 +30,7 @@ In addition, Servy Manager allows you to import service configurations (XML/JSON
 - Import: Import configurations without installation  
 - Configuration editor: Open and edit service configurations  
 - Search: Quickly find a specific service  
-
+- Logs: Quickly search logs by log level, date and keyword
 
 
 ## Availability
