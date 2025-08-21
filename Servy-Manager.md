@@ -1,6 +1,6 @@
 ## Overview
 
-<img width="986" height="593" alt="servy-gui-services" src="https://github.com/user-attachments/assets/20c462c5-fdd2-4da1-b398-ac8de3f009a1" />
+<img width="986" height="593" alt="servy-gui-services" src="https://github.com/user-attachments/assets/dc5e8133-27a0-44f5-9228-da2af731ffd4" />
 
 <img width="986" height="593" alt="servy-gui-logs" src="https://github.com/user-attachments/assets/4a2d5aca-478d-40ee-a9a2-860105b6f61f" />
 
