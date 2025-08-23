@@ -38,4 +38,4 @@ Only replace these files if:
 * **Encryption errors:** If Servy cannot decrypt stored passwords, verify that the key and IV files exist and are intact
 * **Corrupted files:** If either file is corrupted or partially overwritten, previously encrypted passwords will be unrecoverable
 * **Permissions issues:** Ensure Servy app have sufficient access to read the key and IV files in `C:\ProgramData\Servy\security`
-* **User account mismatch:** Although LocalMachine scope is used, very restrictive security settings may prevent some service accounts from accessing the files
+* **User account mismatch:** Although `LocalMachine` scope is used, very restrictive security settings may prevent some service accounts from accessing the files
