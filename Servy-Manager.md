@@ -58,7 +58,7 @@ Servy Manager is distributed in multiple editions to cover modern and older syst
    - Open/edit a configuration  
    - Export a configuration to XML/JSON  
    - Import a configuration into the database  
-4. To install a new service, import its configuration and then install it from the UI  
+4. To install a new service, import its configuration and then install it via the UI, or use Servy Configurator for interactive setup
 
 
 ## See Also
