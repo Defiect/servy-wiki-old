@@ -30,9 +30,10 @@ Alternatively, you can download and run the portable (ZIP) version without insta
 
 ## Antivirus and Microsoft Defender Exclusion
 
-To ensure smooth operation of the Servy Windows services, it is recommended to add the following folder to your Microsoft Defender or third-party antivirus exclusion list:
+To ensure smooth operation of the Servy Windows services, it is recommended to add the following foldesr to your Microsoft Defender or third-party antivirus exclusion list:
 ```
 C:\ProgramData\Servy
+C:\Program Files\Servy
 ```
 
 This prevents antivirus software from interfering with the execution of service binaries managed by Servy.
