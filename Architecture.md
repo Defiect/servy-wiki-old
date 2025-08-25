@@ -22,12 +22,13 @@ Designed as an open-source alternative to NSSM, Servy is built entirely in C# fo
 
 ## Project Structure
 
-The Servy solution consists of seven main projects:
+The Servy solution consists of eight main projects:
 
 | Project | Type | Description |
 |---------|------|-------------|
 | **Servy** | WPF Application | Main user interface for service configuration and management |
 | **Servy.Manager** | WPF Application | Main user interface for managing and monitoring installed services |
+| **Servy.UI** | WPF Class Library | Shared components, services and WPF utilities|
 | **Servy.CLI** | Console Application | Main CLI for service configuration and management |
 | **Servy.Core** | Class Library | Shared functionality, utilities, and data models |
 | **Servy.Infrastructure** | Class Library | Data access, persistence, and integration with external systems (e.g., SQLite database, configuration files) |
@@ -955,7 +956,7 @@ The Servy architecture implements several well-established design patterns:
 
 | Pattern | Usage | Location |
 |---------|-------|----------|
-| MVVM | Separates the UI (View) from the business logic (Model) using a ViewModel. Extensively used in the Servy UI project for data binding and command handling. | `Servy/ViewModels`, `Servy/Models`, `Servy/MainWindow.xaml` |
+| MVVM | Separates the UI (View) from the business logic (Model) using a ViewModel. Extensively used in the Servy UI and Servy Manager projects for data binding and command handling. | `Servy/ViewModels`, `Servy/Models`, `Servy/MainWindow.xaml` |
 | Factory Method | Used for creating instances of `IServiceControllerWrapper`, `IProcessWrapper`, `IStreamWriter`, `ITimer`, and Dapper-based repository objects. Decouples client code from concrete implementations. | `Servy.Core/Services/ServiceManager.cs`, `Servy.Service/ProcessManagement/ProcessFactory.cs`, `Servy.Service/StreamWriters/StreamWriterFactory.cs`, `Servy.Service/Timers/TimerFactory.cs`, `Servy.Infrastructure/Repositories/RepositoryFactory.cs` |
 | Adapter | `ServiceControllerWrapper` adapts `System.ServiceProcess.ServiceController` to `IServiceControllerWrapper`. `RotatingStreamWriterAdapter` adapts `Servy.Core.IO.RotatingStreamWriter` to `IStreamWriter`. `TimerAdapter` adapts `System.Timers.Timer` to `ITimer`. Dapper-based repositories adapt raw SQL queries to strongly-typed DTOs. | `Servy.Core/Services/ServiceControllerWrapper.cs`, `Servy.Service/.../RotatingStreamWriterAdapter.cs`, `Servy.Service/Timers/TimerAdapter.cs`, `Servy.Infrastructure/Repositories/DapperRepositoryAdapter.cs` |
 | Singleton | The `StartOptionsParser` is a static class, providing a single point of access for parsing command-line arguments. | `Servy.Service/CommandLine/StartOptionsParser.cs` |
