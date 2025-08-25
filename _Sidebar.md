@@ -1,7 +1,7 @@
 1. [Home](./Home)
 1. [Installation Guide](./Installation-Guide)
 1. [Usage](./Usage)
-1. [CLI](./Servy-CLI)
+1. [Servy CLI](./Servy-CLI)
 1. [Servy Manager](./Servy-Manager)
 1. [Export/Import Services](./Export-Import-Services)
 1. [Security](./Security)
