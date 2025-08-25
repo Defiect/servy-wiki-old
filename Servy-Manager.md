@@ -1,6 +1,6 @@
 ## Overview
 
-<img alt="servy-gui-services" src="https://github.com/user-attachments/assets/f065721f-4f68-4c6f-8ede-fb4d87bd2aee" />
+<img alt="servy-gui-services" src="https://github.com/user-attachments/assets/d98c9587-ee85-46ef-b79a-cbef53310f3c" />
 
 <img alt="servy-gui-logs" src="https://github.com/user-attachments/assets/29d4dc95-9fee-4134-b43d-6734ca8bc672" />
 
