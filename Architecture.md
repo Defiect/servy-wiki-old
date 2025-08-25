@@ -4,6 +4,7 @@
 - [Architecture Layers](#architecture-layers)
 - [Project Details](#project-details)
   - [Servy (Main Application)](#servy-main-application)
+  - [Servy Manager](#servy-manager)
   - [Servy.CLI (CLI)](#servy-cli-cli)
   - [Servy.Core (Core Library)](#servycore-core-library)
   - [Servy.Infrastructure (Infrastructure layer)](#servyinfrastructure-infrastructure-layer)
@@ -259,6 +260,28 @@ classDiagram
   MainViewModel ..> IFileDialogService : uses
   MainViewModel ..> IServiceCommands : uses
 ```
+
+### Servy Manager
+
+Servy Manager is the graphical interface for managing Windows services created with Servy. It provides an intuitive and centralized way to install, configure, and control services while persisting all configurations in a local database. Unlike directly working with the Windows Service Control Manager (SCM), Servy Manager adds a layer of convenience, advanced features, and structured service management.
+
+**Key Responsibilities:**
+- Persist service information in a local database to maintain a consistent view of installed and imported services  
+- Provide a user-friendly interface for managing the lifecycle of services (install, start, stop, restart, uninstall, remove)  
+- Allow service configurations to be imported into the database without requiring immediate installation  
+- Offer tools for viewing and editing service configurations directly within the application  
+- Integrate with logging to make monitoring and troubleshooting services faster and more efficient  
+
+
+**Key Features:**
+- Service listing: View all services installed or imported in Servy  
+- Service control: Start, stop, and restart services from the UI  
+- Service installation: Install services from configuration files, uninstall or remove them when no longer needed  
+- Export: Save service configurations in XML or JSON format  
+- Import: Add service configurations to the database without installing them immediately  
+- Configuration editor: Open and edit service configurations directly from the interface  
+- Search: Quickly locate services by name or properties  
+- Logs: Browse service logs with advanced filtering by log level, date, and keyword  
 
 ### Servy CLI (CLI)
 
