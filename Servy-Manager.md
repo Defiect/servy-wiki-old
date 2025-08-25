@@ -1,8 +1,8 @@
 ## Overview
 
-<img width="986" height="593" alt="servy-gui-services" src="https://github.com/user-attachments/assets/df1734d6-8a91-49ef-87ad-0bd4849d35d5" />
+<img alt="servy-gui-services" src="https://github.com/user-attachments/assets/df1734d6-8a91-49ef-87ad-0bd4849d35d5" />
 
-<img width="986" height="593" alt="servy-gui-logs" src="https://github.com/user-attachments/assets/19064078-24d7-4303-bf6d-001b9ae0fc92" />
+<img alt="servy-gui-logs" src="https://github.com/user-attachments/assets/19064078-24d7-4303-bf6d-001b9ae0fc92" />
 
 
 Servy Manager is a utility for Servy that provides a centralized interface to manage all services installed or imported into Servy.  
