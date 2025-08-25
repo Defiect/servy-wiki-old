@@ -612,7 +612,7 @@ It is responsible for all **data persistence and retrieval operations**, as well
 
 #### Dapper ORM
 
-Servy.Infrastructure uses **[Dapper](https://github.com/DapperLib/Dapper)**, a lightweight Object–Relational Mapper (ORM) for .NET, to map database rows to strongly-typed C# objects.  
+Servy.Infrastructure uses [Dapper](https://github.com/DapperLib/Dapper), a lightweight Object–Relational Mapper (ORM) for .NET, to map database rows to strongly-typed C# objects.  
 
 **Key benefits of using Dapper in Servy:**
 
