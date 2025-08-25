@@ -81,7 +81,7 @@ Servy follows  Clean Architecture principles, separating responsibilities into d
 └───────────────────────────────────┘
 ```
 
-The diagram below represents Servy’s layered architecture following Clean Architecture principles. At the center is the Core layer (`Servy.Core`), which contains the domain entities (`Service`) and abstractions/interfaces (`IServiceRepository`, `IServiceManager`). This layer is independent of external dependencies, ensuring business logic remains decoupled and testable.
+The diagram above represents Servy’s layered architecture following Clean Architecture principles. At the center is the Core layer (`Servy.Core`), which contains the domain entities (`Service`) and abstractions/interfaces (`IServiceRepository`, `IServiceManager`). This layer is independent of external dependencies, ensuring business logic remains decoupled and testable.
 
 The Infrastructure layer (`Servy.Infrastructure`) implements the Core interfaces, providing concrete functionality like database persistence (`ServiceRepository`), XML/JSON serialization, and password encryption. External services and APIs are only referenced here, not in the Core, following the dependency inversion principle.
 
