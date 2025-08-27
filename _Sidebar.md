@@ -1,5 +1,6 @@
 1. [Home](./Home)
 1. [Installation Guide](./Installation-Guide)
+1. [Service Event Notifications](./Service-Event-Notifications)
 1. [Usage](./Usage)
 1. [Servy CLI](./Servy-CLI)
 1. [Servy Manager](./Servy-Manager)
