@@ -21,9 +21,7 @@ Servy can notify users when a managed service fails by showing Windows toast not
    - Select: 
    ```
    C:\Program Files\Servy\taskschd\ServyFailureNotification.xml
-   ```
-1. Verify the Task:  
-   - It triggers on any **Servy Error event** (Level=2) in the Application log  
+   ``` 
 
 Once configured, whenever Servy writes an Error event to the Application log, Windows will trigger the task and the user will see a toast notification.
 
@@ -68,12 +66,11 @@ To setup email notifications in case of service failures, proceed as follows:
    ```
    C:\Program Files\Servy\taskschd\ServyFailureEmail.xml
    ```
-1. Verify the Task:  
-   - It triggers on any **Servy Error event** (Level=2) in the Application log  
-1. Configure 
+   In General Tab:
+    * Select Run whether user is logged on or not
+    * Check Run with highest privileges if needed
 
-
-Once configured, whenever Servy writes an Error event to the Application log, Windows will trigger the task and the user will see a toast notification.
+Once configured, whenever Servy writes an Error event to the Application log, Windows will an email notification.
 
 ## Limitations
 
