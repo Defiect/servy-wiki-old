@@ -187,11 +187,11 @@ If valid, the configuration is  displayed in the UI. If the service is installed
 
 ## CLI
 * Navigate to the directory containing **servy-cli.exe**
-* Run the following command to export in XML format:
+* Run the following command to import in XML format:
   ```
   .\servy-cli.exe import -c xml -p "C:\MyRegisteredService.xml"
   ```
-* Run the following command to export in JSON format:
+* Run the following command to import in JSON format:
   ```
   .\servy-cli.exe import -c json -p "C:\MyRegisteredService.json"
   ```
