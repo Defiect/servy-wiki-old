@@ -29,7 +29,7 @@ Once configured, whenever Servy writes an Error event to the Application log, Wi
 
 You can also run the notification script manually in a PowerShell window:
 
-`C:\Program Files\Servy\taskschd\Show-ServiceFailure.ps1`
+`C:\Program Files\Servy\taskschd\ServyFailureNotification.ps1`
 
 The script will automatically detect the **latest Servy error event** and show a toast with the **service name** and **error message**.
 
