@@ -70,16 +70,16 @@ To setup email notifications in case of service failures, proceed as follows:
     * Select Run whether user is logged on or not
     * Check Run with highest privileges if needed
 
-Once configured, whenever Servy writes an Error event to the Application log, Windows will an email notification.
+Once configured, whenever Servy writes an Error event to the Application log, Windows will send an email notification.
 
 ## Limitations
 
 - Interactive session required: Toast notifications only appear if the user is logged in  
-- Task Scheduler: Must be set to “Run only when user is logged on”  
+- Task Scheduler: Must be set to "Run only when user is logged on" for toast notifications
 - Event Log dependency: Notifications trigger only on Servy Error events (Level=2) written to the Application log  
 
 ## Tips
 
 - You can **customize the toast script** if you want different titles or messages  
-- Keep the PowerShell script path consistent with the Scheduled Task  
+- Keep the PowerShell script paths consistent with the Scheduled Task  
 - Combine with email notifications for maximum reliability
