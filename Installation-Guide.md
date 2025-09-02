@@ -28,6 +28,26 @@ Servy is available in two versions to support different Windows environments, en
 
 Alternatively, you can download and run the portable (ZIP) version without installation.
 
+## Silent Install
+
+You can install Servy silently (without any UI) from an administrator command prompt using the following commands:
+
+```powershell
+# For .NET 8.0
+servy-1.0-net8.0-x64-installer.exe /VERYSILENT /NORESTART /SUPPRESSMSGBOXES
+
+# For .NET Framework 4.8
+servy-1.0-net48-x64-installer.exe /VERYSILENT /NORESTART /SUPPRESSMSGBOXES
+```
+
+**Switches explained:**
+
+| Switch | Description |
+|--------|-------------|
+| `/VERYSILENT` | Installs completely silently with no wizard or progress windows. |
+| `/NORESTART` | Prevents automatic system restart after installation. |
+| `/SUPPRESSMSGBOXES` | Suppresses all message boxes, including errors, during installation. |
+
 ## Antivirus and Microsoft Defender Exclusion
 
 To ensure smooth operation of the Servy Windows services, it is recommended to add the following folders to your Microsoft Defender or third-party antivirus exclusion list:
