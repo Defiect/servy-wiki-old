@@ -2,11 +2,9 @@ Servy includes a command-line interface (CLI) designed for full scripting, autom
 
 The CLI offers a lightweight, script-friendly alternative to the GUI, focusing on automation and headless use cases while leveraging the same core service management logic as the desktop application.
 
-You can either download the standalone portable CLI executable or install the full Servy application.
-
-If you choose to install Servy, the CLI executable will be available at:
+Once you install Servy, the CLI executable will be available at:
 ```
-C:\Program Files\Servy\servy-cli.exe 
+C:\Program Files\Servy\servy-cli.exe
 ```
 
 ## Basic Usage
