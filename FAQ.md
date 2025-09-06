@@ -4,7 +4,7 @@
 **Q: Why do I need admin privileges?**  
 **A:** Creating and controlling Windows services requires elevated permissions.
 
-**Q: Is Servy compatible with older Windows versions?** 
+**Q: Is Servy compatible with older Windows versions?**  
 **A:** Servy supports Windows 7 and later, including all x64 Windows Server editions.
 
 **Q: Can I capture stdout and stderr logs?**  
