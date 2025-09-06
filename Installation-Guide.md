@@ -26,8 +26,6 @@ Servy is available in two versions to support different Windows environments, en
 2. Run the installer (you will be prompted for admin rights).
 3. Launch Servy from the Start Menu or desktop shortcut.
 
-Alternatively, you can download and run the portable (ZIP) version without installation.
-
 ## Silent Install
 
 You can install Servy silently (without any UI) from an administrator command prompt using the following commands:
