@@ -28,14 +28,14 @@ Servy is available in two versions to support different Windows environments, en
 
 ## Silent Install
 
-You can install Servy silently (without any UI) from an administrator command prompt using the following commands:
+You can install Servy silently (without any UI) from an administrator command prompt using the following commands (PowerShell):
 
 ```powershell
 # For .NET 8.0
-servy-1.0-net8.0-x64-installer.exe /VERYSILENT /NORESTART /SUPPRESSMSGBOXES
+& "servy-1.0-net8.0-x64-installer.exe" /VERYSILENT /NORESTART /SUPPRESSMSGBOXES
 
 # For .NET Framework 4.8
-servy-1.0-net48-x64-installer.exe /VERYSILENT /NORESTART /SUPPRESSMSGBOXES
+& "servy-1.0-net48-x64-installer.exe" /VERYSILENT /NORESTART /SUPPRESSMSGBOXES
 ```
 
 **Switches explained:**
@@ -45,6 +45,14 @@ servy-1.0-net48-x64-installer.exe /VERYSILENT /NORESTART /SUPPRESSMSGBOXES
 | `/VERYSILENT` | Installs completely silently with no wizard or progress windows. |
 | `/NORESTART` | Prevents automatic system restart after installation. |
 | `/SUPPRESSMSGBOXES` | Suppresses all message boxes, including errors, during installation. |
+
+## Silent Uninstall
+
+You can uninstall Servy silently (without any UI) from an administrator command prompt using the following commands (PowerShell):
+```powershell
+# For .NET 8.0 and .NET Framework 4.8
+& "C:\Program Files\Servy\unins000.exe" /VERYSILENT /NORESTART /SUPPRESSMSGBOXES
+```
 
 ## Antivirus and Microsoft Defender Exclusion
 
