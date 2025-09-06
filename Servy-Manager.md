@@ -39,12 +39,10 @@ Servy Manager is distributed in multiple editions to cover modern and older syst
 
 - .NET 8.0 (recommended)  
   - Self-contained installer  
-  - Self-contained portable (no installation required)
   - Does not require any .NET runtime
 
 - .NET Framework 4.8 (for older systems)  
   - Installer package  
-  - Portable package
   - Requires .NET Framework 4.8 Runtime  
 
 
