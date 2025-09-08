@@ -1,8 +1,19 @@
+## Table of Contents
+- [Requirements](#requirements)
+  - [.NET 8.0 Version](#net-80-version)
+  - [.NET Framework 4.8 Version](#net-framework-48-version)
+- [Installation Options](#installation-options)
+  - [Quick Install](#quick-install)
+  - [Manual Download and Install](#manual-download-and-install)
+    - [Silent Install](#silent-install)
+    - [Silent Uninstall](#silent-uninstall)
+- [Antivirus and Microsoft Defender Exclusion](#antivirus-and-microsoft-defender-exclusion)
+
 Servy is available in two versions to support different Windows environments, ensuring maximum compatibility.
 
-### Requirements
+## Requirements
 
-#### .NET 8.0 Version
+### .NET 8.0 Version
 - Recommended for modern systems and includes the latest features and performance enhancements.
 - Published as a self-contained executable and does not require installing the .NET 8.0 Desktop Runtime separately.
 - Supported OS: Windows 10, 11, or Windows Server (x64).
@@ -11,22 +22,44 @@ Servy is available in two versions to support different Windows environments, en
 - If you choose to install or run the framework-dependent version, you must install the [.NET 8.0 Desktop Runtime](https://dotnet.microsoft.com/en-us/download/dotnet/8.0).
 -->
 
-#### .NET Framework 4.8 Version
+### .NET Framework 4.8 Version
 - For older systems that require .NET Framework support.
 - Supported OS: Windows 7, 8, 10, 11, or Windows Server (x64).
 - Requires installation of the [.NET Framework 4.8 Runtime](https://dotnet.microsoft.com/en-us/download/dotnet-framework/thank-you/net48-web-installer).
 
 **Administrator privileges are required** to install and manage Windows services.
 
-## Download
-[Download Latest Release](https://github.com/aelassas/servy/releases/latest)
+## Installation Options
 
-## Installation Steps
-1. Download the installer for your required runtime version.
+You have two options to install Servy. Download and install manually or use a package manager such as Chocolatey.
+
+### Quick Install
+Make sure you have [Chocolatey](https://chocolatey.org/install) installed.  
+
+To install Servy quickly, run the following command as administrator from the command line or from PowerShell:
+```powershell
+choco install servy
+```
+
+<!--
+Make sure you have [WinGet](https://learn.microsoft.com/en-us/windows/package-manager/winget/) or [Chocolatey](https://chocolatey.org/install) installed.
+
+To install Servy quickly, run one of the following commands as administrator from the command line or from PowerShell:
+```powershell
+# WinGet
+winget install servy
+
+# Chocolatey
+choco install servy
+```
+-->
+
+### Manual Download and Install
+1. [Download Latest Release](https://github.com/aelassas/servy/releases/latest).
 2. Run the installer (you will be prompted for admin rights).
 3. Launch Servy from the Start Menu or desktop shortcut.
 
-## Silent Install
+#### Silent Install
 
 You can install Servy silently (without any UI) from an administrator command prompt using the following commands (PowerShell):
 
@@ -46,7 +79,7 @@ You can install Servy silently (without any UI) from an administrator command pr
 | `/NORESTART` | Prevents automatic system restart after installation. |
 | `/SUPPRESSMSGBOXES` | Suppresses all message boxes, including errors, during installation. |
 
-## Silent Uninstall
+#### Silent Uninstall
 
 You can uninstall Servy silently (without any UI) from an administrator command prompt using the following commands (PowerShell):
 ```powershell
