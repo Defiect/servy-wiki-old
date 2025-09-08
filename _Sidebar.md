@@ -9,5 +9,4 @@
 1. [Architecture](./Architecture)
 1. [Building from Source](./Building-from-Source)
 1. [Troubleshooting](./Troubleshooting)
-1. [Roadmap](https://github.com/aelassas/servy#roadmap)
 1. [FAQ](./FAQ)
