@@ -39,5 +39,4 @@ It supports Windows 7 SP1 through Windows 11 and Windows Server editions, and is
 * [Architecture](./Architecture)
 * [Building from Source](./Building-from-Source)
 * [Troubleshooting](./Troubleshooting)
-* [Roadmap](https://github.com/aelassas/servy#roadmap)
 * [FAQ](./FAQ)
