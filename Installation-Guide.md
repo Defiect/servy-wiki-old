@@ -55,7 +55,7 @@ choco install servy
 -->
 
 ### Manual Download and Install
-1. [Download Latest Release](https://github.com/aelassas/servy/releases/latest).
+1. [Download the latest release](https://github.com/aelassas/servy/releases/latest).
 2. Run the installer (you will be prompted for admin rights).
 3. Launch Servy from the Start Menu or desktop shortcut.
 
