@@ -4,6 +4,9 @@
 **Q: How is Servy different from NSSM? Should I use Servy instead?**  
 **A:** Servy is more than just a service wrapper like NSSM. While NSSM can run executables as Windows services, Servy adds real-time monitoring, a GUI for managing services, log browsing with filtering, pre-launch scripts, retries, automatic recovery, notifications, and advanced lifecycle management. If you want a professional, all-in-one solution for managing Windows services reliably and efficiently, Servy is the better choice. For simple, lightweight service wrapping without monitoring or advanced features, NSSM may still be sufficient.
 
+**Q: How does Servy compare to Shawl?**  
+**A:** Servy and Shawl both let you run executables as Windows services, but they serve different needs. Shawl is a lightweight, minimal wrapper that works well if all you need is a simple way to install an app as a service. Servy, on the other hand, is aimed at more advanced use cases where reliability and manageability matter, offering a GUI for setup and monitoring, a CLI for automation, custom working directory support, logging with rotation, health checks, recovery and restart policies, as well as notifications and lifecycle management. In short, Shawl is best for simple scenarios, while Servy provides a more complete solution for professional environments.
+
 **Q: Why do I need admin privileges?**  
 **A:** Creating and controlling Windows services requires elevated permissions.
 
