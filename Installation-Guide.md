@@ -70,10 +70,10 @@ You can install Servy silently (without any UI) from an administrator command pr
 
 ```powershell
 # For .NET 8.0
-& "servy-1.0-net8.0-x64-installer.exe" /VERYSILENT /NORESTART /SUPPRESSMSGBOXES
+.\servy-1.0-net8.0-x64-installer.exe /VERYSILENT /NORESTART /SUPPRESSMSGBOXES
 
 # For .NET Framework 4.8
-& "servy-1.0-net48-x64-installer.exe" /VERYSILENT /NORESTART /SUPPRESSMSGBOXES
+.\servy-1.0-net48-x64-installer.exe /VERYSILENT /NORESTART /SUPPRESSMSGBOXES
 ```
 
 **Switches explained:**
