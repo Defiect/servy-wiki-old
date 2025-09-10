@@ -35,15 +35,6 @@ You have two options to install Servy. Download and install manually or use a pa
 
 ### Quick Install
 
-Make sure you have [Chocolatey](https://chocolatey.org/install) installed.  
-
-To install Servy quickly, run the following command as administrator from the command line or from PowerShell:
-```powershell
-choco install -y servy
-```
-
-<!--
-
 Make sure you have [WinGet](https://learn.microsoft.com/en-us/windows/package-manager/winget/) or [Chocolatey](https://chocolatey.org/install) installed.
 
 Run one of the following commands as administrator from Command Prompt or PowerShell:
@@ -57,7 +48,6 @@ winget install servy
 ```powershell
 choco install -y servy
 ```
--->
 
 ### Manual Download and Install
 1. [Download the latest release](https://github.com/aelassas/servy/releases/latest).
