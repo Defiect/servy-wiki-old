@@ -2,7 +2,7 @@ Servy can notify users when a managed service fails by showing Windows toast not
 
 ## Requirements
 
-- Windows 10 or 11  
+- Windows 10 or 11, Windows Server  
 - User must be **logged in** for toast notifications to appear  
 - Servy must be installed  
 - PowerShell execution policy allows running scripts (`RemoteSigned` or `Bypass`)  
