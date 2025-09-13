@@ -16,8 +16,8 @@
    - **Max Restart Attempts** – optional (default: 3)  
    - **Environment Variables** – optional (environment variables for the process. Enter variables in the format `varName=varValue`, one per line or separated by semicolons `;`. Use `\=` to escape `=`, `\"` to escape `"`, `\;` to escape `;` and `\\` to escape `\`. Supports environment variable expansion, example: `VAR1=%ProgramData%\MyApp; VAR2=%VAR1%\bin`)  
    - **Service Dependencies** - optional (one or more Windows service names (not display names) that this service depends on. Enter each service name on a new line or separate them with semicolons `;`)  
-   - **User Account** - optional (The account under which the service will run, e.g. `.\username` or `DOMAIN\username`)  
-   - **Password** - optional (Password for the specified account)  
+   - **User Account** - optional (the account under which the service will run, e.g. `.\username` or `DOMAIN\username`)  
+   - **Password** - optional (password for the specified account)  
 3. Click **Install** to register the service.  
 4. Start/Stop/Restart the service from Servy, `services.msc`, or any service manager.
 
