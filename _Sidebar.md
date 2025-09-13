@@ -3,6 +3,7 @@
 1. [Service Event Notifications](./Service-Event-Notifications)
 1. [Usage](./Usage)
 1. [Servy CLI](./Servy-CLI)
+1. [Servy Automation & CI CD](Servy-Automation-&-CI-CD)
 1. [Servy Manager](./Servy-Manager)
 1. [Export/Import Services](./Export-Import-Services)
 1. [Security](./Security)
