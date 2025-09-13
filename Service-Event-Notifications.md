@@ -33,7 +33,7 @@ You can also run the notification script manually in a PowerShell window:
 
 The script will automatically detect the **latest Servy error event** and show a toast with the **service name** and **error message**.
 
-## Email Notifications (Optional)
+## Email Notifications
 
 For environments where users may not be logged in, Servy can be configured to send **email notifications** on service failures:  
 
