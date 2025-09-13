@@ -7,7 +7,7 @@ Servy can notify users when a managed service fails by showing Windows toast not
 - Servy must be installed  
 - PowerShell execution policy allows running scripts (`RemoteSigned` or `Bypass`)  
 
-## Setup Notifications via Task Scheduler
+## Setup Toast Notifications via Task Scheduler
 
 1. Install Servy as usual  
 1. Ensure the notification script exists:  
