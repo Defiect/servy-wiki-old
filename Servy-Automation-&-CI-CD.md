@@ -48,23 +48,17 @@ C:\Program Files\Servy\servy-cli.exe
 ## 2. CLI Usage
 
 Servy CLI can manage services programmatically. Typical commands:
-
+```
 # Install or update a service
-```
 servy-cli install --name MyApp --path "C:\MyApp\MyApp.exe" --startupType "Automatic"
-```
 
 # Start a service
-```
 servy-cli start --name MyApp
-```
+
 # Stop a service
-```
 servy-cli stop --name MyApp
-```
 
 # Uninstall a service
-```
 servy-cli uninstall --name MyApp
 ```
 
