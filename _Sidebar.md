@@ -7,6 +7,7 @@
 1. [Servy Manager](./Servy-Manager)
 1. [Export/Import Services](./Export-Import-Services)
 1. [Pre‐Launch & Post‐Launch Actions](./Pre‐Launch-&-Post‐Launch-Actions)
+1. [Service Dependencies](./Service-Dependencies)
 1. [Examples & Recipes](./Examples-&-Recipes)
 1. [Comparison with Alternatives](./Comparison-with-Alternatives)
 1. [Security](./Security)
