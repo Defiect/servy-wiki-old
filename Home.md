@@ -39,6 +39,7 @@ It supports Windows 7 SP1 through Windows 11 and Windows Server editions, and is
 * [Pre‐Launch & Post‐Launch Actions](./Pre‐Launch-&-Post‐Launch-Actions)
 * [Service Dependencies](./Service-Dependencies)
 * [Monitoring & Health Checks](./Monitoring-&-Health-Checks)
+* [Logging & Log Rotation](./Logging-&-Log-Rotation)
 * [Examples & Recipes](./Examples-&-Recipes)
 * [Comparison with Alternatives](./Comparison-with-Alternatives)
 * [Security](./Security)
