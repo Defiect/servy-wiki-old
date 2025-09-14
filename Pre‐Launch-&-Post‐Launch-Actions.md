@@ -35,15 +35,4 @@ The pre-launch script is executed **synchronously**. If it fails or times out (a
   --preLaunchTimeout "60" `
   --preLaunchRetryAttempts "2" `
   --preLaunchIgnoreFailure `
-  --user ".\serviceuser" `
-  --password "P@ssw0rd!" `
-  --enableHealth `
-  --heartbeatInterval "30" `
-  --maxFailedChecks "3" `
-  --recoveryAction "RestartService" `
-  --maxRestartAttempts "5" `
-  --stdout "C:\Logs\service_stdout.log" `
-  --stderr "C:\Logs\service_stderr.log" `
-  --enableRotation `
-  --rotationSize "10485760"
 ```
