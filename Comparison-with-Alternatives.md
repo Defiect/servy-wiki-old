@@ -22,7 +22,7 @@ The table below shows a comparison of Servy, NSSM, WinSW, and FireDaemon.
 Servy is designed for professionals who need reliable, monitored, and fully configurable Windows services, combining a GUI, CLI, logging, notifications, and advanced lifecycle management. NSSM and WinSW are suitable for lightweight service wrapping, but lack monitoring, alerts, and professional-grade management features. 
 
 - NSSM: lightweight, but unmaintained and limited in features.  
-- WinSW: open-source, stable, but relies on XML configs and lacks monitoring or GUI.  
+- WinSW: open-source, not actively maintained, relies on XML configs and lacks monitoring or GUI.  
 - FireDaemon: powerful but commercial and closed-source.  
 
 Servy fills the gap by providing a modern, free, open-source alternative with both developer and enterprise-grade features.  
