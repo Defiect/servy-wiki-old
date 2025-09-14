@@ -36,11 +36,24 @@ servy-cli install `
   --startupType "Automatic"
 ```
 ## Run a .NET App as a Service
+
 ```powershell
 servy-cli install `
   --name "MyDotNetApp" `
   --description ".NET Worker Service" `
   --path "C:\apps\dotnetapp\MyApp.exe" `
+  --startupDir "C:\apps\dotnetapp" `
+  --startupType "Automatic"
+```
+
+Or, if using dotnet runtime with a DLL:
+
+```powershell
+servy-cli install `
+  --name "MyDotNetApp" `
+  --description ".NET Worker Service" `
+  --path "C:\Program Files\dotnet\dotnet.exe" `
+  --params "C:\apps\dotnetapp\app.dll" `
   --startupDir "C:\apps\dotnetapp" `
   --startupType "Automatic"
 ```
