@@ -28,20 +28,11 @@ Servy includes **built-in health monitoring** to ensure that your services are r
   --startupDir "C:\Apps\App" `
   --params "C:\Apps\App\index.js" `
   --startupType Automatic `
-  --priority Normal `
-  --stdout "C:\Apps\App\stdout.log" `
-  --stderr "C:\Apps\App\stderr.log" `
-  --enableRotation `
-  --rotationSize 10485760 `
   --enableHealth `
   --heartbeatInterval 10 `
   --maxFailedChecks 3 `
   --recoveryAction RestartService `
   --maxRestartAttempts 5 `
-  --env "ENV_VAR1=VAL1; ENV_VAR2=VAL2;" `
-  --deps "MongoDB; MySQL80" `
-  --user ".\username" `
-  --password "secret"
 ```
 
 Tip: Combining **health monitoring** with **service dependencies** and **pre-launch scripts** ensures your services start reliably and automatically recover from failures.
