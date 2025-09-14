@@ -79,7 +79,7 @@ Copyright © 2025 Akram El Assas. All rights reserved.
 
   --enableRotation            Enable log rotation.
 
-  --rotationSize              Log rotation size in bytes.
+  --rotationSize              Log rotation size in bytes. Must be greater than 1048576 (1 MB).
 
   --enableHealth              Enable health monitoring.
 
