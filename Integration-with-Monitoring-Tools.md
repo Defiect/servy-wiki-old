@@ -28,7 +28,7 @@ Servy can be integrated with external monitoring and automation tools to streaml
   - Integrate with SIEM tools (Splunk, ELK, Graylog) for centralized log aggregation and alerting.
 
 ## CLI Example: Integrating with CI/CD Pipeline
-
+```powershell
 .\servy-cli install `
   --name "MyNodeApp" `
   --description "Node.js API Service" `
@@ -44,6 +44,8 @@ Servy can be integrated with external monitoring and automation tools to streaml
   --stderr "C:\Logs\MyNodeApp_stderr.log" `
   --enableRotation `
   --rotationSize 10485760
+```
 
 Tip: Use Servy CLI in your CI/CD scripts to deploy services reliably, monitor their health, and integrate with enterprise monitoring and alerting tools.  
+
 For alerts, see [Service Event Notifications](https://github.com/aelassas/servy/wiki/Service-Event-Notifications).
