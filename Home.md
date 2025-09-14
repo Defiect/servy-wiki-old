@@ -38,6 +38,7 @@ It supports Windows 7 SP1 through Windows 11 and Windows Server editions, and is
 * [Export/Import Services](./Export-Import-Services)
 * [Pre‐Launch & Post‐Launch Actions](./Pre‐Launch-&-Post‐Launch-Actions)
 * [Service Dependencies](./Service-Dependencies)
+* [Monitoring & Health Checks](./Monitoring-&-Health-Checks)
 * [Examples & Recipes](./Examples-&-Recipes)
 * [Comparison with Alternatives](./Comparison-with-Alternatives)
 * [Security](./Security)
