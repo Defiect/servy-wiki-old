@@ -4,6 +4,7 @@
 1. [Usage](./Usage)
 1. [Servy CLI](./Servy-CLI)
 1. [Servy Automation & CI/CD](Servy-Automation-&-CI-CD)
+1. [Integration with Monitoring Tools](./Integration-with-Monitoring-Tools)
 1. [Servy Manager](./Servy-Manager)
 1. [Export/Import Services](./Export-Import-Services)
 1. [Pre‐Launch & Post‐Launch Actions](./Pre‐Launch-&-Post‐Launch-Actions)
