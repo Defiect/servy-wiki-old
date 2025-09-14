@@ -30,17 +30,7 @@ Servy supports running an **optional script or executable before the main servic
 - Fetching secrets or credentials dynamically  
 - Running any setup or initialization required before the main process  
 
-### Pre-Launch Settings  
-- **Pre-Launch Executable Path** – full path to the pre-launch script or executable  
-- **Pre-Launch Startup Directory** – working directory for the pre-launch process (optional; defaults to main service working directory)  
-- **Pre-Launch Parameters** – command-line arguments for the pre-launch executable  
-- **Pre-Launch Environment Variables** – optional environment variables for the pre-launch process (same format as main process)  
-- **Pre-Launch Stdout/Stderr File Paths** – log files for capturing output and errors  
-- **Pre-Launch Timeout (seconds)** – maximum allowed time per attempt (default: 30 seconds)  
-- **Pre-Launch Retry Attempts** – number of retries on failure (default: 0)  
-- **Ignore Failure** – if enabled, service startup proceeds even if pre-launch script fails  
-
-The pre-launch script is executed **synchronously**. If it fails or times out (and **Ignore Failure** is disabled), the main service will not start.
+For detailed configuration and examples, see [Pre-Launch & Post-Launch Actions](https://github.com/aelassas/servy/wiki/Pre%E2%80%90Launch-&-Post%E2%80%90Launch-Actions).
 
 ## Export/Import Services
 
