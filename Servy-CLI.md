@@ -153,9 +153,9 @@ Below is an example usage of the `install` command:
   --priority Normal `
   --stdout "C:\Apps\App\stdout.log" `
   --stderr "C:\Apps\App\stderr.log" `
-  --enableRotation true `
+  --enableRotation `
   --rotationSize 10485760 `
-  --enableHealth true `
+  --enableHealth `
   --heartbeatInterval 10 `
   --maxFailedChecks 3 `
   --recoveryAction RestartService `
