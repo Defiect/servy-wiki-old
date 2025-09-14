@@ -6,6 +6,7 @@
 1. [Servy Automation & CI/CD](Servy-Automation-&-CI-CD)
 1. [Servy Manager](./Servy-Manager)
 1. [Export/Import Services](./Export-Import-Services)
+1. [Examples & Recipes](./Examples-&-Recipes)
 1. [Comparison with Alternatives](./Comparison-with-Alternatives)
 1. [Security](./Security)
 1. [Architecture](./Architecture)
