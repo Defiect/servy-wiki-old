@@ -34,6 +34,7 @@ It supports Windows 7 SP1 through Windows 11 and Windows Server editions, and is
 * [Servy Manager](./Servy-Manager)
 * [Servy CLI](./Servy-CLI)
 * [Servy Automation & CI/CD](Servy-Automation-&-CI-CD)
+* [Integration with Monitoring Tools](./Integration-with-Monitoring-Tools)
 * [Service Event Notifications](./Service-Event-Notifications)
 * [Export/Import Services](./Export-Import-Services)
 * [Pre‐Launch & Post‐Launch Actions](./Pre‐Launch-&-Post‐Launch-Actions)
