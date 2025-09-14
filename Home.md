@@ -43,6 +43,7 @@ It supports Windows 7 SP1 through Windows 11 and Windows Server editions, and is
 * [Logging & Log Rotation](./Logging-&-Log-Rotation)
 * [Examples & Recipes](./Examples-&-Recipes)
 * [Comparison with Alternatives](./Comparison-with-Alternatives)
+* [Servy vs FireDaemon](./Servy-vs-FireDaemon)
 * [Security](./Security)
 * [Architecture](./Architecture)
 * [Building from Source](./Building-from-Source)
