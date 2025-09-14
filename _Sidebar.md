@@ -9,6 +9,7 @@
 1. [Pre‐Launch & Post‐Launch Actions](./Pre‐Launch-&-Post‐Launch-Actions)
 1. [Service Dependencies](./Service-Dependencies)
 1. [Monitoring & Health Checks](./Monitoring-&-Health-Checks)
+1. [Logging & Log Rotation](./Logging-&-Log-Rotation)
 1. [Examples & Recipes](./Examples-&-Recipes)
 1. [Comparison with Alternatives](./Comparison-with-Alternatives)
 1. [Security](./Security)
