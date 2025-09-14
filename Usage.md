@@ -10,6 +10,7 @@
    - **Process Parameters** – optional  
    - **Process Priority** – optional  
    - **Stdout/Stderr File Paths** – optional logging with size rotation  
+   - **Rotation Size** - optional log rotation size in bytes. Must be greater than 1048576 (1 MB).
    - **Heartbeat Interval** – optional (default: 30s)  
    - **Max Failed Checks** – optional (default: 3)  
    - **Recovery Action** – optional (Restart Service, Restart Process, Restart Computer, None)  
