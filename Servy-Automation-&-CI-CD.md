@@ -125,7 +125,7 @@ jobs:
             --name "MyApp" `
             --path "C:\workspace\MyApp.exe" `
             --startupType "Automatic" `
-            --startupDir C:\workspace\"
+            --startupDir "C:\workspace\"
         shell: powershell
 
       - name: Start MyApp service
