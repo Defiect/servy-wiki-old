@@ -12,7 +12,7 @@ The `--deps` command-line option lets you specify one or more Windows service de
 - This is especially useful for applications that rely on databases, message brokers, or other background services.
 
 ## CLI Example
-
+```powershell
 .\servy-cli install `
   --name "My NodeJS Service" `
   --description "My NodeJS Server" `
@@ -34,7 +34,7 @@ The `--deps` command-line option lets you specify one or more Windows service de
   --deps "MongoDB; MySQL80" `
   --user ".\username" `
   --password "secret"
+```
 
----
 
 Tip: You can combine service dependencies with **pre-launch scripts** and **health checks** to ensure that your service starts reliably in complex environments.
