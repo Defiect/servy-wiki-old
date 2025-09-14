@@ -13,6 +13,7 @@
 1. [Logging & Log Rotation](./Logging-&-Log-Rotation)
 1. [Examples & Recipes](./Examples-&-Recipes)
 1. [Comparison with Alternatives](./Comparison-with-Alternatives)
+1. [Servy vs FireDaemon](./Servy-vs-FireDaemon)
 1. [Security](./Security)
 1. [Architecture](./Architecture)
 1. [Building from Source](./Building-from-Source)
