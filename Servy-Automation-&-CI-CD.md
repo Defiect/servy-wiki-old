@@ -99,7 +99,7 @@ servy-cli start --name MyApp
 
 Example step for a Windows runner:
 ```yaml
-name: Install Service with Servy
+name: Install MyApp with Servy
 
 on:
   workflow_dispatch:
@@ -123,9 +123,9 @@ jobs:
         run: |
           & "C:\Program Files\Servy\servy-cli.exe" install `
             --name "MyApp" `
-            --path "C:\workspace\MyApp.exe" `
+            --path "C:\MyApp\MyApp.exe" `
             --startupType "Automatic" `
-            --startupDir "C:\workspace\"
+            --startupDir "C:\MyApp\"
         shell: powershell
 
       - name: Start MyApp service
