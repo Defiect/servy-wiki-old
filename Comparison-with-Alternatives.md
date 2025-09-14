@@ -14,7 +14,7 @@ When it comes to running applications as Windows services, the most common tools
 | **Export / Import service configs** | ✅ Supported | ❌ | ❌ | ❌ |
 | **Supported OS** | Windows 7–11 x64, Server editions | Windows 7+ | Windows 7+ | Windows 7+ |
 | **License / Cost** | ✅ Free & Open Source (MIT) | ✅ Free & Open Source | ✅ Free & Open Source | ❌ Paid (Commercial) |
-| **Actively Maintained** | ✅ Yes | ❌ No (archived) | ✅ Yes | ✅ Yes |
+| **Actively Maintained** | ✅ Yes | ❌ No (archived) | ❌ No | ✅ Yes |
 
 
 Servy is designed for professionals who need reliable, monitored, and fully configurable Windows services, combining a GUI, CLI, logging, notifications, and advanced lifecycle management. NSSM and WinSW are suitable for lightweight service wrapping, but lack monitoring, alerts, and professional-grade management features. 
