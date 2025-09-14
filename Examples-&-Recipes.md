@@ -1,0 +1,48 @@
+Services can be installed and configured easily through the **Servy GUI**, but this page focuses on real-world examples using the **Servy CLI** for automation, scripting, and CI/CD scenarios.
+
+Once [installed](https://github.com/aelassas/servy/wiki/Installation-Guide), the CLI executable is available at:  
+```
+C:\Program Files\Servy\servy-cli.exe
+```
+
+## Run a Node.js / Express App as a Service
+```powershell
+servy-cli install `
+  --serviceName "MyNodeApp" `
+  --serviceDescription "Node.js Express API" `
+  --processPath "C:\Program Files\nodejs\node.exe" `
+  --processParams "C:\apps\myapp\server.js" `
+  --startupDir "C:\apps\myapp" `
+  --startupType "Automatic"
+```
+## Run a Python Script as a Service
+```powershell
+servy-cli install `
+  --serviceName "MyPythonJob" `
+  --serviceDescription "Python background job" `
+  --processPath "C:\Python311\python.exe" `
+  --processParams "C:\apps\scripts\job.py" `
+  --startupDir "C:\apps\scripts" `
+  --startupType "Automatic"
+```
+## Run a Java JAR as a Service
+```powershell
+servy-cli install `
+  --serviceName "MyJavaService" `
+  --serviceDescription "Java Spring Boot App" `
+  --processPath "C:\Program Files\Java\jdk-21\bin\java.exe" `
+  --processParams "-jar C:\apps\springboot\app.jar" `
+  --startupDir "C:\apps\springboot" `
+  --startupType "Automatic"
+```
+## Run a .NET App as a Service
+```powershell
+servy-cli install `
+  --serviceName "MyDotNetApp" `
+  --serviceDescription ".NET Worker Service" `
+  --processPath "C:\apps\dotnetapp\MyApp.exe" `
+  --startupDir "C:\apps\dotnetapp" `
+  --startupType "Automatic"
+```
+
+Tip: You can view and manage all installed services visually using [Servy Manager](https://github.com/aelassas/servy/wiki/Servy-Manager), or automate deployments via [Servy CLI](https://github.com/aelassas/servy/wiki/Servy-CLI).
