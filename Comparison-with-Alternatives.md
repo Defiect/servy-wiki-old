@@ -4,7 +4,7 @@ The table below shows a comparison of Servy, NSSM, WinSW, and FireDaemon.
 
 | Feature | Servy | NSSM | WinSW | FireDaemon |
 |---------|-------|------|-------|------------|
-| **GUI Management** | ✅ Real-time GUI for monitoring & configuration | ⚪ Basic installer GUI only | ❌ Config file only | ✅ Full GUI (paid) |
+| **GUI Management** | ✅ Real-time GUI for monitoring & configuration | ⚪ Basic installer GUI only | ❌ No GUI | ✅ Full GUI (paid) |
 | **CLI / Automation** | ✅ Full CLI support for scripting & CI/CD | ✅ CLI only | ✅ XML config + CLI | ✅ CLI & GUI |
 | **Run any executable as service** | ✅ | ✅ | ✅ | ✅ |
 | **Environment variables & expansion** | ✅ Fully supported | ⚪ Basic | ⚪ Basic | ✅ Advanced |
