@@ -8,39 +8,39 @@ C:\Program Files\Servy\servy-cli.exe
 ## Run a Node.js / Express App as a Service
 ```powershell
 servy-cli install `
-  --serviceName "MyNodeApp" `
-  --serviceDescription "Node.js Express API" `
-  --processPath "C:\Program Files\nodejs\node.exe" `
-  --processParams "C:\apps\myapp\server.js" `
+  --name "MyNodeApp" `
+  --description "Node.js Express API" `
+  --path "C:\Program Files\nodejs\node.exe" `
+  --params "C:\apps\myapp\server.js" `
   --startupDir "C:\apps\myapp" `
   --startupType "Automatic"
 ```
 ## Run a Python Script as a Service
 ```powershell
 servy-cli install `
-  --serviceName "MyPythonJob" `
-  --serviceDescription "Python background job" `
-  --processPath "C:\Python311\python.exe" `
-  --processParams "C:\apps\scripts\job.py" `
+  --name "MyPythonJob" `
+  --description "Python background job" `
+  --path "C:\Python311\python.exe" `
+  --params "C:\apps\scripts\job.py" `
   --startupDir "C:\apps\scripts" `
   --startupType "Automatic"
 ```
 ## Run a Java JAR as a Service
 ```powershell
 servy-cli install `
-  --serviceName "MyJavaService" `
-  --serviceDescription "Java Spring Boot App" `
-  --processPath "C:\Program Files\Java\jdk-21\bin\java.exe" `
-  --processParams "-jar C:\apps\springboot\app.jar" `
+  --name "MyJavaService" `
+  --description "Java Spring Boot App" `
+  --path "C:\Program Files\Java\jdk-21\bin\java.exe" `
+  --params "-jar C:\apps\springboot\app.jar" `
   --startupDir "C:\apps\springboot" `
   --startupType "Automatic"
 ```
 ## Run a .NET App as a Service
 ```powershell
 servy-cli install `
-  --serviceName "MyDotNetApp" `
-  --serviceDescription ".NET Worker Service" `
-  --processPath "C:\apps\dotnetapp\MyApp.exe" `
+  --name "MyDotNetApp" `
+  --description ".NET Worker Service" `
+  --path "C:\apps\dotnetapp\MyApp.exe" `
   --startupDir "C:\apps\dotnetapp" `
   --startupType "Automatic"
 ```
