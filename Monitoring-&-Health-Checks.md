@@ -2,7 +2,7 @@ Servy includes **built-in health monitoring** to ensure that your services are r
 
 ### Health Monitoring Settings
 
-- **Heartbeat Interval** – optional, default is 30 seconds. This is the frequency at which Servy checks if the service is responsive.  
+- **Heartbeat Interval** – optional, default is 30 seconds. This is the frequency at which Servy checks if the service is responsive. Minimum is 5 seconds.  
 - **Max Failed Checks** – optional, default is 3. The number of consecutive failed checks allowed before triggering a recovery action.  
 - **Recovery Action** – optional. Defines what happens when health checks fail. Options:  
   - `RestartService` – restart the service  
