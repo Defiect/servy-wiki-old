@@ -36,6 +36,7 @@ It supports Windows 7 SP1 through Windows 11 and Windows Server editions, and is
 * [Servy Automation & CI/CD](Servy-Automation-&-CI-CD)
 * [Service Event Notifications](./Service-Event-Notifications)
 * [Export/Import Services](./Export-Import-Services)
+* [Examples & Recipes](./Examples-&-Recipes)
 * [Comparison with Alternatives](./Comparison-with-Alternatives)
 * [Security](./Security)
 * [Architecture](./Architecture)
