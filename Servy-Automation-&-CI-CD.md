@@ -99,11 +99,44 @@ servy-cli start --name MyApp
 
 Example step for a Windows runner:
 ```yaml
-- name: Install and start Servy service  
-  run: |  
-    servy-cli install --name MyApp --path "C:\workspace\MyApp.exe" --startupType "Automatic"  
-    servy-cli start --name MyApp  
-  shell: powershell
+name: Install Service with Servy
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test-servy:
+    runs-on: windows-latest
+
+    steps:
+      - name: Install Servy via WinGet
+        run: |
+          winget install --id aelassas.Servy -e --accept-package-agreements --accept-source-agreements
+        shell: powershell
+
+      - name: Verify Servy CLI installed
+        run: |
+          & "C:\Program Files\Servy\servy-cli.exe" --version
+        shell: powershell
+
+      - name: Install MyApp as a Windows Service
+        run: |
+          & "C:\Program Files\Servy\servy-cli.exe" install `
+            --name "MyApp" `
+            --path "C:\workspace\MyApp.exe" `
+            --startupType "Automatic" `
+            --startupDir C:\workspace\"
+        shell: powershell
+
+      - name: Start MyApp service
+        run: |
+          & "C:\Program Files\Servy\servy-cli.exe" start --name "MyApp"
+        shell: powershell
+
+      - name: Verify service status
+        run: |
+          Get-Service -Name MyApp
+        shell: powershell
 ```
 
 > Note: The CLI executable path is `C:\Program Files\Servy\servy-cli.exe`
