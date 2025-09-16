@@ -4,9 +4,10 @@ The Servy PowerShell Module [Servy.psm1](https://raw.githubusercontent.com/aelas
 
 ## Table of Contents
 
-*   [Installation](https://chatgpt.com/c/68c95205-ab78-832e-986a-becfdcf3279a#installation)
-*   [Usage Examples](https://chatgpt.com/c/68c95205-ab78-832e-986a-becfdcf3279a#usage-examples)
-*   [Cmdlets Reference](https://chatgpt.com/c/68c95205-ab78-832e-986a-becfdcf3279a#cmdlets-reference)
+*   [Installation](#installation)
+*   [Usage Examples](#usage-examples)
+*   [Cmdlets Reference](#cmdlets-reference)
+*   [References](#references)
     
 
 
@@ -109,3 +110,8 @@ Export-ServyServiceConfig | -Name (string, required)-ConfigFileType (string, req
 Import-ServyServiceConfig | -ConfigFileType (string, required: xml, json)-Path (string, required) | Imports a service configuration from a file into Servy's database.
 Show-ServyHelp | (no parameters) | Displays help information for all Servy CLI commands.
 Show-ServyVersion | (no parameters) | Displays the current version of the Servy CLI module.
+
+## References
+
+* [Servy.psm1 on GitHub](https://github.com/aelassas/servy/blob/main/src/Servy.CLI/Servy.psm1)
+* [servy-module-examples.ps1 on GitHub](https://github.com/aelassas/servy/blob/main/src/Servy.CLI/servy-module-examples.ps1)
