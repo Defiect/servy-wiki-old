@@ -1,4 +1,4 @@
-The Servy PowerShell Module [Servy.psm1](https://raw.githubusercontent.com/aelassas/servy/refs/heads/main/src/Servy.CLI/Servy.psm1) allows you to manage Windows services easily using PowerShell. You can install, start, stop, restart, export/import configurations, check service status, show help, display the version, and uninstall services.
+The Servy PowerShell Module [Servy.psm1](https://github.com/aelassas/servy/blob/main/src/Servy.CLI/Servy.psm1) allows you to manage Windows services easily using PowerShell. You can install, start, stop, restart, export/import configurations, check service status, show help, display the version, and uninstall services.
 
 
 
@@ -113,5 +113,5 @@ Show-ServyVersion | (no parameters) | Displays the current version of the Servy 
 
 ## References
 
-* [Servy.psm1 on GitHub](https://github.com/aelassas/servy/blob/main/src/Servy.CLI/Servy.psm1)
-* [servy-module-examples.ps1 on GitHub](https://github.com/aelassas/servy/blob/main/src/Servy.CLI/servy-module-examples.ps1)
+* [Servy.psm1](https://github.com/aelassas/servy/blob/main/src/Servy.CLI/Servy.psm1)
+* [servy-module-examples.ps1](https://github.com/aelassas/servy/blob/main/src/Servy.CLI/servy-module-examples.ps1)
