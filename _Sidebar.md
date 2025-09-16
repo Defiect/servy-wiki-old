@@ -3,7 +3,7 @@
 1. [Usage](./Usage)
 1. [Servy Manager](./Servy-Manager)
 1. [Servy CLI](./Servy-CLI)
-1. [Servy PowerShell Module](./Servy PowerShell Module)
+1. [Servy PowerShell Module](./Servy-PowerShell-Module)
 1. [Servy Automation & CI/CD](Servy-Automation-&-CI-CD)
 1. [Integration with Monitoring Tools](./Integration-with-Monitoring-Tools)
 1. [Service Event Notifications](./Service-Event-Notifications)
