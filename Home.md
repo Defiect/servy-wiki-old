@@ -33,6 +33,7 @@ It supports Windows 7 SP1 through Windows 11 and Windows Server editions, and is
 * [Usage](./Usage)
 * [Servy Manager](./Servy-Manager)
 * [Servy CLI](./Servy-CLI)
+* [Servy PowerShell Module](./Servy-PowerShell-Module)
 * [Servy Automation & CI/CD](Servy-Automation-&-CI-CD)
 * [Integration with Monitoring Tools](./Integration-with-Monitoring-Tools)
 * [Service Event Notifications](./Service-Event-Notifications)
