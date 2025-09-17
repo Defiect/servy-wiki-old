@@ -111,7 +111,7 @@ jobs:
     steps:
       - name: Install Servy via WinGet
         run: |
-          winget install --id aelassas.Servy -e --accept-package-agreements --accept-source-agreements
+          winget install --id aelassas.Servy -e --accept-package-agreements --accept-source-agreements --silent
         shell: powershell
 
       - name: Verify Servy CLI installed
