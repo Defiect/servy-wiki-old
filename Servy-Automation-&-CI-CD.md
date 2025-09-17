@@ -158,7 +158,7 @@ servy-cli start --name MyApp
 
 - Use consistent service names.  
 - Log output to a known location for CI/CD pipelines.  
-- Use silent install options (/VERYSILENT /NORESTART /SUPPRESSMSGBOXES) in automated environments.  
+- Use silent install options `/VERYSILENT /NORESTART /SUPPRESSMSGBOXES` in automated environments.  
 - Validate exit codes to detect errors.  
 - Consider pre-launch scripts or environment variables if needed.  
 
