@@ -47,6 +47,8 @@ Copyright © 2025 Akram El Assas. All rights reserved.
 
   -n, --name    Required. Name of the service to start.
 
+  -q, --quiet   Suppress spinner and run in non-interactive mode.
+
   --help        Display this help screen.
 
   --version     Display version information.
@@ -149,6 +151,8 @@ Copyright © 2025 Akram El Assas. All rights reserved.
 
   --preLaunchIgnoreFailure    Ignore failure and start service even if pre-launch executable fails.
 
+  -q, --quiet                 Suppress spinner and run in non-interactive mode.
+
   --help                      Display this help screen.
 
   --version                   Display version information.
@@ -157,6 +161,7 @@ Copyright © 2025 Akram El Assas. All rights reserved.
 Below is an example usage of the `install` command:
 ````powershell
 .\servy-cli install `
+  --quiet `
   --name "My NodeJS Service" `
   --description "My NodeJS Server" `
   --path "C:\Program Files\nodejs\node.exe" `
@@ -182,6 +187,7 @@ Below is an example usage of the `install` command:
 Below is an example usage of the `install` command with a pre-launch script:
 ```powershell
 .\servy-cli install `
+  --quiet `
   -n MyLegacyService `
   -d "Runs legacy app with dynamic config" `
   -p "C:\Apps\LegacyApp\LegacyApp.exe" `
