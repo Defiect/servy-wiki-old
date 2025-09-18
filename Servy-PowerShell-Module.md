@@ -7,6 +7,8 @@ C:\Program Files\Servy\Servy.psm1
 
 You can find detailed examples of how to use the Servy PowerShell module [here](https://github.com/aelassas/servy/blob/main/src/Servy.CLI/servy-module-examples.ps1).
 
+**Important:** If you face any issues with CLI in automated or non-interactive environments (e.g., CI/CD, Ansible, WinRM), use `-Quiet` option to suppress interactive output such as spinners or loading animations.
+
 ## Table of Contents
 
 *   [Installation](#installation)
