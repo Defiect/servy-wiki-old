@@ -1,5 +1,9 @@
 Servy can be installed and managed programmatically, making it suitable for automated environments and CI/CD pipelines. This page explains how to integrate Servy with popular automation tools.
 
+**Important:** If you face any issues with CLI in automated or non-interactive environments (e.g., CI/CD, Ansible, WinRM), use `--quiet` or `-q` option to suppress interactive output such as spinners or loading animations.
+
+**Important:** If you face any issues with the PowerShell module in automated or non-interactive environments (e.g., CI/CD, Ansible, WinRM), use `-Quiet` option to suppress interactive output such as spinners or loading animations.
+
 ## Table of Contents
 1. [Installation Options](#1-installation-options)
    - [Manual Download & Silent Install](#11-manual-download--silent-install)
