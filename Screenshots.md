@@ -18,7 +18,7 @@ Here you can set up recovery actions (restart, stop, or run a failure program) t
 
 ### Advanced
 
-The advanced tab provides additional configuration options such as log rotation, environment variables, and other fine-tuning features.
+The advanced tab provides additional configuration options such as environment variables and service dependencies.
 
 <img width="586" height="648" alt="servy-config-advanced" src="https://github.com/user-attachments/assets/e71363b7-a3c8-423e-9ae4-76986a03c48a" />  
 
@@ -46,7 +46,7 @@ The Manager provides a central place to view all installed services, their statu
 
 ### Logs
 
-The built-in log viewer allows you to inspect real-time logs and rotated log files directly from the GUI.
+The built-in log viewer allows you to inspect real-time logs directly from the GUI.
 
 <img width="986" height="593" alt="servy-manager-logs" src="https://github.com/user-attachments/assets/f925182b-fc1e-4334-b19d-b368f11713b2" />  
 
