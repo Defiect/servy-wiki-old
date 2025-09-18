@@ -1,5 +1,10 @@
 The Servy PowerShell Module [Servy.psm1](https://github.com/aelassas/servy/blob/main/src/Servy.CLI/Servy.psm1) allows you to manage Windows services easily using PowerShell. You can install, start, stop, restart, export/import configurations, check service status, show help, display the version, and uninstall services.
 
+Once you install Servy, Servy PowerShell module is available at:
+```
+C:\Program Files\Servy\Servy.psm1
+```
+
 You can find detailed examples of how to use the Servy PowerShell module [here](https://github.com/aelassas/servy/blob/main/src/Servy.CLI/servy-module-examples.ps1).
 
 ## Table of Contents
@@ -100,7 +105,7 @@ Uninstall-ServyService -Name "WexflowServer"
 
 Cmdlet | Parameters | Description
 -- | -- | --
-Install-ServyService | -Name (string, required)<br>-Description (string, optional)<br>-Path (string, required)<br>-StartupDir (string, optional)<br>-Params (string, optional)<br>-StartupType (string, optional: Automatic, Manual, Disabled)<br>-ProcessPriority (string, optional: Idle, BelowNormal, Normal, AboveNormal, High, RealTime)<br>-StdoutPath (string, optional)<br>-StderrPath (string, optional)<br>-EnableRotation (switch, optional)<br>-RotationSize (int, optional)<br>-EnableHealth (switch, optional)<br>-HeartbeatInterval (int, optional)<br>-MaxFailedChecks (int, optional)<br>-RecoveryAction (string, optional: None, RestartService, RestartProcess, RestartComputer)<br>-MaxRestartAttempts (int, optional)<br>-EnvironmentVariables (string, optional)<br>-ServiceDependencies (string, optional)<br>-User (string, optional)<br>-Password (string, optional)<br>-PreLaunchPath (string, optional)<br>-PreLaunchStartupDir (string, optional)<br>-PreLaunchParams (string, optional)<br>-PreLaunchEnv (string, optional)<br>-PreLaunchStdout (string, optional)<br>-PreLaunchStderr (string, optional)<br>-PreLaunchTimeout (int, optional)<br>-PreLaunchRetryAttempts (int, optional)<br>-PreLaunchIgnoreFailure (switch, optional) | Installs a new Windows service with the specified parameters.
+Install-ServyService | -Name (string, required)<br>-Description (string, optional)<br>-Path (string, required)<br>-StartupDir (string, optional)<br>-Params (string, optional)<br>-StartupType (string, optional: Automatic, Manual, Disabled)<br>-ProcessPriority (string, optional: Idle, BelowNormal, Normal, AboveNormal, High, RealTime)<br>-StdoutPath (string, optional)<br>-StderrPath (string, optional)<br>-EnableRotation (switch, optional)<br>-RotationSize (int, optional)<br>-EnableHealth (switch, optional)<br>-HeartbeatInterval (int, optional)<br>-MaxFailedChecks (int, optional)<br>-RecoveryAction (string, optional: None, RestartService, RestartProcess, RestartComputer)<br>-MaxRestartAttempts (int, optional)<br>-FailureProgramPath (string, optional)<br>-FailureProgramStartupDir (string, optional)<br>-FailureProgramParams (string, optional)<br>-EnvironmentVariables (string, optional)<br>-ServiceDependencies (string, optional)<br>-User (string, optional)<br>-Password (string, optional)<br>-PreLaunchPath (string, optional)<br>-PreLaunchStartupDir (string, optional)<br>-PreLaunchParams (string, optional)<br>-PreLaunchEnv (string, optional)<br>-PreLaunchStdout (string, optional)<br>-PreLaunchStderr (string, optional)<br>-PreLaunchTimeout (int, optional)<br>-PreLaunchRetryAttempts (int, optional)<br>-PreLaunchIgnoreFailure (switch, optional) | Installs a new Windows service with the specified parameters.
 Uninstall-ServyService | -Name (string, required) | Uninstalls a Windows service by name.
 Start-ServyService | -Name (string, required) | Starts a Windows service.
 Stop-ServyService | -Name (string, required) | Stops a Windows service.
