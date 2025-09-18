@@ -7,7 +7,7 @@ Once you install Servy, the CLI executable will be available at:
 C:\Program Files\Servy\servy-cli.exe
 ```
 
-**Important:** If you face any issues with the CLI in automated or non-interactive environments (e.g., CI/CD, Ansible, WinRM), use `--quiet` or `-q` option to suppress interactive output such as spinners or loading animations.
+**Important:** If you face any issues with the CLI in automated or non-interactive environments (e.g., CI/CD, Ansible, WinRM), use `--quiet` or `-q` options to suppress interactive output such as spinners or loading animations.
 
 ## Basic Usage
 To get started, open a command prompt or PowerShell window, navigate to the CLI folder, and run:
