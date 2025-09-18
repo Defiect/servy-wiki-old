@@ -56,6 +56,13 @@ The built-in log viewer allows you to inspect real-time logs directly from the G
 
 Servy also comes with a PowerShell module and CLI commands, enabling full automation and integration into CI/CD pipelines.
 
+## CLI
+
 <img width="799" height="552" alt="servy-cli" src="https://github.com/user-attachments/assets/b4b6467f-a971-489e-99bb-d0acf561a077" />  
+
+## PowerShell
+
+<img width="721" height="588" alt="servy-powershell" src="https://github.com/user-attachments/assets/5f4a3a21-330c-4b54-8982-c28dd9500e12" />
+
 
 
