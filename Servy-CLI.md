@@ -92,6 +92,17 @@ Copyright © 2025 Akram El Assas. All rights reserved.
 
   --maxRestartAttempts        Maximum restart attempts on failure.
 
+  --failureProgramPath        The failure program path. Configure a script or executable to run 
+                              when the process fails to start. If health monitoring is disabled, 
+                              the program will run when the process fails to start. If health monitoring 
+                              is enabled, the program will only run after all configured recovery action 
+                              retries have failed.
+
+  --failureProgramStartupDir  Specifies the directory in which the failure program will start. Defaults 
+                              to the failure program directory.
+
+  --failureProgramParams      Additional parameters for the failure program.
+
   --env                       Environment variables for the process. Enter variables in the format
                               varName=varValue, separated by semicolons (;). Use \= to escape '=' and
                               \; to escape ';'. To include a literal backslash before '=' or ';', use
