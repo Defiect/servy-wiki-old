@@ -24,7 +24,7 @@ You can find detailed examples of how to use the Servy PowerShell module [here](
 Import the module in your PowerShell session:
 
 ```powershell
-Import-Module .\Servy.psm1 -Force
+Import-Module "C:\Program Files\Servy\Servy.psm1" -Force
 ```
 
 Display the version:
