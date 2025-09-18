@@ -14,7 +14,7 @@ It supports Windows 7 SP1 through Windows 11 and Windows Server editions, and is
 * Modern, user-friendly UI — real-time monitoring, logs, and status tracking for all services.
 * Full CLI support — automate service management in scripts, CI/CD pipelines, or batch deployments.
 * Set service name, description, startup type, priority, environment variables, dependencies, and parameters
-* Run services as Local System, local user, or domain account
+* Run services as Local System, local user, domain account, or DOMAIN\gMSA$ for Group Managed Service Accounts
 * Redirect stdout/stderr to log files with automatic size-based rotation
 * Prevent orphaned/zombie processes with improved lifecycle management and resource cleanup
 * Monitor and manage services in real-time
