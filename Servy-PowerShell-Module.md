@@ -47,6 +47,7 @@ Show-ServyHelp
 
 ```powershell
 Install-ServyService `
+  -Quiet `
   -Name "WexflowServer" `
   -Description "Wexflow Workflow Engine" `
   -Path "C:\Program Files\dotnet\dotnet.exe" `
@@ -64,11 +65,13 @@ Install-ServyService `
 
 ```powershell
 Export-ServyServiceConfig `
+  -Quiet `
   -Name "WexflowServer" `
   -ConfigFileType "xml" `
   -Path "C:\WexflowServer.xml"
 
 Export-ServyServiceConfig `
+  -Quiet `
   -Name "WexflowServer" `
   -ConfigFileType "json" `
   -Path "C:\WexflowServer.json"
@@ -78,10 +81,12 @@ Export-ServyServiceConfig `
 
 ```powershell
 Import-ServyServiceConfig `
+  -Quiet `
   -ConfigFileType "xml" `
   -Path "C:\WexflowServer.xml"
 
 Import-ServyServiceConfig `
+  -Quiet `
   -ConfigFileType "json" `
   -Path "C:\WexflowServer.json"
 ```
@@ -89,16 +94,16 @@ Import-ServyServiceConfig `
 ### Start, Stop, Restart, and Check Status
 
 ```powershell
-Start-ServyService -Name "WexflowServer"
-Get-ServyServiceStatus -Name "WexflowServer"
-Stop-ServyService -Name "WexflowServer"
-Restart-ServyService -Name "WexflowServer"
+Start-ServyService -Quiet -Name "WexflowServer"
+Get-ServyServiceStatus -Quiet -Name "WexflowServer"
+Stop-ServyService -Quiet -Name "WexflowServer"
+Restart-ServyService -Quiet -Name "WexflowServer"
 ```
 
 ### Uninstall a Service
 
 ```powershell
-Uninstall-ServyService -Name "WexflowServer"
+Uninstall-ServyService -Quiet -Name "WexflowServer"
 ```
 
 
@@ -107,16 +112,16 @@ Uninstall-ServyService -Name "WexflowServer"
 
 Cmdlet | Parameters | Description
 -- | -- | --
-Install-ServyService | -Name (string, required)<br>-Description (string, optional)<br>-Path (string, required)<br>-StartupDir (string, optional)<br>-Params (string, optional)<br>-StartupType (string, optional: Automatic, Manual, Disabled)<br>-ProcessPriority (string, optional: Idle, BelowNormal, Normal, AboveNormal, High, RealTime)<br>-StdoutPath (string, optional)<br>-StderrPath (string, optional)<br>-EnableRotation (switch, optional)<br>-RotationSize (int, optional)<br>-EnableHealth (switch, optional)<br>-HeartbeatInterval (int, optional)<br>-MaxFailedChecks (int, optional)<br>-RecoveryAction (string, optional: None, RestartService, RestartProcess, RestartComputer)<br>-MaxRestartAttempts (int, optional)<br>-FailureProgramPath (string, optional)<br>-FailureProgramStartupDir (string, optional)<br>-FailureProgramParams (string, optional)<br>-EnvironmentVariables (string, optional)<br>-ServiceDependencies (string, optional)<br>-User (string, optional)<br>-Password (string, optional)<br>-PreLaunchPath (string, optional)<br>-PreLaunchStartupDir (string, optional)<br>-PreLaunchParams (string, optional)<br>-PreLaunchEnv (string, optional)<br>-PreLaunchStdout (string, optional)<br>-PreLaunchStderr (string, optional)<br>-PreLaunchTimeout (int, optional)<br>-PreLaunchRetryAttempts (int, optional)<br>-PreLaunchIgnoreFailure (switch, optional) | Installs a new Windows service with the specified parameters.
-Uninstall-ServyService | -Name (string, required) | Uninstalls a Windows service by name.
-Start-ServyService | -Name (string, required) | Starts a Windows service.
-Stop-ServyService | -Name (string, required) | Stops a Windows service.
-Restart-ServyService | -Name (string, required) | Restarts a Windows service.
-Get-ServyServiceStatus | -Name (string, required) | Gets the current status of a Windows service. Possible results: Stopped, StartPending, StopPending, Running, ContinuePending, PausePending, Paused.
-Export-ServyServiceConfig | -Name (string, required)<br>-ConfigFileType (string, required: xml, json)<br>-Path (string, required) | Exports the configuration of a service to a file (XML or JSON).
-Import-ServyServiceConfig | -ConfigFileType (string, required: xml, json)<br>-Path (string, required) | Imports a service configuration from a file into Servy's database.
-Show-ServyHelp | (no parameters) | Displays help information for all Servy CLI commands.
-Show-ServyVersion | (no parameters) | Displays the current version of the Servy CLI module.
+Install-ServyService | -Quiet (switch, optional)<br>-Name (string, required)<br>-Description (string, optional)<br>-Path (string, required)<br>-StartupDir (string, optional)<br>-Params (string, optional)<br>-StartupType (string, optional: Automatic, Manual, Disabled)<br>-ProcessPriority (string, optional: Idle, BelowNormal, Normal, AboveNormal, High, RealTime)<br>-StdoutPath (string, optional)<br>-StderrPath (string, optional)<br>-EnableRotation (switch, optional)<br>-RotationSize (int, optional)<br>-EnableHealth (switch, optional)<br>-HeartbeatInterval (int, optional)<br>-MaxFailedChecks (int, optional)<br>-RecoveryAction (string, optional: None, RestartService, RestartProcess, RestartComputer)<br>-MaxRestartAttempts (int, optional)<br>-FailureProgramPath (string, optional)<br>-FailureProgramStartupDir (string, optional)<br>-FailureProgramParams (string, optional)<br>-EnvironmentVariables (string, optional)<br>-ServiceDependencies (string, optional)<br>-User (string, optional)<br>-Password (string, optional)<br>-PreLaunchPath (string, optional)<br>-PreLaunchStartupDir (string, optional)<br>-PreLaunchParams (string, optional)<br>-PreLaunchEnv (string, optional)<br>-PreLaunchStdout (string, optional)<br>-PreLaunchStderr (string, optional)<br>-PreLaunchTimeout (int, optional)<br>-PreLaunchRetryAttempts (int, optional)<br>-PreLaunchIgnoreFailure (switch, optional) | Installs a new Windows service with the specified parameters.
+Uninstall-ServyService |-Quiet (switch, optional)<br> -Name (string, required) | Uninstalls a Windows service by name.
+Start-ServyService |-Quiet (switch, optional)<br> -Name (string, required) | Starts a Windows service.
+Stop-ServyService |-Quiet (switch, optional)<br> -Name (string, required) | Stops a Windows service.
+Restart-ServyService |-Quiet (switch, optional)<br> -Name (string, required) | Restarts a Windows service.
+Get-ServyServiceStatus |-Quiet (switch, optional)<br> -Name (string, required) | Gets the current status of a Windows service. Possible results: Stopped, StartPending, StopPending, Running, ContinuePending, PausePending, Paused.
+Export-ServyServiceConfig |-Quiet (switch, optional)<br> -Name (string, required)<br>-ConfigFileType (string, required: xml, json)<br>-Path (string, required) | Exports the configuration of a service to a file (XML or JSON).
+Import-ServyServiceConfig |-Quiet (switch, optional)<br> -ConfigFileType (string, required: xml, json)<br>-Path (string, required) | Imports a service configuration from a file into Servy's database.
+Show-ServyHelp | -Quiet (switch, optional) | Displays help information for all Servy CLI commands.
+Show-ServyVersion | -Quiet (switch, optional) | Displays the current version of the Servy CLI module.
 
 ## References
 
