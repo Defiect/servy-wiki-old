@@ -30,7 +30,7 @@ Import-Module "C:\Program Files\Servy\Servy.psm1" -Force
 Display the version:
 
 ```powershell
-Show-ServyVersion
+Show-ServyVersion -Quiet
 ```
 
 Display help:
