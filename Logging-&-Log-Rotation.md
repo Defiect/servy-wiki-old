@@ -6,7 +6,8 @@ Servy provides flexible logging options for monitoring service output and errors
 - **Rotation Size** – optional. Maximum log file size in Megabytes (MB). Must be greater than 1 MB. When the limit is reached, logs are rotated automatically.
 
 ### Logs in Servy Manager
-<img alt="servy-gui-logs" src="https://github.com/user-attachments/assets/b6bd7c57-656a-4ba1-bb6f-4f1c0c50e5fb" />
+
+<img width="986" height="593" alt="servy-gui-logs" src="https://github.com/user-attachments/assets/53eba82a-a879-4aa6-8af8-68928fa5aa5a" />
 
 - Important events are logged in **Windows Event Viewer** and can be browsed from **Servy Manager**.  
 - **Logs Tab**: Quickly search logs by log level, date, and keyword for easy monitoring and troubleshooting.
