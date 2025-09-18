@@ -49,6 +49,12 @@ Once installed, the CLI executable is available at:
 C:\Program Files\Servy\servy-cli.exe
 ```
 
+And the PowerShell module is available at:
+```
+C:\Program Files\Servy\Servy.psm1
+```
+
+
 ## 2. CLI Usage
 
 Servy CLI can manage services programmatically. Typical commands:
