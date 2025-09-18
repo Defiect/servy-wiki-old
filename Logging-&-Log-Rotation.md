@@ -3,7 +3,7 @@ Servy provides flexible logging options for monitoring service output and errors
 ### Logging Settings
 
 - **Stdout/Stderr File Paths** – optional. Specify paths for standard output and error logs.  
-- **Rotation Size** – optional. Maximum log file size in bytes. Must be greater than 1 MB (1048576 bytes). When the limit is reached, logs are rotated automatically.
+- **Rotation Size** – optional. Maximum log file size in Megabytes (MB). Must be greater than 1 MB. When the limit is reached, logs are rotated automatically.
 
 ### Logs in Servy Manager
 <img alt="servy-gui-logs" src="https://github.com/user-attachments/assets/b6bd7c57-656a-4ba1-bb6f-4f1c0c50e5fb" />
@@ -18,7 +18,7 @@ Servy provides flexible logging options for monitoring service output and errors
 - `--stdout` – Path to stdout log file.  
 - `--stderr` – Path to stderr log file.  
 - `--enableRotation` – Enable log rotation.  
-- `--rotationSize` – Log rotation size in bytes.  
+- `--rotationSize` – Log rotation size in Megabytes (MB).  
 
 ## CLI Example
 ```powershell
