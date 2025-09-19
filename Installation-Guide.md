@@ -62,10 +62,10 @@ You can install Servy silently (without any UI) from an administrator command pr
 
 ```powershell
 # For .NET 8.0
-.\servy-1.0-net8.0-x64-installer.exe /VERYSILENT /NORESTART /SUPPRESSMSGBOXES /SP- /CLOSEAPPLICATIONS /FORCECLOSEAPPLICATIONS /NOCANCEL
+.\servy-1.0-net8.0-x64-installer.exe /VERYSILENT /NORESTART /SUPPRESSMSGBOXES /SP- /CLOSEAPPLICATIONS /NOCANCEL
 
 # For .NET Framework 4.8
-.\servy-1.0-net48-x64-installer.exe /VERYSILENT /NORESTART /SUPPRESSMSGBOXES /SP- /CLOSEAPPLICATIONS /FORCECLOSEAPPLICATIONS /NOCANCEL
+.\servy-1.0-net48-x64-installer.exe /VERYSILENT /NORESTART /SUPPRESSMSGBOXES /SP- /CLOSEAPPLICATIONS /NOCANCEL
 ```
 
 If you face any issue, you can enable logging by adding this option:
@@ -82,7 +82,6 @@ If you face any issue, you can enable logging by adding this option:
 | `/SUPPRESSMSGBOXES` | Suppresses all message boxes, including errors, during installation. |
 | `/SP-` | Disables the “This will install...” startup prompt. |
 | `/CLOSEAPPLICATIONS` | Asks running apps to close if they block files. |
-| `/FORCECLOSEAPPLICATIONS` | Force-closes blocking apps if needed |
 | `/NOCANCEL` | Prevents the user from canceling the installation. |
 
 #### Silent Uninstall
