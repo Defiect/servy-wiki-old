@@ -58,7 +58,7 @@ choco install -y servy
 
 #### Silent Install
 
-You can install Servy silently (without any UI) from an administrator command prompt using the following commands (PowerShell):
+You can install Servy silently (without any UI) from an administrator command prompt using the following commands:
 
 ```powershell
 # For .NET 8.0
@@ -67,6 +67,17 @@ You can install Servy silently (without any UI) from an administrator command pr
 # For .NET Framework 4.8
 .\servy-1.0-net48-x64-installer.exe /VERYSILENT /NORESTART /SUPPRESSMSGBOXES /SP- /CLOSEAPPLICATIONS /NOCANCEL
 ```
+
+Using PowerShell:
+```powershell
+# For .NET 8.0
+Start-Process -FilePath ".\servy-1.0-net8.0-x64-installer.exe" -ArgumentList '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP- /CLOSEAPPLICATIONS /NOCANCEL' -Verb RunAs -Wait
+
+# For .NET Framework 4.8
+Start-Process -FilePath ".\servy-1.0-net48-x64-installer.exe" -ArgumentList '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP- /CLOSEAPPLICATIONS /NOCANCEL' -Verb RunAs -Wait
+```
+
+You need to wait a little while for Servy to finish installing.
 
 If you face any issue, you can enable logging by adding this option:
 ```powershell
