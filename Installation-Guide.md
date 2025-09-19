@@ -79,7 +79,7 @@ Start-Process -FilePath ".\servy-1.0-net48-x64-installer.exe" -ArgumentList '/VE
 
 You need to wait a little while for Servy to finish installing.
 
-If you face any issue, you can enable logging by adding this option:
+If you face any issues, enable logging by adding the following option:
 ```powershell
 /LOG="servy-install.log"
 ```
