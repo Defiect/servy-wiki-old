@@ -11,6 +11,8 @@
 
 Servy is available in two versions to support different Windows environments, ensuring maximum compatibility.
 
+> Servy may be flagged as a Potentially Unwanted Application (PUA) by Microsoft Defender because it manages Windows services. This is a false positive. You can safely allow the installation if downloaded from the official GitHub, WinGet, or Chocolatey package.
+
 ## Requirements
 
 ### .NET 8.0 Version
