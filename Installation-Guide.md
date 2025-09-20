@@ -52,7 +52,7 @@ choco install -y servy
 ```
 
 **Scoop**
-```powershell
+```sh
 scoop bucket add aelassas https://github.com/aelassas/scoop-bucket
 scoop install servy
 ```
