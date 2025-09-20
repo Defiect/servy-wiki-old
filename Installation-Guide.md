@@ -37,7 +37,7 @@ You have two options to install Servy. Download and install manually or use a pa
 
 ### Quick Install
 
-Make sure you have [WinGet](https://learn.microsoft.com/en-us/windows/package-manager/winget/) or [Chocolatey](https://chocolatey.org/install) installed.
+Make sure you have [WinGet](https://learn.microsoft.com/en-us/windows/package-manager/winget/), [Chocolatey](https://chocolatey.org/install), or [Scoop](https://scoop.sh/) installed.
 
 Run one of the following commands as administrator from Command Prompt or PowerShell:
 
@@ -49,6 +49,12 @@ winget install servy
 **Chocolatey**
 ```powershell
 choco install -y servy
+```
+
+**Scoop**
+```powershell
+scoop bucket add aelassas https://github.com/aelassas/scoop-bucket
+scoop install servy
 ```
 
 ### Manual Download and Install
