@@ -33,7 +33,7 @@ Servy is available in two versions to support different Windows environments, en
 
 ## Installation Options
 
-You have two options to install Servy. Download and install manually or use a package manager such as Chocolatey.
+You have two options to install Servy. Download and install manually or use a package manager such as WinGet, Chocolatey, or Scoop.
 
 ### Quick Install
 
