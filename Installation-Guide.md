@@ -35,7 +35,12 @@ Servy is available in two versions to support different Windows environments, en
 
 You have two options to install Servy. Download and install manually or use a package manager such as WinGet, Chocolatey, or Scoop.
 
-### Quick Install
+### Manual Download and Install
+1. [Download the latest release](https://github.com/aelassas/servy/releases/latest).
+2. Run the installer (you will be prompted for admin rights).
+3. Launch Servy from the Start Menu or desktop shortcut.
+
+### Install with a Package Manager
 
 Make sure you have [WinGet](https://learn.microsoft.com/en-us/windows/package-manager/winget/), [Chocolatey](https://chocolatey.org/install), or [Scoop](https://scoop.sh/) installed.
 
@@ -56,11 +61,6 @@ choco install -y servy
 scoop bucket add aelassas https://github.com/aelassas/scoop-bucket
 scoop install servy
 ```
-
-### Manual Download and Install
-1. [Download the latest release](https://github.com/aelassas/servy/releases/latest).
-2. Run the installer (you will be prompted for admin rights).
-3. Launch Servy from the Start Menu or desktop shortcut.
 
 #### Silent Install
 
