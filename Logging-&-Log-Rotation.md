@@ -37,4 +37,4 @@ Servy provides flexible logging options for monitoring service output and errors
   --rotationSize 10485760
 ```
 
-Tip: Combine log rotation with health monitoring and pre-launch scripts to maintain robust service management and avoid disk space issues.
+**Tip:** Combine log rotation with health monitoring and pre-launch scripts to maintain robust service management and avoid disk space issues.
