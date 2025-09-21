@@ -1,5 +1,5 @@
 1. [Home](./Home)
-1. [Screenshots](./Screenshots)
+1. [Overview](./Overview)
 1. [Installation Guide](./Installation-Guide)
 1. [Usage](./Usage)
 1. [Servy Manager](./Servy-Manager)
