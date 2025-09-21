@@ -33,7 +33,7 @@ To build and run either version locally, you will need:
 5. Build the solution
 
 ### Running the applications
-* To run the GUI version: set the startup project to `app/Servy` and run
-* To run the CLI version: set the startup project to `app/Servy.CLI` and run
+* To run the GUI version: set the startup project to `apps/Servy` and run
+* To run the CLI version: set the startup project to `apps/Servy.CLI` and run
 
 **Note:** You will need to run Visual Studio as **Administrator** to be able to manage Windows Services.
