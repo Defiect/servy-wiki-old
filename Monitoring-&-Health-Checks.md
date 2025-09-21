@@ -35,4 +35,4 @@ Servy includes **built-in health monitoring** to ensure that your services are r
   --maxRestartAttempts 5 `
 ```
 
-**Tip:** Combining **health monitoring** with **service dependencies** and **pre-launch scripts** ensures your services start reliably and automatically recover from failures.
+**Tip:** Combining health monitoring with service dependencies and pre-launch scripts ensures your services start reliably and automatically recover from failures.
