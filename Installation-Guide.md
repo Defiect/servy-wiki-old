@@ -3,7 +3,7 @@
   - [.NET 8.0 Version](#net-80-version)
   - [.NET Framework 4.8 Version](#net-framework-48-version)
 - [Installation Options](#installation-options)
-  - [Quick Install](#quick-install)
+  - [Quick Install](#quick-install))
   - [Manual Download and Install](#manual-download-and-install)
     - [Silent Install](#silent-install)
     - [Silent Uninstall](#silent-uninstall)
@@ -35,12 +35,7 @@ Servy is available in two versions to support different Windows environments, en
 
 You have two options to install Servy. Download and install manually or use a package manager such as WinGet, Chocolatey, or Scoop.
 
-### Manual Download and Install
-1. [Download the latest release](https://github.com/aelassas/servy/releases/latest).
-2. Run the installer (you will be prompted for admin rights).
-3. Launch Servy from the Start Menu or desktop shortcut.
-
-### Install with a Package Manager
+### Quick Install
 
 Make sure you have [WinGet](https://learn.microsoft.com/en-us/windows/package-manager/winget/), [Chocolatey](https://chocolatey.org/install), or [Scoop](https://scoop.sh/) installed.
 
@@ -61,6 +56,11 @@ choco install -y servy
 scoop bucket add aelassas https://github.com/aelassas/scoop-bucket
 scoop install servy
 ```
+
+### Manual Download and Install
+1. [Download the latest release](https://github.com/aelassas/servy/releases/latest).
+2. Run the installer (you will be prompted for admin rights).
+3. Launch Servy from the Start Menu or desktop shortcut.
 
 #### Silent Install
 
