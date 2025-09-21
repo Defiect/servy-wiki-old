@@ -22,7 +22,7 @@ Designed as an open-source alternative to NSSM and FireDaemon, Servy is built en
 
 ## Project Structure
 
-The Servy solution consists of eight main projects:
+The Servy solution consists of 8 main projects:
 
 | Project | Type | Description |
 |---------|------|-------------|
