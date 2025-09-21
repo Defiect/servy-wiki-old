@@ -14,7 +14,7 @@ The table below shows a comparison of Servy, NSSM, WinSW, and FireDaemon.
 | **CLI / Automation** | ✅ Full CLI support for scripting, PowerShell & CI/CD | ✅ CLI only | ✅ XML config + CLI | ✅ CLI & GUI |
 | **Run any executable as service** | ✅ | ✅ | ✅ | ✅ |
 | **Environment variables & expansion** | ✅ Fully supported | ⚪ Basic | ⚪ Basic | ✅ Advanced |
-| **Service accounts** | ✅ Local System, local user, or domain | ⚪ Limited | ⚪ Limited | ✅ Full support |
+| **Service accounts** | ✅ Local System, local user, domain, or gMSA | ⚪ Limited | ⚪ Limited | ✅ Full support |
 | **Pre-launch scripts, retries, timeouts** | ✅ Advanced lifecycle options | ❌ | ❌ | ✅ Advanced |
 | **Stdout/stderr logging with rotation** | ✅ Automatic, configurable | ⚪ Basic | ⚪ Basic | ✅ Advanced |
 | **Health checks & automatic recovery** | ✅ Built-in monitoring & restart | ❌ | ⚪ Limited | ✅ Advanced |
