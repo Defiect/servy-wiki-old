@@ -29,7 +29,7 @@ It supports Windows 7 SP1 through Windows 11 and Windows Server editions, and is
 ## Quick Links
 
 * [Download](https://github.com/aelassas/servy/releases/latest)
-* [Screenshots](./Screenshots)
+* [Overview](./Overview)
 * [Installation Guide](./Installation-Guide)
 * [Usage](./Usage)
 * [Servy Manager](./Servy-Manager)
