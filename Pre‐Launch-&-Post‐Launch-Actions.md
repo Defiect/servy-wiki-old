@@ -1,4 +1,4 @@
-Servy supports running an **optional script or executable before the main service starts**. This can be used for tasks like:
+Servy supports running an optional script or executable before the main service starts. This can be used for tasks like:
 
 - Preparing or generating configuration files  
 - Fetching secrets or credentials dynamically  
