@@ -20,7 +20,7 @@ The table below shows a comparison of Servy, NSSM, WinSW, and FireDaemon.
 | **Health checks & automatic recovery** | ✅ Built-in monitoring & restart | ❌ | ⚪ Limited | ✅ Advanced |
 | **Notifications & alerts** | ✅ Windows notifications + email | ❌ | ❌ | ⚪ Limited |
 | **Export / Import service configs** | ✅ Supported | ❌ | ❌ | ❌ |
-| **Supported OS** | Windows 7–11 x64, Server editions | Windows 7+ | Windows 7+ | Windows 7+ |
+| **Supported OS** | Windows 7+, Server editions | Windows 7+ | Windows 7+ | Windows 7+ |
 | **License / Cost** | ✅ Free & Open Source (MIT) | ✅ Free & Open Source | ✅ Free & Open Source | ❌ Paid (Commercial) |
 | **Actively Maintained** | ✅ Yes | ❌ No (archived) | ❌ No | ✅ Yes |
 
