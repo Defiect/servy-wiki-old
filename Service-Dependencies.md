@@ -24,4 +24,4 @@ The `--deps` command-line option lets you specify one or more Windows service de
 ```
 
 
-Tip: You can combine service dependencies with **pre-launch scripts** and **health checks** to ensure that your service starts reliably in complex environments.
+**Tip:** You can combine service dependencies with pre-launch scripts and health checks to ensure that your service starts reliably in complex environments.
