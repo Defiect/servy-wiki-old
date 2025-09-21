@@ -26,6 +26,8 @@ The advanced tab provides additional configuration options such as environment v
 
 This tab allows you to configure the service account, including support for local accounts, domain accounts, and gMSA accounts.
 
+Servy securely encrypts stored passwords using AES encryption. For more info, check [Security](https://github.com/aelassas/servy/wiki/Security) page.
+
 <img alt="servy-config-logon" src="https://github.com/user-attachments/assets/e201e350-5acf-45f5-a650-9fd6801c94b1" />  
 
 ### Pre-Launch
