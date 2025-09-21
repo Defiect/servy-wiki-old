@@ -34,25 +34,25 @@
 **Q: Does Servy supports running a script on service failure?**  
 **A:** Yes, Servy provides a script or executable to run when the process fails to start. If health monitoring is disabled, the program will run when the process fails to start. If health monitoring is enabled, the program will only run after all configured recovery action retries have failed.
 
-**Q: Can Servy send notifications or emails on service failures or restarts?**
+**Q: Can Servy send notifications or emails on service failures or restarts?**  
 **A:** Yes, Servy can generate notifications and send emails when an error occurs, helping you stay informed about service health without constantly checking logs.
 
-**Q: Does Servy support running services under custom user accounts?**
+**Q: Does Servy support running services under custom user accounts?**  
 **A:** Yes, you can run a service under LocalSystem, gMSA, or any custom user account with the required permissions.
 
-**Q: Can I use Servy in automated deployments (CI/CD)?**
+**Q: Can I use Servy in automated deployments (CI/CD)?**  
 **A:** Absolutely. Servy provides a CLI and a PowerShell module, making it easy to script service installation and configuration as part of automated workflows.
 
-**Q: Is there a way to view service logs in real time?**
+**Q: Is there a way to view service logs in real time?**  
 **A:** Yes, Servy Manager includes a log viewer with filtering and search, so you can quickly diagnose issues without leaving the app.
 
-**Q: How does Servy handle child processes?**
+**Q: How does Servy handle child processes?**  
 **A:** On .NET 8+, Servy can terminate the entire process tree when stopping or restarting a service. On .NET Framework 4.8, it uses WMI to recursively kill child processes.
 
-**Q: What happens if I uninstall Servy?**
+**Q: What happens if I uninstall Servy?**  
 **A:** Services installed with Servy remain registered in Windows until you explicitly uninstall them. You can remove them safely through Servy Manager or CLI.
 
-**Q: Does Servy support both console apps and GUI apps?**
+**Q: Does Servy support both console apps and GUI apps?**  
 **A:** Yes. While services usually run background tasks, Servy can also host GUI apps as services if needed, though GUI interaction will be limited in service contexts.
 
 **Q: How do I update a service's configuration?**  
