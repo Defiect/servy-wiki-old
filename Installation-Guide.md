@@ -3,7 +3,7 @@
   - [.NET 8.0 Version](#net-80-version)
   - [.NET Framework 4.8 Version](#net-framework-48-version)
 - [Installation Options](#installation-options)
-  - [Quick Install](#quick-install))
+  - [Quick Install](#quick-install)
   - [Manual Download and Install](#manual-download-and-install)
     - [Silent Install](#silent-install)
     - [Silent Uninstall](#silent-uninstall)
