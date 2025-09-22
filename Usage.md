@@ -34,7 +34,7 @@ Servy supports running an **optional script or executable before the main servic
 - Fetching secrets or credentials dynamically  
 - Running any setup or initialization required before the main process  
 
-For detailed configuration and examples, see [Pre-Launch & Post-Launch Actions](https://github.com/aelassas/servy/wiki/Pre%E2%80%90Launch-&-Post%E2%80%90Launch-Actions).
+For detailed configuration and examples, see [Pre-Launch & Post-Launch Actions](https://github.com/aelassas/servy/wiki/Pre‐Launch-&-Post‐Launch-Actions).
 
 ## Export/Import Services
 
