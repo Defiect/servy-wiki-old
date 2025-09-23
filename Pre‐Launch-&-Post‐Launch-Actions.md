@@ -4,7 +4,15 @@ Servy supports running an optional script or executable before the main service 
 - Fetching secrets or credentials dynamically  
 - Running any setup or initialization required before the main process  
 
-## Pre-Launch Settings
+Additionally, Servy supports running an optional script or executable after the process starts successfully. This can be used for tasks such as:
+
+- Initializing dependent services or processes
+- Running database migrations or setup scripts
+- Sending notifications or logging startup events
+- Performing environment-specific configuration
+
+## Pre-Launch
+### Pre-Launch Settings
 
 - **Pre-Launch Executable Path** – full path to the pre-launch script or executable  
 - **Pre-Launch Startup Directory** – working directory for the pre-launch process (optional; defaults to main service working directory)  
@@ -17,7 +25,11 @@ Servy supports running an optional script or executable before the main service 
 
 The pre-launch script is executed **synchronously**. If it fails or times out (and **Ignore Failure** is disabled), the main service will not start.
 
-## CLI Example
+### GUI Example
+
+<img alt="servy-config-pre-launch" src="https://github.com/user-attachments/assets/42398c28-9a17-4410-9588-3ee701d1a257" />  
+
+### CLI Example
 
 ```powershell
 .\servy-cli install `
@@ -35,4 +47,29 @@ The pre-launch script is executed **synchronously**. If it fails or times out (a
   --preLaunchTimeout "60" `
   --preLaunchRetryAttempts "2" `
   --preLaunchIgnoreFailure `
+```
+
+## Post-Launch
+### Post-Launch Settings
+
+- **Post-Launch Executable Path** – full path to the post-launch script or executable  
+- **Post-Launch Startup Directory** – working directory for the post-launch process (optional; defaults to the directory of the post-launch program)  
+- **Post-Launch Parameters** – command-line arguments for the post-launch executable
+
+### GUI Example
+
+<img width="586" height="698" alt="servy-config-post-launch" src="https://github.com/user-attachments/assets/c5b83f80-d2aa-428a-bbfc-8c4a015a3525" />
+
+### CLI Example
+
+```powershell
+.\servy-cli install `
+  -n MyService `
+  -d "Runs app with dynamic config" `
+  -p "C:\Apps\App\App.exe" `
+  --startupDir "C:\Apps\App" `
+  --params "--mode=production" `
+  --postLaunchPath "C:\Scripts\Notify.ps1" `
+  --postLaunchStartupDir "C:\Scripts" `
+  --postLaunchParams "-VaultUrl https://vault.example.com -SecretName AppSecrets" `
 ```
