@@ -26,13 +26,20 @@
 4. Start/Stop/Restart the service from Servy, `services.msc`, or any service manager.
 
 
-## Pre-Launch Script Execution
+## Pre-Launch/Post-Launch Script Execution
 
-Servy supports running an **optional script or executable before the main service starts**. This can be used for tasks like:
+Servy supports running an optional script or executable before the main service starts. This can be used for tasks like:
 
 - Preparing or generating configuration files  
 - Fetching secrets or credentials dynamically  
 - Running any setup or initialization required before the main process  
+
+Additionally, Servy supports running an optional script or executable after the process starts successfully. This can be used for tasks such as:
+
+- Initializing dependent services or processes
+- Running database migrations or setup scripts
+- Sending notifications or logging startup events
+- Performing environment-specific configuration
 
 For detailed configuration and examples, see [Pre-Launch & Post-Launch Actions](https://github.com/aelassas/servy/wiki/Pre‐Launch-&-Post‐Launch-Actions).
 
