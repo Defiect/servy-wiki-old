@@ -34,6 +34,35 @@
 **Q: Does Servy supports running a script on service failure?**  
 **A:** Yes, Servy provides a script or executable to run when the process fails to start. If health monitoring is disabled, the program will run when the process fails to start. If health monitoring is enabled, the program will only run after all configured recovery action retries have failed.
 
+
+**Q: What is the pre-launch process in Servy?**  
+**A:** The pre-launch process is an optional script or executable that runs **before the main service process starts**. It can be used to prepare the environment, validate dependencies, or perform setup tasks.
+
+**Q: What happens if the pre-launch process fails?**  
+**A:** If the pre-launch process exits with an error, Servy stops the service startup to prevent running the main process in an invalid state unless **Ignore Failure** option is enabled.
+
+**Q: Can I pass arguments and environment variables to the pre-launch process?**  
+**A:** Yes, you can configure both arguments and environment variables for the pre-launch process. Servy expands any environment variables before running the process.
+
+**Q: Is the pre-launch process synchronous or asynchronous?**  
+**A:** The pre-launch process runs synchronously. Servy waits for it to finish before starting the main process with a timeout.
+
+**Q: What is the post-launch process in Servy?**  
+**A:** The post-launch process is an optional script or executable that runs after the main service process has started successfully and survived the startup health check.
+
+**Q: When is the post-launch process executed?**  
+**A:** Servy waits for a configurable timeout (default 10 seconds) to ensure the main process does not exit prematurely. If the process remains alive, the post-launch action is executed asynchronously.
+
+**Q: What happens if the service stops while the post-launch process is waiting?**  
+**A:** Servy uses a cancellation token tied to the service lifecycle. If the service stops before the post-launch process runs, the wait is canceled and the post-launch process will not run.
+
+**Q: Can I pass arguments and environment variables to the post-launch process?**
+**A:** Yes, you can configure both arguments and working directory for the post-launch process. Environment variables are expanded before execution.
+
+**Q: Can I use post-launch for long-running scripts?**
+**A:** Yes, the post-launch process runs independently of the main service process.
+
+
 **Q: Can Servy send notifications or emails on service failures or restarts?**  
 **A:** Yes, Servy can generate notifications and send emails when an error occurs, helping you stay informed about service health without constantly checking logs.
 
