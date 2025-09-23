@@ -36,7 +36,11 @@ Configure an optional pre-launch program that runs before the main service proce
 
 <img alt="servy-config-pre-launch" src="https://github.com/user-attachments/assets/42398c28-9a17-4410-9588-3ee701d1a257" />  
 
+### Post-Launch
 
+Configure an optional post-launch program that runs after the process starts successfully.
+
+<img width="586" height="698" alt="servy-config-post-launch" src="https://github.com/user-attachments/assets/c5b83f80-d2aa-428a-bbfc-8c4a015a3525" />
 
 ## Manager
 
