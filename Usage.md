@@ -52,7 +52,7 @@ For detailed instructions, see the full documentation: [Export/Import Services](
 ## Managing Services
 
 - **Start/Stop/Restart** the service from the UI or Windows Services tool.  
-- **Install/Uninstall** the service from the UI.  
+- **Install/Update/Uninstall** the service from the UI.  
 - Real-time monitoring of service status and logs.
 
 For detailed instructions, see the full documentation: [Servy Manager](./Servy-Manager)
