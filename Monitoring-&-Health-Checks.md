@@ -11,6 +11,12 @@ Servy includes **built-in health monitoring** to ensure that your services are r
   - `None` – take no action  
 - **Max Restart Attempts** – optional, default is 3. The maximum number of recovery attempts before giving up.
 
+### GUI
+
+You can set up recovery actions (restart, stop, or run a failure program) to automatically handle process crashes and failed health checks.
+
+<img alt="servy-config-recovery" src="https://github.com/user-attachments/assets/24174f43-b3d5-4ed1-9364-1c2c67a88b20" />  
+
 ## CLI Options
 
 - `--enableHealth` – Enable health monitoring.  
