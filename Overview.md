@@ -1,4 +1,4 @@
-Servy provides a modern and intuitive interface to create, configure and manage Windows services.
+Servy provides a modern and intuitive interface to run any app as a windows service with powerful configuration and management options.
 
 Below are screenshots that showcase the key parts of the GUI, Manager, and CLI/PowerShell integration.
 
