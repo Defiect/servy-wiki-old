@@ -78,7 +78,8 @@ servy-cli uninstall --name MyApp
 **Notes:**  
 - Updates are performed through the `install` command — running install on an existing service automatically updates it.  
 - All commands return exit codes suitable for CI/CD pipeline checks.  
-- Full CLI documentation is available [here](https://github.com/aelassas/servy/wiki/Servy-CLI).  
+- Full CLI documentation is available [here](https://github.com/aelassas/servy/wiki/Servy-CLI). 
+- Full PowerShell module documentation is available [here](https://github.com/aelassas/servy/wiki/Servy-PowerShell-Module). 
 
 ## 3. Jenkins Integration
 
