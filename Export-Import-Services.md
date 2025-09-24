@@ -60,6 +60,9 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
 | MaxFailedChecks | int? | No | Maximum number of consecutive failed health checks before triggering recovery. |
 | RecoveryAction | int? | No | Recovery action (integer value from [RecoveryAction](#recoveryaction) table). |
 | MaxRestartAttempts | int? | No | Maximum number of restart attempts if the service fails. |
+| FailureProgramPath | string? | No | Optional path to the process to run on failure. |
+| FailureProgramStartupDirectory| string? | No | Optional working directory for the failure program. |
+| FailureProgramParameters| string? | No | Optional command-line parameters for the failure program. |
 | EnvironmentVariables | string? | No | Optional environment variables, in `key=value` format separated by semicolons. |
 | ServiceDependencies | string? | No | Optional names of dependent services, separated by semicolons. |
 | RunAsLocalSystem | bool? | No | Whether to run the service as LocalSystem account. |
@@ -74,6 +77,9 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
 | PreLaunchTimeoutSeconds | int? | No | Maximum time in seconds to wait for the pre-launch executable to complete. |
 | PreLaunchRetryAttempts | int? | No | Maximum number of retry attempts for the pre-launch executable. |
 | PreLaunchIgnoreFailure | bool? | No | Whether to ignore failure of the pre-launch executable. |
+| PostLaunchExecutablePath | string? | No | Optional path to an executable that runs after the process starts successfully. |
+| PostLaunchStartupDirectory | string? | No | Optional startup directory for the post-launch executable. |
+| PostLaunchParameters | string? | No | Optional parameters for the post-launch executable. |
 
 ### StartupType
 
