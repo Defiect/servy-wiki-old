@@ -58,104 +58,141 @@ Copyright © 2025 Akram El Assas. All rights reserved.
 The main command for installing a Windows service is `install`. Here is its detailed usage:
 
 ```
-S C:\Program Files\Servy> .\servy-cli install --help
-Servy.CLI 1.0.0+d6103bb97232f378bcd5c3ac8ce4ccdc6a24d88f
+PS C:\Program Files\Servy> .\servy-cli.exe install --help
+Servy.CLI 1.6.0+b30297eca240cac6f2de5488b96b3ca607f0ca54
 Copyright © 2025 Akram El Assas. All rights reserved.
 
-  -n, --name                  Required. Unique service name to install.
+  -n, --name                    Required. Unique service name to install.
 
-  -d, --description           Description of the service.
+  -d, --description             Description of the service.
 
-  -p, --path                  Required. Path to the executable process.
+  -p, --path                    Required. Path to the executable process.
 
-  --startupDir                Startup directory for the process.
+  --startupDir                  Startup directory for the process.
 
-  --params                    Additional parameters for the process.
+  --params                      Additional parameters for the process. Supports
+                                environment variable expansion, example:
+                                --param="%ProgramData%\MyApp"
+                                --param="%MY_VAR%\bin"
 
-  --startupType               Service startup type. Options: Automatic, Manual, Disabled.
+  --startupType                 Service startup type. Options: Automatic, Manual,
+                                Disabled.
 
-  --priority                  Process priority level. Options: Idle, BelowNormal, Normal, AboveNormal,
-                              High, RealTime.
+  --priority                    Process priority level. Options: Idle,
+                                BelowNormal, Normal, AboveNormal, High, RealTime.
 
-  --stdout                    Path to stdout log file.
+  --stdout                      Path to stdout log file.
 
-  --stderr                    Path to stderr log file.
+  --stderr                      Path to stderr log file.
 
-  --enableRotation            Enable log rotation.
+  --enableRotation              Enable log rotation.
 
-  --rotationSize              Log rotation size in bytes. Must be greater than 1048576 (1 MB).
+  --rotationSize                Log rotation size in Megabytes (MB). Must be
+                                greater than or equal to 1 MB.
 
-  --enableHealth              Enable health monitoring.
+  --enableHealth                Enable health monitoring.
 
-  --heartbeatInterval         Heartbeat interval in seconds.
+  --heartbeatInterval           Heartbeat interval in seconds.
 
-  --maxFailedChecks           Maximum allowed failed health checks.
+  --maxFailedChecks             Maximum allowed failed health checks.
 
-  --recoveryAction            Recovery action on failure. Options: None, RestartService,
-                              RestartProcess, RestartComputer.
+  --recoveryAction              Recovery action on failure. Options: None,
+                                RestartService, RestartProcess, RestartComputer.
 
-  --maxRestartAttempts        Maximum restart attempts on failure.
+  --maxRestartAttempts          Maximum restart attempts on failure.
 
-  --failureProgramPath        The failure program path. Configure a script or executable to run 
-                              when the process fails to start. If health monitoring is disabled, 
-                              the program will run when the process fails to start. If health monitoring 
-                              is enabled, the program will only run after all configured recovery action 
-                              retries have failed.
+  --failureProgramPath          The failure program path. Configure a script or
+                                executable to run when the process fails to start.
+                                If health monitoring is disabled, the program will
+                                run when the process fails to start. If health
+                                monitoring is enabled, the program will only run
+                                after all configured recovery action retries have
+                                failed.
 
-  --failureProgramStartupDir  Specifies the directory in which the failure program will start. Defaults 
-                              to the failure program directory.
+  --failureProgramStartupDir    Specifies the directory in which the failure
+                                program will start. Defaults to the failure
+                                program directory.
 
-  --failureProgramParams      Additional parameters for the failure program.
+  --failureProgramParams        Additional parameters for the failure program.
 
-  --env                       Environment variables for the process. Enter variables in the format
-                              varName=varValue, separated by semicolons (;). Use \= to escape '=' and
-                              \; to escape ';'. To include a literal backslash before '=' or ';', use
-                              double backslashes (\\).
+  --env                         Environment variables for the process. Enter
+                                variables in the format varName=varValue, one per
+                                line or separated by semicolons (;). Use \= to
+                                escape '=', \" to escape '"', \; to escape ';' and
+                                \\ to escape '\'. Supports environment variable
+                                expansion, example: VAR1=%ProgramData%\MyApp;
+                                VAR2=%VAR1%\bin
 
-  --deps                      Specify one or more Windows service names (not display names) that this
-                              service depends on separated with semicolons (;). Use service key names
-                              without spaces or special characters. Each dependency service must be
-                              installed and running before this service can start. If a dependency's
-                              start type is Automatic, Windows will try to start it automatically
-                              before this service. If a dependency fails to start or is disabled, this
-                              service will not start.
+  --deps                        Specify one or more Windows service names (not
+                                display names) that this service depends on
+                                separated with semicolons (;). Use service key
+                                names without spaces or special characters. Each
+                                dependency service must be installed and running
+                                before this service can start. If a dependency's
+                                start type is Automatic, Windows will try to start
+                                it automatically before this service. If a
+                                dependency fails to start or is disabled, this
+                                service will not start.
 
-  --user                      The service account username (e.g., .\username, DOMAIN\username).
+  --user                        The service account username (e.g., .\username,
+                                DOMAIN\username, or DOMAIN\gMSA$ for Group Managed
+                                Service Accounts).
 
-  --password                  The service account password.
+  --password                    The service account password.
 
-  --preLaunchPath             The pre-launch executable path. Configure an optional script or
-                              executable to run before the main service starts. This is useful for
-                              preparing configurations, fetching secrets, or other setup tasks. If the
-                              pre-launch script fails, the service will not start unless you enable
-                              --preLaunchIgnoreFailure.
+  --preLaunchPath               The pre-launch executable path. Configure an
+                                optional script or executable to run before the
+                                main service starts. This is useful for preparing
+                                configurations, fetching secrets, or other setup
+                                tasks. If the pre-launch script fails, the service
+                                will not start unless you enable
+                                --preLaunchIgnoreFailure.
 
-  --preLaunchStartupDir       Specifies the directory in which the pre-launch executable will start. 
-                              Defaults to the service working directory.
+  --preLaunchStartupDir         Specifies the directory in which the pre-launch
+                                executable will start. Defaults to the service
+                                working directory.
 
-  --preLaunchParams           Additional parameters for the pre-launch executable.
+  --preLaunchParams             Additional parameters for the pre-launch
+                                executable.
 
-  --preLaunchEnv              Environment variables for the pre-launch executable. Enter variables in
-                              the format varName=varValue, separated by semicolons (;). Use \= to
-                              escape '=' and \; to escape ';'. To include a literal backslash before
-                              '=' or ';', use double backslashes (\\).
+  --preLaunchEnv                Environment variables for the pre-launch
+                                executable. Enter variables in the format
+                                varName=varValue, separated by semicolons (;). Use
+                                \= to escape '=' and \; to escape ';'. To include
+                                a literal backslash before '=' or ';', use double
+                                backslashes (\\).
 
-  --preLaunchStdout           Path to stdout log file of the pre-launch executable.
+  --preLaunchStdout             Path to stdout log file of the pre-launch
+                                executable.
 
-  --preLaunchStderr           Path to stderr log file of the pre-launch executable.
+  --preLaunchStderr             Path to stderr log file of the pre-launch
+                                executable.
 
-  --preLaunchTimeout          Timeout for the pre-launch executable.
+  --preLaunchTimeout            Timeout for the pre-launch executable.
 
-  --preLaunchRetryAttempts    Number of retry attempts for the pre-launch executable if it fails. 
-                              Must be greater or equal to 0.
+  --preLaunchRetryAttempts      Number of retry attempts for the pre-launch
+                                executable if it fails. Must be greater or equal
+                                to 0.
 
-  --preLaunchIgnoreFailure    Ignore failure and start service even if pre-launch executable fails.
+  --preLaunchIgnoreFailure      Ignore failure and start service even if
+                                pre-launch executable fails.
 
-  -q, --quiet                 Suppress spinner and run in non-interactive mode.
+  --postLaunchPath              The post-launch executable path. Configure an
+                                optional script or executable to run after the
+                                process starts successfully.
 
-  --help                      Display this help screen.
+  --postLaunchStartupDir        Specifies the directory in which the post-launch
+                                executable will start. Defaults to the directory
+                                of the post-launch program.
 
-  --version                   Display version information.
+  --postLaunchParams            Additional parameters for the post-launch
+                                executable.
+
+  -q, --quiet                   Suppress spinner and run in non-interactive mode.
+
+  --help                        Display this help screen.
+
+  --version                     Display version information.
 ```
 
 Below is an example usage of the `install` command:
