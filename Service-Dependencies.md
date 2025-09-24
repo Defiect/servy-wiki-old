@@ -3,6 +3,12 @@ Enter each dependent service **by its service name** (not the display name) on a
 
 This ensures that your service starts in the correct order and avoids errors if required services are not yet running.
 
+## GUI
+
+The advanced tab provides additional configuration options such as service dependencies.
+
+<img alt="servy-config-advanced" src="https://github.com/user-attachments/assets/e71363b7-a3c8-423e-9ae4-76986a03c48a" /> 
+
 ## CLI Option: `--deps`
 
 The `--deps` command-line option lets you specify one or more Windows service dependencies when installing a service via the CLI.  
