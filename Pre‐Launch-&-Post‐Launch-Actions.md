@@ -58,7 +58,7 @@ The pre-launch script is executed **synchronously**. If it fails or times out (a
 
 ### GUI Example
 
-<img width="586" height="698" alt="servy-config-post-launch" src="https://github.com/user-attachments/assets/c5b83f80-d2aa-428a-bbfc-8c4a015a3525" />
+<img alt="servy-config-post-launch" src="https://github.com/user-attachments/assets/c5b83f80-d2aa-428a-bbfc-8c4a015a3525" />
 
 ### CLI Example
 
