@@ -46,6 +46,6 @@ Servy can be integrated with external monitoring and automation tools to streaml
   --rotationSize 10485760
 ```
 
-Tip: Use Servy CLI in your CI/CD scripts to deploy services reliably, monitor their health, and integrate with enterprise monitoring and alerting tools.  
+**Tip:** Use Servy CLI in your CI/CD scripts to deploy services reliably, monitor their health, and integrate with enterprise monitoring and alerting tools.  
 
 For alerts, see [Service Event Notifications](https://github.com/aelassas/servy/wiki/Service-Event-Notifications).
