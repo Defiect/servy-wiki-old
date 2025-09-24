@@ -41,6 +41,11 @@ winget install servy
 ```
 choco install -y servy
 ```
+- **Scoop**:  
+```
+scoop bucket add aelassas https://github.com/aelassas/scoop-bucket
+scoop install servy
+```
 
 Once installed, the CLI executable is available at:  
 ```
