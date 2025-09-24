@@ -2,8 +2,6 @@ Servy can be installed and managed programmatically, making it suitable for auto
 
 **Important:** If you face any issues with the CLI in automated or non-interactive environments (e.g., CI/CD, Ansible, WinRM), use `--quiet` or `-q` options to suppress interactive output such as spinners or loading animations.
 
-**Important:** If you face any issues with the PowerShell module in automated or non-interactive environments (e.g., CI/CD, Ansible, WinRM), use `-Quiet` option to suppress interactive output such as spinners or loading animations.
-
 ## Table of Contents
 1. [Installation Options](#1-installation-options)
    - [Manual Download & Silent Install](#11-manual-download--silent-install)
