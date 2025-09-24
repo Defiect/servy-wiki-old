@@ -130,6 +130,9 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
   <MaxFailedChecks>3</MaxFailedChecks>
   <RecoveryAction>1</RecoveryAction>
   <MaxRestartAttempts>5</MaxRestartAttempts>
+  <FailureProgramPath>C:\Program Files\nodejs\node.exe</FailureProgramPath>
+  <FailureProgramStartupDirectory>C:\Apps\Notify</FailureProgramStartupDirectory>
+  <FailureProgramParameters>C:\Apps\Notify\index.js</FailureProgramParameters>
   <EnvironmentVariables>PATH=C:\Windows\System32;TEMP=C:\Temp</EnvironmentVariables>
   <ServiceDependencies>ServiceA;ServiceB</ServiceDependencies>
   <RunAsLocalSystem>false</RunAsLocalSystem>
@@ -144,6 +147,9 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
   <PreLaunchTimeoutSeconds>60</PreLaunchTimeoutSeconds>
   <PreLaunchRetryAttempts>2</PreLaunchRetryAttempts>
   <PreLaunchIgnoreFailure>true</PreLaunchIgnoreFailure>
+  <PostLaunchExecutablePath>C:\Program Files\TestService\PostLaunch.exe</PostLaunchExecutablePath>
+  <PostLaunchStartupDirectory>C:\Program Files\TestService</PostLaunchStartupDirectory>
+  <PostLaunchParameters>-preArg1 -preArg2</PostLaunchParameters>
 </ServiceDto>
 ```
 ### JSON Sample
@@ -166,6 +172,9 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
   "MaxFailedChecks": 3,
   "RecoveryAction": 1,
   "MaxRestartAttempts": 5,
+  "FailureProgramPath": "C:\Program Files\nodejs\node.exe",
+  "FailureProgramStartupDirectory": "C:\Apps\Notify\",
+  "FailureProgramParameters": "C:\Apps\Notify\index.js",
   "EnvironmentVariables": "PATH=C:\\Windows\\System32;TEMP=C:\\Temp",
   "ServiceDependencies": "ServiceA;ServiceB",
   "RunAsLocalSystem": false,
@@ -179,7 +188,10 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
   "PreLaunchStderrPath": "C:\\Logs\\PreLaunch_err.log",
   "PreLaunchTimeoutSeconds": 60,
   "PreLaunchRetryAttempts": 2,
-  "PreLaunchIgnoreFailure": true
+  "PreLaunchIgnoreFailure": true,
+  "PostLaunchExecutablePath": "C:\\Program Files\\TestService\\PostLaunch.exe",
+  "PostLaunchStartupDirectory": "C:\\Program Files\\TestService",
+  "PostLaunchParameters": "-preArg1 -preArg2",
 }
 ```
 
