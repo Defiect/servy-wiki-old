@@ -181,4 +181,4 @@ servy-cli start --quiet --name MyApp
 
 - [Servy Releases](https://github.com/aelassas/servy/releases)  
 - [Servy CLI](https://github.com/aelassas/servy/wiki/Servy-CLI)
-- [Servy PowerShell module](https://github.com/aelassas/servy/wiki/Servy-PowerShell-Module)
+- [Servy PowerShell Module](https://github.com/aelassas/servy/wiki/Servy-PowerShell-Module)
