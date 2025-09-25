@@ -10,6 +10,9 @@ Servy includes **built-in health monitoring** to ensure that your services are r
   - `RestartComputer` – restart the host machine  
   - `None` – take no action  
 - **Max Restart Attempts** – optional, default is 3. The maximum number of recovery attempts before giving up.
+- **Failure Program Path** – optional failure program to run when process fails to start
+- **Failure Startup Directory** – optional failure program startup directory
+- **Failure Program Parameters** – optional failure program parameters
 
 ### GUI
 
