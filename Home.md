@@ -11,6 +11,7 @@ It supports Windows 7 SP1 through Windows 11 and Windows Server editions, and is
 * Custom working directory — ensures apps behave correctly even if they rely on relative paths, config files, or local assets.
 * Health checks and automatic recovery — keeps services running reliably with configurable restart policies.
 * Pre-launch scripts — execute tasks like fetching secrets or preparing configs before starting the main service.
+* Run post-launch script execution automatically after the application starts successfully
 * Modern, user-friendly UI — real-time monitoring, logs, and status tracking for all services.
 * Full CLI support — automate service management in scripts, CI/CD pipelines, or batch deployments.
 * Set service name, description, startup type, priority, environment variables, dependencies, and parameters
