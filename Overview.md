@@ -48,8 +48,11 @@ Configure an optional post-launch program that runs after the process starts suc
 
 The Manager provides a central place to view all installed services, their status, and quick actions (start, stop, restart, edit).
 
-<img alt="servy-manager-services" src="https://github.com/user-attachments/assets/9f4f6e07-e281-4259-90a4-ce9c7ac23293" />  
+<img alt="servy-gui-services" src="https://github.com/user-attachments/assets/b2994a7c-c2c3-4ee2-96c7-86ce3f107932" />
 
+<!--
+<img alt="servy-manager-services" src="https://github.com/user-attachments/assets/9f4f6e07-e281-4259-90a4-ce9c7ac23293" />  
+-->
 ### Logs
 
 The built-in log viewer allows you to inspect real-time logs directly from the GUI.
