@@ -46,7 +46,7 @@ Configure an optional post-launch program that runs after the process starts suc
 
 ### Services
 
-The Manager provides a central place to view all installed services, their status, CPU & RAM usage and quick actions (start, stop, restart, edit).
+The Manager provides a central place to view all installed services, their status, CPU & RAM usage, and quick actions (start, stop, restart, edit, copy PID).
 
 <img alt="servy-gui-services" src="https://github.com/user-attachments/assets/bed472ea-35b5-4b78-9f19-3377f2a73342" />
 
