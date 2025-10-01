@@ -268,3 +268,7 @@ Below is an example usage of the `install` command with a pre-launch script:
 * When automating with scripts or CI/CD pipelines, rely on the CLI's exit codes: `0` indicates success, any other value indicates failure.
 * Ensure that log file paths are writable by the user account under which the service runs to avoid permission issues.
 
+## See Also
+* [PowerShell Module](./Servy-PowerShell-Module)
+* [Servy Automation & CI/CD](./Servy-Automation-&-CI-CD)
+* [Examples & Recipes](./Examples-&-Recipes)
