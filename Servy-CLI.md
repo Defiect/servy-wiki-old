@@ -156,11 +156,12 @@ Copyright © 2025 Akram El Assas. All rights reserved.
                                 executable.
 
   --preLaunchEnv                Environment variables for the pre-launch
-                                executable. Enter variables in the format
-                                varName=varValue, separated by semicolons (;). Use
-                                \= to escape '=' and \; to escape ';'. To include
-                                a literal backslash before '=' or ';', use double
-                                backslashes (\\).
+                                executable. Enter variables in the format 
+                                varName=varValue, one per line or separated by 
+                                semicolons (;). Use \= to escape '=', \" to escape '"', 
+                                \; to escape ';' and \\ to escape '\'. Supports 
+                                environment variable expansion, example: 
+                                VAR1=%ProgramData%\MyApp; VAR2=%VAR1%\bin
 
   --preLaunchStdout             Path to stdout log file of the pre-launch
                                 executable.
