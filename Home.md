@@ -27,7 +27,7 @@ It supports Windows 7 SP1 through Windows 11 and Windows Server editions, and is
 * Sysadmins & IT professionals: Ensure critical background processes stay alive, monitored, and properly logged.
 * Teams or organizations: Automate background services reliably across multiple machines.
 
-## Quick Links
+## Documentation & Resources
 
 * [Download](https://github.com/aelassas/servy/releases/latest)
 * [Overview](./Overview)
@@ -52,4 +52,3 @@ It supports Windows 7 SP1 through Windows 11 and Windows Server editions, and is
 * [Building from Source](./Building-from-Source)
 * [Troubleshooting](./Troubleshooting)
 * [FAQ](./FAQ)
-
