@@ -9,7 +9,10 @@
     - [Silent Uninstall](#silent-uninstall)
 - [Antivirus and Microsoft Defender Exclusion](#antivirus-and-microsoft-defender-exclusion)
 
-Servy is available in two versions to support different Windows environments, ensuring maximum compatibility.
+Servy is available in two versions to support different Windows environments, ensuring maximum compatibility:
+* .NET 8.0+ version: `servy-x.x-x64-installer.exe`
+* .NET Framework 4.8 version: `servy-x.x-net48-x64-installer.exe`
+
 <!--
 > Servy may be flagged as a Potentially Unwanted Application (PUA) by Microsoft Defender because it manages Windows services. The installer performs only standard installation tasks and does not contain malware, adware, or unwanted software. It passes VirusTotal scans and is published in the Windows Package Manager (WinGet), Chocolatey and Scoop. This is a known false positive. You can safely allow the installation if downloaded from GitHub, WinGet, Chocolatey, or Scoop.
 -->
@@ -61,8 +64,6 @@ scoop install servy
 
 ### Manual Download and Install
 1. [Download the latest release](https://github.com/aelassas/servy/releases/latest).
-   * .NET 8.0+ version: servy-1.9-x64-installer.exe
-   * .NET Framework 4.8 version: servy-1.9-net48-x64-installer.exe
 2. Run the installer (you will be prompted for admin rights).
 3. Launch Servy from the Start Menu or desktop shortcut.
 
