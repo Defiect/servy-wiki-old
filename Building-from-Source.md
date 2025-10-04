@@ -2,7 +2,7 @@
 
 Servy is available in two versions, each maintained in a separate branch:
 
-* .NET 8.0 version: located on the [`main`](https://github.com/aelassas/servy/tree/main) branch
+* .NET 8.0+ version: located on the [`main`](https://github.com/aelassas/servy/tree/main) branch
 * .NET Framework 4.8 version: located on the [`net48`](https://github.com/aelassas/servy/tree/net48) branch
 
 ## Build Instruction
@@ -22,7 +22,7 @@ To build and run either version locally, you will need:
     ```
 2. Checkout the desired branch:  
     ```bash
-    # For .NET 8.0 version  
+    # For .NET 8.0+ version  
     git checkout main  
 
     # For .NET Framework 4.8 version  
