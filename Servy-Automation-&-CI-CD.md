@@ -19,17 +19,17 @@ Servy can be installed and managed programmatically, making it suitable for auto
 ### 1.1 Manual Download & Silent Install
 **.NET 8 version (x64)**  
 ```
-https://github.com/aelassas/servy/releases/download/v1.0/servy-1.0-net8.0-x64-installer.exe
+https://github.com/aelassas/servy/releases/download/v1.9/servy-1.9-x64-installer.exe
 ```
 **.NET 4.8 version (x64)**  
 ```
-https://github.com/aelassas/servy/releases/download/v1.0/servy-1.0-net48-x64-installer.exe
+https://github.com/aelassas/servy/releases/download/v1.9/servy-1.9-net48-x64-installer.exe
 ```
 
 **Silent installation commands:**  
 ```
-.\servy-1.0-net8.0-x64-installer.exe /VERYSILENT /NORESTART /SUPPRESSMSGBOXES  
-.\servy-1.0-net48-x64-installer.exe /VERYSILENT /NORESTART /SUPPRESSMSGBOXES
+.\servy-1.9-x64-installer.exe /VERYSILENT /NORESTART /SUPPRESSMSGBOXES  
+.\servy-1.8-net48-x64-installer.exe /VERYSILENT /NORESTART /SUPPRESSMSGBOXES
 ```
 
 ### 1.2 Package Manager Installation
