@@ -17,9 +17,9 @@ Servy is available in two versions to support different Windows environments, en
 
 ## Requirements
 
-### .NET 8.0 Version
+### .NET 8.0+ Version
 - Recommended for modern systems and includes the latest features and performance enhancements.
-- Published as a self-contained executable and does not require installing the .NET 8.0 Desktop Runtime separately.
+- Published as a self-contained executable and does not require installing the .NET 8.0+ Desktop Runtime separately.
 - Supported OS: Windows 10, 11, or Windows Server (x64).
 
 <!--
@@ -61,6 +61,8 @@ scoop install servy
 
 ### Manual Download and Install
 1. [Download the latest release](https://github.com/aelassas/servy/releases/latest).
+   * .NET 8.0+ version: servy-1.9-x64-installer.exe
+   * .NET Framework 4.8 version: servy-1.9-net48-x64-installer.exe
 2. Run the installer (you will be prompted for admin rights).
 3. Launch Servy from the Start Menu or desktop shortcut.
 
