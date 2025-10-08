@@ -1,3 +1,7 @@
+**Q: Is Servy the same as Windows Task Scheduler?**  
+
+**A:** Not exactly. Task Scheduler can start programs on specific triggers, like at logon or on a schedule, but it doesn't keep them running — if an app crashes, hangs, or exits, Task Scheduler won't restart it or monitor its health. Servy, on the other hand, runs any app as a real Windows service that starts automatically on boot, runs in the background without a user session, and continuously monitors the process to restart it if it stops. It also provides real-time CPU and RAM tracking, live log monitoring, health checks, log redirection, environment variables, pre- and post-launch hooks, service dependencies, and full control over startup type, priority, and working directory, turning any app into a robust, self-managing background service — something Task Scheduler isn't designed for.
+
 **Q: How does Servy compare to NSSM?**  
 **A:** Servy is more than just a service wrapper like NSSM. While NSSM can run executables as Windows services, Servy adds real-time monitoring, a GUI for managing services, log browsing with filtering, pre-launch scripts, retries, automatic recovery, notifications, and advanced lifecycle management. If you want a professional, all-in-one solution for managing Windows services reliably and efficiently, Servy is the better choice. For simple, lightweight service wrapping without monitoring or advanced features, NSSM may still be sufficient.
 
