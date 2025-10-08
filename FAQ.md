@@ -88,5 +88,5 @@ Services installed with Servy remain registered in Windows until you explicitly 
 ## Does Servy support both console apps and GUI apps?  
 Yes. While services usually run background tasks, Servy can also host GUI apps as services if needed, though GUI interaction will be limited in service contexts.
 
-## How do I update a service's configuration?  
+## How do I update a service configuration?  
 If a service is already installed, you can update its configuration—such as description, executable path, user account, and other options—through Servy Manager. Simply open the service's configuration, make your changes, and click Install to apply them. Finally, restart the service to ensure all changes take effect.
