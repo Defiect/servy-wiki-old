@@ -1,5 +1,4 @@
 **Q: Is Servy the same as Windows Task Scheduler?**  
-
 **A:** Not exactly. Task Scheduler can start programs on specific triggers, like at logon or on a schedule, but it doesn't keep them running — if an app crashes, hangs, or exits, Task Scheduler won't restart it or monitor its health. Servy, on the other hand, runs any app as a real Windows service that starts automatically on boot, runs in the background without a user session, and continuously monitors the process to restart it if it stops. It also provides real-time CPU and RAM tracking, live log monitoring, health checks, log redirection, environment variables, pre- and post-launch hooks, service dependencies, and full control over startup type, priority, and working directory, turning any app into a robust, self-managing background service — something Task Scheduler isn't designed for.
 
 **Q: How does Servy compare to NSSM?**  
