@@ -108,7 +108,7 @@ If you face any issues, enable logging by adding the following option:
 
 #### Silent Uninstall
 
-You can uninstall Servy silently (without any UI) from an administrator command prompt using the following commands (PowerShell):
+You can uninstall Servy silently (without any UI) from an administrator command prompt using the following command (PowerShell):
 ```powershell
 # For .NET 8.0+ and .NET Framework 4.8
 & "C:\Program Files\Servy\unins000.exe" /VERYSILENT /NORESTART /SUPPRESSMSGBOXES
