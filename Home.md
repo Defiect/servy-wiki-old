@@ -4,6 +4,8 @@ Servy is a Windows application that lets you run any executable as a Windows ser
 
 It supports Windows 7 SP1 through Windows 11 and Windows Server editions, and is designed for developers, sysadmins, and IT professionals who need reliable background execution for applications without rewriting them as services.
 
+Use the sidebar to browse installation guides, configuration options, and more.
+
 ## Key Benefits
 
 * Run any executable as a Windows service — Node.js, Python, .NET, Java, Go, Rust, PHP, Ruby, or any other app.
@@ -27,6 +29,7 @@ It supports Windows 7 SP1 through Windows 11 and Windows Server editions, and is
 * Sysadmins & IT professionals: Ensure critical background processes stay alive, monitored, and properly logged.
 * Teams or organizations: Automate background services reliably across multiple machines.
 
+<!--
 ## Documentation & Resources
 
 * [Download](https://github.com/aelassas/servy/releases/latest)
@@ -52,3 +55,4 @@ It supports Windows 7 SP1 through Windows 11 and Windows Server editions, and is
 * [Building from Source](./Building-from-Source)
 * [Troubleshooting](./Troubleshooting)
 * [FAQ](./FAQ)
+-->
