@@ -10,54 +10,54 @@ C:\Program Files\Servy\servy-cli.exe
 ## Run a Node.js / Express App as a Service
 ```powershell
 servy-cli install `
-  --name "MyNodeApp" `
-  --description "Node.js Express API" `
-  --path "C:\Program Files\nodejs\node.exe" `
+  --name="MyNodeApp" `
+  --description="Node.js Express API" `
+  --path="C:\Program Files\nodejs\node.exe" `
   --params="C:\apps\myapp\server.js" `
-  --startupDir "C:\apps\myapp" `
-  --startupType "Automatic"
+  --startupDir="C:\apps\myapp" `
+  --startupType="Automatic"
 ```
 ## Run a Python Script as a Service
 ```powershell
 servy-cli install `
-  --name "MyPythonJob" `
-  --description "Python background job" `
-  --path "C:\Python311\python.exe" `
+  --name="MyPythonJob" `
+  --description="Python background job" `
+  --path="C:\Python311\python.exe" `
   --params="C:\apps\scripts\job.py" `
-  --startupDir "C:\apps\scripts" `
-  --startupType "Automatic"
+  --startupDir="C:\apps\scripts" `
+  --startupType="Automatic"
 ```
 ## Run a Java JAR as a Service
 ```powershell
 servy-cli install `
-  --name "MyJavaService" `
-  --description "Java Spring Boot App" `
-  --path "C:\Program Files\Java\jdk-21\bin\java.exe" `
+  --name="MyJavaService" `
+  --description="Java Spring Boot App" `
+  --path="C:\Program Files\Java\jdk-21\bin\java.exe" `
   --params="-jar C:\apps\springboot\app.jar" `
-  --startupDir "C:\apps\springboot" `
-  --startupType "Automatic"
+  --startupDir="C:\apps\springboot" `
+  --startupType="Automatic"
 ```
 ## Run a .NET App as a Service
 
 ```powershell
 servy-cli install `
-  --name "MyDotNetApp" `
-  --description ".NET Worker Service" `
-  --path "C:\apps\dotnetapp\MyApp.exe" `
-  --startupDir "C:\apps\dotnetapp" `
-  --startupType "Automatic"
+  --name="MyDotNetApp" `
+  --description=".NET Worker Service" `
+  --path="C:\apps\dotnetapp\MyApp.exe" `
+  --startupDir="C:\apps\dotnetapp" `
+  --startupType="Automatic"
 ```
 
 Or, if using dotnet runtime with a DLL:
 
 ```powershell
 servy-cli install `
-  --name "MyDotNetApp" `
-  --description ".NET Worker Service" `
-  --path "C:\Program Files\dotnet\dotnet.exe" `
+  --name="MyDotNetApp" `
+  --description=".NET Worker Service" `
+  --path="C:\Program Files\dotnet\dotnet.exe" `
   --params="C:\apps\dotnetapp\app.dll" `
-  --startupDir "C:\apps\dotnetapp" `
-  --startupType "Automatic"
+  --startupDir="C:\apps\dotnetapp" `
+  --startupType="Automatic"
 ```
 
 **Tip:** You can view and manage all installed services visually using [Servy Manager](https://github.com/aelassas/servy/wiki/Servy-Manager), or automate deployments via [Servy CLI](https://github.com/aelassas/servy/wiki/Servy-CLI).
