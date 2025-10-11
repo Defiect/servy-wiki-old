@@ -202,57 +202,57 @@ Below is an example usage of the `install` command:
 ````powershell
 .\servy-cli install `
   --quiet `
-  --name "My NodeJS Service" `
-  --description "My NodeJS Server" `
-  --path "C:\Program Files\nodejs\node.exe" `
-  --startupDir "C:\Apps\App" `
+  --name="My NodeJS Service" `
+  --description="My NodeJS Server" `
+  --path="C:\Program Files\nodejs\node.exe" `
+  --startupDir="C:\Apps\App" `
   --params="C:\Apps\App\index.js" `
-  --startupType Automatic `
-  --priority Normal `
-  --stdout "C:\Apps\App\stdout.log" `
-  --stderr "C:\Apps\App\stderr.log" `
+  --startupType="Automatic" `
+  --priority="Normal" `
+  --stdout="C:\Apps\App\stdout.log" `
+  --stderr="C:\Apps\App\stderr.log" `
   --enableRotation `
-  --rotationSize 10485760 `
+  --rotationSize=10485760 `
   --enableHealth `
-  --heartbeatInterval 10 `
-  --maxFailedChecks 3 `
-  --recoveryAction RestartService `
-  --maxRestartAttempts 5 `
-  --env "ENV_VAR1=VAL1; ENV_VAR2=VAL2;" `
-  --deps "MongoDB; MySQL80" `
-  --user ".\username" `
-  --password "secret"
+  --heartbeatInterval=10 `
+  --maxFailedChecks=3 `
+  --recoveryAction="RestartService" `
+  --maxRestartAttempts=5 `
+  --env="ENV_VAR1=VAL1; ENV_VAR2=VAL2;" `
+  --deps="MongoDB; MySQL80" `
+  --user=".\username" `
+  --password="secret"
 ````
 
 Below is an example usage of the `install` command with a pre-launch script:
 ```powershell
-.\servy-cli install `
+  .\servy-cli install `
   --quiet `
-  -n MyLegacyService `
-  -d "Runs legacy app with dynamic config" `
-  -p "C:\Apps\LegacyApp\LegacyApp.exe" `
-  --startupDir "C:\Apps\LegacyApp" `
+  --name="MyLegacyService" `
+  --description="Runs legacy app with dynamic config" `
+  --path="C:\Apps\LegacyApp\LegacyApp.exe" `
+  --startupDir="C:\Apps\LegacyApp" `
   --params="--mode=production" `
-  --preLaunchPath "C:\Scripts\GenerateConfig.ps1" `
-  --preLaunchStartupDir "C:\Scripts" `
-  --preLaunchParams "-VaultUrl https://vault.example.com -SecretName AppSecrets" `
-  --preLaunchEnv "ENV=production;API_KEY=abcdef123" `
-  --preLaunchStdout "C:\Logs\prelaunch_stdout.log" `
-  --preLaunchStderr "C:\Logs\prelaunch_stderr.log" `
-  --preLaunchTimeout "60" `
-  --preLaunchRetryAttempts "2" `
+  --preLaunchPath="C:\Scripts\GenerateConfig.ps1" `
+  --preLaunchStartupDir="C:\Scripts" `
+  --preLaunchParams="-VaultUrl https://vault.example.com -SecretName AppSecrets" `
+  --preLaunchEnv="ENV=production;API_KEY=abcdef123" `
+  --preLaunchStdout="C:\Logs\prelaunch_stdout.log" `
+  --preLaunchStderr="C:\Logs\prelaunch_stderr.log" `
+  --preLaunchTimeout="60" `
+  --preLaunchRetryAttempts="2" `
   --preLaunchIgnoreFailure `
-  --user ".\serviceuser" `
-  --password "P@ssw0rd!" `
+  --user=".\serviceuser" `
+  --password="P@ssw0rd!" `
   --enableHealth `
-  --heartbeatInterval "30" `
-  --maxFailedChecks "3" `
-  --recoveryAction "RestartService" `
-  --maxRestartAttempts "5" `
-  --stdout "C:\Logs\service_stdout.log" `
-  --stderr "C:\Logs\service_stderr.log" `
+  --heartbeatInterval="30" `
+  --maxFailedChecks="3" `
+  --recoveryAction="RestartService" `
+  --maxRestartAttempts="5" `
+  --stdout="C:\Logs\service_stdout.log" `
+  --stderr="C:\Logs\service_stderr.log" `
   --enableRotation `
-  --rotationSize "10485760"
+  --rotationSize="10485760"
 ```
 
 ## Additional Commands
