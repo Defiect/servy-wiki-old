@@ -11,7 +11,7 @@ servy-cli install `
   --name "MyNodeApp" `
   --description "Node.js Express API" `
   --path "C:\Program Files\nodejs\node.exe" `
-  --params "C:\apps\myapp\server.js" `
+  --params="C:\apps\myapp\server.js" `
   --startupDir "C:\apps\myapp" `
   --startupType "Automatic"
 ```
@@ -21,7 +21,7 @@ servy-cli install `
   --name "MyPythonJob" `
   --description "Python background job" `
   --path "C:\Python311\python.exe" `
-  --params "C:\apps\scripts\job.py" `
+  --params="C:\apps\scripts\job.py" `
   --startupDir "C:\apps\scripts" `
   --startupType "Automatic"
 ```
@@ -31,7 +31,7 @@ servy-cli install `
   --name "MyJavaService" `
   --description "Java Spring Boot App" `
   --path "C:\Program Files\Java\jdk-21\bin\java.exe" `
-  --params "-jar C:\apps\springboot\app.jar" `
+  --params="-jar C:\apps\springboot\app.jar" `
   --startupDir "C:\apps\springboot" `
   --startupType "Automatic"
 ```
@@ -53,7 +53,7 @@ servy-cli install `
   --name "MyDotNetApp" `
   --description ".NET Worker Service" `
   --path "C:\Program Files\dotnet\dotnet.exe" `
-  --params "C:\apps\dotnetapp\app.dll" `
+  --params="C:\apps\dotnetapp\app.dll" `
   --startupDir "C:\apps\dotnetapp" `
   --startupType "Automatic"
 ```
