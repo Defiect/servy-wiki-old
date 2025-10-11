@@ -63,16 +63,16 @@ C:\Program Files\Servy\Servy.psm1
 Servy CLI can manage services programmatically. Typical commands:
 ```
 # Install or update a service
-servy-cli install --name MyApp --path "C:\MyApp\MyApp.exe" --startupType "Automatic"
+servy-cli install --name="MyApp" --path="C:\MyApp\MyApp.exe" --startupType="Automatic"
 
 # Start a service
-servy-cli start --name MyApp
+servy-cli start --name="MyApp"
 
 # Stop a service
-servy-cli stop --name MyApp
+servy-cli stop --name="MyApp"
 
 # Uninstall a service
-servy-cli uninstall --name MyApp
+servy-cli uninstall --name="MyApp"
 ```
 
 **Notes:**  
@@ -87,10 +87,10 @@ servy-cli uninstall --name MyApp
 2. Add a build step (Execute Windows batch command or PowerShell):
 ```
 # Install or update service
-servy-cli install --quiet --name MyApp --path "C:\MyApp\MyApp.exe" --startupType "Automatic"
+servy-cli install --quiet --name="MyApp" --path="C:\MyApp\MyApp.exe" --startupType="Automatic"
 
 # Start the service
-servy-cli start --quiet --name MyApp
+servy-cli start --quiet --name="MyApp"
 ```
 
 3. Use exit codes to fail the build if Servy commands fail.  
@@ -102,8 +102,8 @@ servy-cli start --quiet --name MyApp
 1. Install Servy CLI on the TeamCity agent.  
 2. Add a Command Line build step:
 ```
-servy-cli install --quiet --name MyApp --path "C:\TeamCity\Builds\MyApp.exe" --startupType "Automatic"  
-servy-cli start --quiet --name MyApp
+servy-cli install --quiet --name="MyAp" --path="C:\TeamCity\Builds\MyApp.exe" --startupType="Automatic"  
+servy-cli start --quiet --name="MyApp"
 ```
 3. Monitor exit codes to verify success.  
 
@@ -137,10 +137,10 @@ jobs:
         run: |
           & "C:\Program Files\Servy\servy-cli.exe" install `
             --quiet `
-            --name "MyApp" `
-            --path "C:\MyApp\MyApp.exe" `
-            --startupType "Automatic" `
-            --startupDir "C:\MyApp\"
+            --name="MyApp" `
+            --path="C:\MyApp\MyApp.exe" `
+            --startupType="Automatic" `
+            --startupDir="C:\MyApp\"
         shell: powershell
 
       - name: Start MyApp service
@@ -161,8 +161,8 @@ jobs:
 1. Add a Windows agent to your pipeline.  
 2. Add a PowerShell task:
 ```
-servy-cli install --quiet --name MyApp --path "$(Build.ArtifactStagingDirectory)\MyApp.exe" --startupType "Automatic"  
-servy-cli start --quiet --name MyApp
+servy-cli install --quiet --name="MyApp" --path="$(Build.ArtifactStagingDirectory)\MyApp.exe" --startupType="Automatic"  
+servy-cli start --quiet --name="MyApp"
 ```
 
 3. Use task result codes to fail pipeline on errors.  
