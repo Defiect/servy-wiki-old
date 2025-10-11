@@ -204,7 +204,7 @@ Below is an example usage of the `install` command:
   --description "My NodeJS Server" `
   --path "C:\Program Files\nodejs\node.exe" `
   --startupDir "C:\Apps\App" `
-  --params "C:\Apps\App\index.js" `
+  --params="C:\Apps\App\index.js" `
   --startupType Automatic `
   --priority Normal `
   --stdout "C:\Apps\App\stdout.log" `
@@ -230,7 +230,7 @@ Below is an example usage of the `install` command with a pre-launch script:
   -d "Runs legacy app with dynamic config" `
   -p "C:\Apps\LegacyApp\LegacyApp.exe" `
   --startupDir "C:\Apps\LegacyApp" `
-  --params "--mode=production" `
+  --params="--mode=production" `
   --preLaunchPath "C:\Scripts\GenerateConfig.ps1" `
   --preLaunchStartupDir "C:\Scripts" `
   --preLaunchParams "-VaultUrl https://vault.example.com -SecretName AppSecrets" `
