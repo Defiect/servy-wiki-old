@@ -5,6 +5,8 @@ Once [installed](https://github.com/aelassas/servy/wiki/Installation-Guide), the
 C:\Program Files\Servy\servy-cli.exe
 ```
 
+**Note:** If the value of `--params` in `install` command includes arguments that start with `--`, use an equals sign (=) to prevent parsing issues. Example: `--params="--mode=production --port=7008"` Without the equals sign, the CLI might interpret --mode or --port as its own options instead of part of the service parameters.
+
 ## Run a Node.js / Express App as a Service
 ```powershell
 servy-cli install `
