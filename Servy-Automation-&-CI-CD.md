@@ -28,8 +28,8 @@ https://github.com/aelassas/servy/releases/download/v1.9/servy-1.9-net48-x64-ins
 
 **Silent installation commands:**  
 ```
-.\servy-1.9-x64-installer.exe /VERYSILENT /NORESTART /SUPPRESSMSGBOXES  
-.\servy-1.8-net48-x64-installer.exe /VERYSILENT /NORESTART /SUPPRESSMSGBOXES
+.\servy-2.2-x64-installer.exe /VERYSILENT /NORESTART /SUPPRESSMSGBOXES /SP-
+.\servy-2.2-net48-x64-installer.exe /VERYSILENT /NORESTART /SUPPRESSMSGBOXES /SP-
 ```
 
 ### 1.2 Package Manager Installation
