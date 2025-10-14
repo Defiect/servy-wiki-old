@@ -8,19 +8,19 @@ The following figures illustrate the key parts of the GUI, Manager, and CLI/Powe
 
 This tab lets you configure the main service properties such as name, description, executable path, startup directory, and startup type.
 
-<img alt="servy-config-main" src="https://github.com/user-attachments/assets/cdf1f555-44e0-4f88-a494-b68641f4238c" />  
+<img alt="servy-config-main" src="https://github.com/user-attachments/assets/92a62938-73be-4c06-b277-b4c7e9c95fe2" />
 
 ### Recovery
 
 Here you can set up recovery actions (restart, stop, or run a failure program) to automatically handle process crashes and failed health checks.
 
-<img alt="servy-config-recovery" src="https://github.com/user-attachments/assets/24174f43-b3d5-4ed1-9364-1c2c67a88b20" />  
+<img alt="servy-config-recovery" src="https://github.com/user-attachments/assets/c371926e-a2c5-4fe4-9dfa-3e796fb5ab88" />
 
 ### Advanced
 
 The advanced tab provides additional configuration options such as environment variables and service dependencies.
 
-<img alt="servy-config-advanced" src="https://github.com/user-attachments/assets/e71363b7-a3c8-423e-9ae4-76986a03c48a" />  
+<img alt="servy-config-advanced" src="https://github.com/user-attachments/assets/1c0e74db-e195-4b27-8d82-5edeb915cd76" />
 
 ### Log On
 
@@ -28,13 +28,13 @@ This tab allows you to configure the service account, including support for loca
 
 Servy securely encrypts stored passwords using AES encryption. For more info, check [Security](https://github.com/aelassas/servy/wiki/Security) page.
 
-<img alt="servy-config-logon" src="https://github.com/user-attachments/assets/e201e350-5acf-45f5-a650-9fd6801c94b1" />  
+<img alt="servy-config-logon" src="https://github.com/user-attachments/assets/af3ce93e-f3f1-4aab-b1d7-463956d24e53" />
 
 ### Pre-Launch
 
 Configure an optional pre-launch program that runs before the main service process starts. This can be used to prepare the environment, set up dependencies, or run initialization scripts.
 
-<img alt="servy-config-pre-launch" src="https://github.com/user-attachments/assets/42398c28-9a17-4410-9588-3ee701d1a257" />  
+<img alt="servy-config-pre-launch" src="https://github.com/user-attachments/assets/dcd5bdfb-5a3c-4d9b-b893-947e1c3f4fe0" />
 
 ### Post-Launch
 
