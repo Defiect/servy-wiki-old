@@ -67,11 +67,11 @@ Servy also comes with a PowerShell module and CLI commands, enabling full automa
 
 ### CLI
 
-<img alt="servy-cli" src="https://github.com/user-attachments/assets/b4b6467f-a971-489e-99bb-d0acf561a077" />  
+<img alt="servy-cli" src="https://github.com/user-attachments/assets/b47127dd-8e83-4920-acbf-d5bc64ca6f12" />
 
 ### PowerShell
 
-<img alt="servy-powershell" src="https://github.com/user-attachments/assets/5f4a3a21-330c-4b54-8982-c28dd9500e12" />
+<img alt="servy-powershell" src="https://github.com/user-attachments/assets/7c3684ee-7337-4967-bf70-d3056a54d8c7" />
 
 
 
