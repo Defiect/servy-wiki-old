@@ -1,6 +1,6 @@
 Servy provides a modern and intuitive interface to run any app as a native windows service with powerful configuration and management options.
 
-The following figures illustrate the key parts of the GUI, Manager, and CLI/PowerShell integration.
+The following figures illustrate the key parts of the desktop app, Manager app, and CLI/PowerShell integration.
 
 ## Servy
 
