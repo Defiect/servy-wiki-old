@@ -55,7 +55,7 @@ The Manager provides a central place to view all installed services, their statu
 -->
 ### Logs
 
-The built-in log viewer allows you to inspect real-time logs directly from the GUI.
+Servy writes logs to the Windows Event Log, and its built-in log viewer lets you inspect them in real time directly from the GUI.
 
 <img alt="servy-manager-logs" src="https://github.com/user-attachments/assets/f925182b-fc1e-4334-b19d-b368f11713b2" />  
 
