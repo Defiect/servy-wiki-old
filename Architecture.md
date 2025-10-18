@@ -36,7 +36,7 @@ The Servy solution consists of 8 main projects:
 | **Servy.Restarter** | Console Application | Service restart utility |
 -->
 
-<img alt="servy solution" src="https://github.com/user-attachments/assets/f757e1aa-c9ec-4d41-bf79-7d578d76f690" />
+<img alt="servy solution" src="https://github.com/user-attachments/assets/d0f9e4f0-c092-430d-a002-5c6c3f7e2fb7" />
 
 ## Architecture Layers
 
