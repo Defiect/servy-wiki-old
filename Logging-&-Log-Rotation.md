@@ -7,7 +7,7 @@ Servy provides flexible logging to monitor your services in real time, capturing
 - Important events are logged in **Windows Event Viewer** and can be browsed from **Servy Manager**.  
 - **Logs Tab**: Quickly search logs by log level, date, and keyword for easy monitoring and troubleshooting.
 - **Message Format**: Each log entry from a service starts with `[ServiceName]` followed by the actual message.  
-  - Example: `[MyNodeJSService] Health monitoring started.`
+  - Example: `[MyService] Health monitoring started.`
 
 ### Event IDs
 > This feature will be available starting from Servy 2.4.
