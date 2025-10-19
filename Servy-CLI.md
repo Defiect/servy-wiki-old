@@ -1,6 +1,6 @@
 Servy includes a command-line interface (CLI) designed for full scripting, automated deployments, and seamless integration into CI/CD pipelines.
 
-The CLI offers a lightweight, script-friendly alternative to the GUI, focusing on automation and headless use cases while leveraging the same core service management logic as the desktop application.
+The CLI offers a lightweight, script-friendly alternative to the desktop app, focusing on automation and headless use cases while leveraging the same core service management logic as the desktop application.
 
 Once you install Servy, the CLI executable will be available at:
 ```
