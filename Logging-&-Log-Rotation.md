@@ -9,6 +9,19 @@ Servy provides flexible logging to monitor your services in real time, capturing
 - **Message Format**: Each log entry from a service starts with `[ServiceName]` followed by the actual message.  
   - Example: `[MyNodeJSService] Health monitoring started.`
 
+### Event IDs
+> This feature will be available starting from Servy 2.4.
+
+Servy assigns specific **Event IDs** to distinguish between types of service logs. These IDs are recorded in **Windows Event Viewer** and are useful for filtering, searching, and automation.  
+
+| Level    | Event ID | Description |
+|----------|----------|-------------|
+| Info     | 1000     | Informational events such as service start, successful health checks, or routine messages. Example: `[MyService] Health monitoring started.` |
+| Warning  | 2000     | Warnings indicating potential issues that do not stop the service. Example: `[MyService] Performing recovery action (1/3).` |
+| Error    | 3000     | Critical errors that indicate failed operations, unhandled exceptions, or service crashes. Example: `[MyService] Recovery disabled and child process failed. Stopping service.` |
+
+**Note:** Event IDs are **per type of event**, not unique per log entry.  
+
 ## Logging Settings
 
 - **Stdout/Stderr File Paths** – optional. Specify paths for standard output and error logs.  
