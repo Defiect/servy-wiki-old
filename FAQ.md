@@ -93,4 +93,4 @@ If a service is already installed, you can update its configuration—such as de
 
 
 ## How does Servy stops the app?
-If the child process is a console app, Servy sends a Ctrl+C signal to stop it gracefully. It waits 10 seconds for the process to exit; if it doesn’t, Servy forces a kill of the entire process tree. If the child process is not a console app, Ctrl+C is not sent. Servy attempts a graceful shutdown by closing the app, waits 10 seconds, and then forces a kill if it hasn’t exited.
+If the child process is a console app, Servy sends a Ctrl+C signal to stop it gracefully. It waits 10 seconds for the process to exit; if it doesn’t, Servy forces a kill of the entire process tree. If the child process is not a console app, Ctrl+C is not sent. Servy attempts a graceful shutdown by closing the app, waits 10 seconds, and then forces a kill of the entire process tree if it hasn’t exited.
