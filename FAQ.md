@@ -90,3 +90,7 @@ Yes. While services usually run background tasks, Servy can also host GUI apps a
 
 ## How do I update a service configuration?  
 If a service is already installed, you can update its configuration—such as description, executable path, user account, and other options—through Servy Manager. Simply open the service's configuration, make your changes, and click Install to apply them. Finally, restart the service to ensure all changes take effect.
+
+
+## How does Servy stops the app?
+If the child process is a console app, Servy sends a Ctrl+C signal to stop it gracefully. It waits 10 seconds for the process to exit; if it doesn’t, Servy forces a kill of the entire process tree. If the child process is not a console app, Ctrl+C is not sent. Servy attempts a graceful shutdown by closing the app, waits 10 seconds, and then forces a kill if it hasn’t exited.
