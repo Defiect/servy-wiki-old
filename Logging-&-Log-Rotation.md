@@ -10,7 +10,6 @@ Servy provides flexible logging to monitor your services in real time, capturing
   - Example: `[MyService] Health monitoring started.`
 
 ### Event IDs
-> This feature will be available starting from Servy 2.4.
 
 Servy assigns specific **Event IDs** to distinguish between types of service logs. These IDs are recorded in **Windows Event Viewer** and are useful for filtering, searching, and automation.  
 
