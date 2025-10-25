@@ -7,12 +7,6 @@ Servy is more than just a service wrapper like NSSM. While NSSM can run executab
 ## How does Servy compare to WinSW?  
 WinSW is a solid tool but lacks some flexibility. It doesn't have a graphical user interface and is primarily an XML-configured Windows service wrapper for running executables as services. While WinSW supports setting a working directory via its `<workingdirectory>` XML element, its health check and automatic recovery features are limited compared to Servy. WinSW's restart strategies rely mainly on exit codes or service failures but don't provide active health checks (like heartbeat monitoring) or advanced recovery options such as restarting the child process or the entire system after repeated failures. Servy adds more granular health monitoring, flexible recovery actions, and a modern UI for easier management, which WinSW lacks.
 
-## How does Servy compare to Shawl?  
-Servy and Shawl both let you run executables as Windows services, but they serve different needs. Shawl is a lightweight, minimal wrapper that works well if all you need is a simple way to install an app as a service. Servy, on the other hand, is aimed at more advanced use cases where reliability and manageability matter, offering a GUI for setup and monitoring, a CLI and a PowerShell module for automation, custom working directory support, logging with rotation, health checks, recovery and restart policies, as well as notifications and lifecycle management. In short, Shawl is best for simple scenarios, while Servy provides a more complete solution for professional environments.
-
-## How does Servy compare to AlwaysUp?  
-While both Servy and AlwaysUp let you run applications as Windows services, Servy offers several features AlwaysUp does not. Servy is open-source, supports pre-launch and post-launch hooks, has built-in health checks with auto-restart, and supports environment variable expansion. It provides real-time monitoring, notifications, and full lifecycle control, making it a flexible, automated, and developer-friendly alternative to AlwaysUp.
-
 ## Why do I need admin privileges?  
 Creating and controlling Windows services requires elevated permissions.
 
