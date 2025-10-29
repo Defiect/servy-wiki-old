@@ -14,7 +14,8 @@ CLI / Automation | ✅ Full CLI support for scripting, PowerShell & CI/CD | ✅ 
 Run any executable as service | ✅ | ✅ | ✅
 Environment variables & expansion | ✅ Fully supported | ⚪ Basic | ⚪ Basic
 Service accounts | ✅ Local System, local user, domain, or gMSA | ⚪ Limited | ⚪ Limited
-Pre-launch scripts, retries, timeouts | ✅ Advanced lifecycle options | ❌ | ❌
+Pre-launch hooks, retries, timeouts | ✅ Advanced lifecycle options | ❌ | ⚪ Basic
+Post-launch hooks | ✅ Advanced lifecycle options | ❌ | ⚪ Basic
 Stdout/stderr logging with rotation | ✅ Automatic, configurable | ⚪ Basic | ⚪ Basic
 Health checks & automatic recovery | ✅ Built-in monitoring & restart | ❌ | ⚪ Limited
 CPU/RAM monitoring| ✅ Real-time | ❌ | ❌
