@@ -10,7 +10,7 @@ The table below shows a comparison of Servy, NSSM and WinSW.
 Feature | Servy | NSSM | WinSW
 -- | -- | -- | --
 GUI Management | ✅ Real-time GUI for monitoring & configuration | ⚪ Basic installer GUI only | ❌ No GUI
-CLI / Automation | ✅ Full CLI support for scripting, PowerShell & CI/CD | ✅ CLI only | ✅ CLI
+CLI / Automation | ✅ Full CLI support for scripting, PowerShell & CI/CD | ✅ CLI | ✅ CLI only
 Run any executable as service | ✅ | ✅ | ✅
 Environment variables & expansion | ✅ Fully supported | ⚪ Basic | ⚪ Basic
 Service accounts | ✅ Local System, local user, domain, or gMSA | ⚪ Limited | ⚪ Limited
