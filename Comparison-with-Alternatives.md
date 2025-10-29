@@ -17,6 +17,7 @@ Service accounts | ✅ Local System, local user, domain, or gMSA | ⚪ Limited |
 Pre-launch scripts, retries, timeouts | ✅ Advanced lifecycle options | ❌ | ❌
 Stdout/stderr logging with rotation | ✅ Automatic, configurable | ⚪ Basic | ⚪ Basic
 Health checks & automatic recovery | ✅ Built-in monitoring & restart | ❌ | ⚪ Limited
+CPU/RAM monitoring| ✅ Real-time | ❌ | ❌
 Notifications & alerts | ✅ Windows notifications + email | ❌ | ❌
 Export / Import service configs | ✅ Supported | ❌ | ❌
 Supported OS | Windows 7+, Server editions | Windows 7+ | Windows 7+
