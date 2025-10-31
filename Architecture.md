@@ -1022,14 +1022,14 @@ While developing Servy, I made sure to write unit tests for every project in the
 
 Project | Description
 -- | --
-Servy.UnitTests | Tests for the main user interface used to configure and manage services.
-Servy.Manager.UnitTests | Tests for the interface that manages and monitors installed services.
-Servy.UI.UnitTests | Tests for shared UI components, helper services, and WPF utilities.
-Servy.CLI.UnitTests | Tests for the command-line interface that allows configuring and managing services through scripts or automation.
-Servy.Core.UnitTests | Tests for the shared logic, utilities, and data models used across the whole project.
-Servy.Infrastructure.UnitTests | Tests for data access, persistence, and integration with external systems like the SQLite database and configuration files.
-Servy.Service.UnitTests | Tests for the Windows service executable that wraps and runs target applications.
-Servy.Restarter.UnitTests | Tests for the small utility responsible for restarting services when needed.
+**Servy.UnitTests** | Tests for the main user interface used to configure and manage services.
+**Servy.Manager.UnitTests** | Tests for the interface that manages and monitors installed services.
+**Servy.UI.UnitTests** | Tests for shared UI components, helper services, and WPF utilities.
+**Servy.CLI.UnitTests** | Tests for the command-line interface that allows configuring and managing services through scripts or automation.
+**Servy.Core.UnitTests** | Tests for the shared logic, utilities, and data models used across the whole project.
+**Servy.Infrastructure.UnitTests** | Tests for data access, persistence, and integration with external systems like the SQLite database and configuration files.
+**Servy.Service.UnitTests** | Tests for the Windows service executable that wraps and runs target applications.
+**Servy.Restarter.UnitTests** | Tests for the small utility responsible for restarting services when needed.
 
 At the moment, code coverage is collected mainly for the `Servy.Core` and `Servy.Infrastructure` projects, since these contain the most critical business logic. The other projects focus more on UI or system-level behavior, which are harder to measure with automated coverage tools.
 
