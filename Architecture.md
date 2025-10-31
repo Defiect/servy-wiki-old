@@ -12,8 +12,8 @@
   - [Servy.Restarter (Restart Manager)](#servyrestarter-restart-manager)
 - [Design Patterns](#design-patterns)
 - [Integration Flow](#integration-flow)
-- [Technology Stack](#technology-stack)
 - [Unit Tests](#unit-tests)
+- [Technology Stack](#technology-stack)
 - [Contributing](#contributing)
 
 ## Overview
@@ -999,25 +999,6 @@ sequenceDiagram
     Service->>Restarter: Restart service
 ```
 
-## Technology Stack
-
-### Core Technologies
-- **.NET 8.0+** - Primary development framework
-- **.NET Framework 4.8** - Development framework for compatibility with older Windows versions
-- **WPF (Windows Presentation Foundation)** - User interface
-- **Windows API** - Service management and system integration
-- **Windows Services** - Background process hosting
-
-### Development Tools
-- **C#** - Primary programming language
-- **Visual Studio** - IDE
-- **Inno Setup** - Installer creation
-- **Mermaid** - Architecture diagrams
-
-### System Requirements
-- **Operating System**: Windows 7 SP1 / 8 / 10 / 11 (x64) / Windows Server
-- **Runtime**: .NET 8.0+ / .NET Framework 4.8
-- **Privileges**: Administrator privileges (required for service installation)
 
 ## Unit Tests
 While developing Servy, I made sure to write unit tests for every project in the solution. These tests help keep the code stable, prevent regressions, and make it easier to add new features with confidence.
@@ -1038,6 +1019,27 @@ At the moment, code coverage is collected mainly for the `Servy.Core` and `Servy
 All tests are automatically run on every commit through the GitHub Actions workflow file (`test.yml`). This workflow also sends coverage reports to Codecov and Coveralls, making it easy to track how much of the code is tested over time.
 
 This setup helps catch issues early, ensures that every change is verified before being merged, and keeps Servy stable as it continues to grow.
+
+
+## Technology Stack
+
+### Core Technologies
+- **.NET 8.0+** - Primary development framework
+- **.NET Framework 4.8** - Development framework for compatibility with older Windows versions
+- **WPF (Windows Presentation Foundation)** - User interface
+- **Windows API** - Service management and system integration
+- **Windows Services** - Background process hosting
+
+### Development Tools
+- **C#** - Primary programming language
+- **Visual Studio** - IDE
+- **Inno Setup** - Installer creation
+- **Mermaid** - Architecture diagrams
+
+### System Requirements
+- **Operating System**: Windows 7 SP1 / 8 / 10 / 11 (x64) / Windows Server
+- **Runtime**: .NET 8.0+ / .NET Framework 4.8
+- **Privileges**: Administrator privileges (required for service installation)
 
 ## Contributing
 
