@@ -24,6 +24,8 @@ Designed as an open-source alternative to NSSM and FireDaemon, Servy is built en
 
 The Servy solution consists of 8 main projects:
 
+<img alt="servy solution" src="https://github.com/user-attachments/assets/d0f9e4f0-c092-430d-a002-5c6c3f7e2fb7" />
+
 | Project | Type | Description |
 |---------|------|-------------|
 | **Servy** | WPF Application | Main user interface for service configuration and management |
@@ -35,8 +37,6 @@ The Servy solution consists of 8 main projects:
 | **Servy.Service** | Windows Service | Windows Service executable that wraps target processes |
 | **Servy.Restarter** | Console Application | Service restart utility |
 
-
-<img alt="servy solution" src="https://github.com/user-attachments/assets/d0f9e4f0-c092-430d-a002-5c6c3f7e2fb7" />
 
 ## Architecture Layers
 
