@@ -84,9 +84,9 @@ Servy follows  Clean Architecture principles, separating responsibilities into d
 └───────────────────────────────────┘
 ```
 
-The diagram above represents Servy's layered architecture following Clean Architecture principles. At the center is the Core layer (`Servy.Core`), which contains the domain entities (`Service`) and abstractions/interfaces (`IServiceRepository`, `IServiceManager`). This layer is independent of external dependencies, ensuring business logic remains decoupled and testable.
+The diagram above represents Servy's layered architecture following Clean Architecture principles. At the center is the Core layer (`Servy.Core`), which contains the domain entities (`Service`), abstractions/interfaces (`IServiceRepository`, `IServiceManager`), XML/JSON serialization, and password encryption. External services and APIs arereferenced here, following the dependency inversion principle.. This layer is independent of external dependencies, ensuring business logic remains decoupled and testable.
 
-The Infrastructure layer (`Servy.Infrastructure`) implements the Core interfaces, providing concrete functionality like database persistence (`ServiceRepository`), XML/JSON serialization, and password encryption. External services and APIs are only referenced here, not in the Core, following the dependency inversion principle.
+The Infrastructure layer (`Servy.Infrastructure`) implements the Core interfaces, providing concrete functionality like database persistence (`ServiceRepository`).
 
 The Application or Orchestrator layer (for example, `ServiceManager`) coordinates domain operations, calling repositories and services, without containing business rules itself. In Clean Architecture terms, dependencies point inwards toward the Core, ensuring the inner domain remains stable even as infrastructure changes.
 
@@ -604,14 +604,12 @@ classDiagram
 ### Servy.Infrastructure (Infrastructure layer)
 
 The **Infrastructure Layer** is implemented in the `Servy.Infrastructure` project.  
-It is responsible for all **data persistence and retrieval operations**, as well as integration with external systems such as configuration files or platform APIs.  
+It is responsible for all **data persistence and retrieval operations**.  
 
 #### Responsibilities
 
 - **Database Access** – Interacts with Servy's SQLite database (`Servy.db` by default in `C:\ProgramData\Servy\db\`).
 - **Data Persistence** – Reads and writes service configurations, logs, and related metadata.
-- **Configuration Management** – Loads and saves application-level settings from `appsettings.json` or `.exe.config`.
-- **External Integration** – Provides low-level communication with operating system components or external libraries.
 
 #### Dapper ORM
 
@@ -627,7 +625,7 @@ Servy.Infrastructure uses [Dapper](https://github.com/DapperLib/Dapper), a light
 
 1. **Define SQL Queries** – Queries are written explicitly in the repository classes.  
 2. **Execute with Dapper** – `IDbConnection` is used with Dapper's extension methods such as `Query<T>()` and `Execute()`.  
-3. **Return Mapped Objects** – Results are returned as domain entities or DTOs to the Business Logic Layer (`Servy.Core`).  
+3. **Return Mapped Objects** – Results are returned as DTOs to the Business Logic Layer (`Servy.Core`).  
 ```cs
 using (var connection = new SQLiteConnection(connectionString))
 {
@@ -650,6 +648,7 @@ Windows Service executable that wraps and manages target processes.
 - Redirect stdout/stderr with rotation
 - Apply process priority and working directory settings
 - Health checks and automatic service recovery
+- Run pre-launch and post-launch hooks
 - Handle service lifecycle operations
 
 **Service Lifecycle:**
@@ -1017,6 +1016,26 @@ sequenceDiagram
 - **Operating System**: Windows 7 SP1 / 8 / 10 / 11 (x64) / Windows Server
 - **Runtime**: .NET 8.0+ / .NET Framework 4.8
 - **Privileges**: Administrator privileges (required for service installation)
+
+## Unit Tests
+While developing Servy, I made sure to write unit tests for every project in the solution. These tests help keep the code stable, prevent regressions, and make it easier to add new features with confidence.
+
+Project | Description
+-- | --
+Servy.UnitTests | Tests for the main user interface used to configure and manage services.
+Servy.Manager.UnitTests | Tests for the interface that manages and monitors installed services.
+Servy.UI.UnitTests | Tests for shared UI components, helper services, and WPF utilities.
+Servy.CLI.UnitTests | Tests for the command-line interface that allows configuring and managing services through scripts or automation.
+Servy.Core.UnitTests | Tests for the shared logic, utilities, and data models used across the whole project.
+Servy.Infrastructure.UnitTests | Tests for data access, persistence, and integration with external systems like the SQLite database and configuration files.
+Servy.Service.UnitTests | Tests for the Windows service executable that wraps and runs target applications.
+Servy.Restarter.UnitTests | Tests for the small utility responsible for restarting services when needed.
+
+At the moment, code coverage is collected mainly for the `Servy.Core` and `Servy.Infrastructure` projects, since these contain the most critical business logic. The other projects focus more on UI or system-level behavior, which are harder to measure with automated coverage tools.
+
+All tests are automatically run on every commit through the GitHub Actions workflow file (`test.yml`). This workflow also sends coverage reports to Codecov and Coveralls, making it easy to track how much of the code is tested over time.
+
+This setup helps catch issues early, ensures that every change is verified before being merged, and keeps Servy stable as it continues to grow.
 
 ## Contributing
 
