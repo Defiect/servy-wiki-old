@@ -13,6 +13,8 @@
 - [Design Patterns](#design-patterns)
 - [Integration Flow](#integration-flow)
 - [Technology Stack](#technology-stack)
+- [Unit Tests](#unit-tests)
+- [Contributing](#contributing)
 
 ## Overview
 
