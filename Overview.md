@@ -44,6 +44,8 @@ Configure an optional post-launch program that runs after the process starts suc
 
 ## Manager
 
+Servy Manager is a utility for Servy that provides a centralized interface to manage all services installed or imported into Servy.
+
 ### Services
 
 The Manager provides a central place to view all installed services, their status, CPU & RAM usage in real time, and quick actions (start, stop, restart, edit, copy PID).
