@@ -1,7 +1,15 @@
 ## Table of Contents
 - [Overview](#overview)
+- [Technology Stack](#technology-stack)
 - [Project Structure](#project-structure)
 - [Architecture Layers](#architecture-layers)
+- [Project Details](#project-details)
+- [Integration Flow](#integration-flow)
+- [Design Patterns](#design-patterns)
+- [Unit Tests](#unit-tests)
+- [Contributing](#contributing)
+
+<!--
 - [Project Details](#project-details)
   - [Servy (Main Application)](#servy-main-application)
   - [Servy Manager](#servy-manager)
@@ -10,11 +18,7 @@
   - [Servy.Infrastructure (Infrastructure layer)](#servyinfrastructure-infrastructure-layer)
   - [Servy.Service (Windows Service)](#servyservice-windows-service)
   - [Servy.Restarter (Restart Manager)](#servyrestarter-restart-manager)
-- [Design Patterns](#design-patterns)
-- [Integration Flow](#integration-flow)
-- [Unit Tests](#unit-tests)
-- [Technology Stack](#technology-stack)
-- [Contributing](#contributing)
+-->
 
 ## Overview
 
@@ -23,6 +27,28 @@ Servy is a Windows application that lets you run any executable as a Windows ser
 Designed as an open-source alternative to NSSM and FireDaemon Pro, Servy is built entirely in C# for simplicity, transparency, and seamless integration into your workflows and automation pipelines.
 
 The Servy codebase has grown to around **21,000 lines of code**, not including unit tests, build scripts, or automation workflows. It’s a fairly large project that covers everything from the core logic and service management engine to the desktop app, CLI, and background service. Even though it has many parts, the code is organized into clear, separate projects to keep things maintainable and easy to understand. This structure makes it easier to work on specific features or fix bugs without affecting other parts of the system.
+
+
+## Technology Stack
+
+### Core Technologies
+- **.NET 8.0+** - Primary development framework
+- **.NET Framework 4.8** - Development framework for compatibility with older Windows versions
+- **WPF (Windows Presentation Foundation)** - User interface
+- **Windows API** - Service management and system integration
+- **Windows Services** - Background process hosting
+
+### Development Tools
+- **C#** - Primary programming language
+- **Visual Studio** - IDE
+- **Inno Setup** - Installer creation
+- **Mermaid** - Architecture diagrams
+
+### System Requirements
+- **Operating System**: Windows 7 SP1 / 8 / 10 / 11 (x64) / Windows Server
+- **Runtime**: .NET 8.0+ / .NET Framework 4.8
+- **Privileges**: Administrator privileges (required for service installation)
+
 
 ## Project Structure
 
@@ -956,21 +982,6 @@ classDiagram
 ```
 
 
-## Design Patterns
-
-The Servy architecture implements several well-established design patterns:
-
-| Pattern | Usage | Location |
-|---------|-------|----------|
-| MVVM | Separates the UI (View) from the business logic (Model) using a ViewModel. Extensively used in the Servy UI and Servy Manager projects for data binding and command handling. | `Servy/ViewModels`, `Servy/Models`, `Servy/MainWindow.xaml` |
-| Factory Method | Used for creating instances of `IServiceControllerWrapper`, `IProcessWrapper`, `IStreamWriter`, `ITimer`, and Dapper-based repository objects. Decouples client code from concrete implementations. | `Servy.Core/Services/ServiceManager.cs`, `Servy.Service/ProcessManagement/ProcessFactory.cs`, `Servy.Service/StreamWriters/StreamWriterFactory.cs`, `Servy.Service/Timers/TimerFactory.cs`, `Servy.Infrastructure/Repositories/RepositoryFactory.cs` |
-| Adapter | `ServiceControllerWrapper` adapts `System.ServiceProcess.ServiceController` to `IServiceControllerWrapper`. `RotatingStreamWriterAdapter` adapts `Servy.Core.IO.RotatingStreamWriter` to `IStreamWriter`. `TimerAdapter` adapts `System.Timers.Timer` to `ITimer`. Dapper-based repositories adapt raw SQL queries to strongly-typed DTOs. | `Servy.Core/Services/ServiceControllerWrapper.cs`, `Servy.Service/.../RotatingStreamWriterAdapter.cs`, `Servy.Service/Timers/TimerAdapter.cs`, `Servy.Infrastructure/Repositories/DapperRepositoryAdapter.cs` |
-| Singleton | The `StartOptionsParser` is a static class, providing a single point of access for parsing command-line arguments. | `Servy.Service/CommandLine/StartOptionsParser.cs` |
-| Strategy | The `Service` class uses various interfaces (`ILogger`, `IProcessFactory`, `IStreamWriterFactory`, `ITimerFactory`, `IPathValidator`) representing different strategies for logging, process creation, stream writing, timing, and path validation. Implementations can be swapped at runtime. Dapper repositories implement different query strategies depending on the data operation. | `Servy.Service/Service.cs`, `Servy.Infrastructure/Repositories/*` |
-| Observer | The `IProcessWrapper` defines events (`OutputDataReceived`, `ErrorDataReceived`, `Exited`) that allow other components to observe changes in the process state. | `Servy.Service/ProcessManagement/IProcessWrapper.cs` |
-| Dependency Injection | Constructors of many classes (e.g., `ServiceManager`, `ServiceCommands`, `Service`, repositories) take interfaces as parameters. This promotes loose coupling and testability. | Throughout `Servy.Core`, `Servy.Service`, `Servy.Infrastructure`, and `Servy` projects |
-| Repository | Provides an abstraction over the SQLite database. Encapsulates Dapper queries and commands, allowing the Core and Service layers to operate on strongly-typed objects without knowing SQL details. | `Servy.Infrastructure/Repositories/*` |
-
 
 ## Integration Flow
 
@@ -1002,6 +1013,22 @@ sequenceDiagram
 ```
 
 
+
+## Design Patterns
+
+The Servy architecture implements several well-established design patterns:
+
+| Pattern | Usage | Location |
+|---------|-------|----------|
+| MVVM | Separates the UI (View) from the business logic (Model) using a ViewModel. Extensively used in the Servy UI and Servy Manager projects for data binding and command handling. | `Servy/ViewModels`, `Servy/Models`, `Servy/MainWindow.xaml` |
+| Factory Method | Used for creating instances of `IServiceControllerWrapper`, `IProcessWrapper`, `IStreamWriter`, `ITimer`, and Dapper-based repository objects. Decouples client code from concrete implementations. | `Servy.Core/Services/ServiceManager.cs`, `Servy.Service/ProcessManagement/ProcessFactory.cs`, `Servy.Service/StreamWriters/StreamWriterFactory.cs`, `Servy.Service/Timers/TimerFactory.cs`, `Servy.Infrastructure/Repositories/RepositoryFactory.cs` |
+| Adapter | `ServiceControllerWrapper` adapts `System.ServiceProcess.ServiceController` to `IServiceControllerWrapper`. `RotatingStreamWriterAdapter` adapts `Servy.Core.IO.RotatingStreamWriter` to `IStreamWriter`. `TimerAdapter` adapts `System.Timers.Timer` to `ITimer`. Dapper-based repositories adapt raw SQL queries to strongly-typed DTOs. | `Servy.Core/Services/ServiceControllerWrapper.cs`, `Servy.Service/.../RotatingStreamWriterAdapter.cs`, `Servy.Service/Timers/TimerAdapter.cs`, `Servy.Infrastructure/Repositories/DapperRepositoryAdapter.cs` |
+| Singleton | The `StartOptionsParser` is a static class, providing a single point of access for parsing command-line arguments. | `Servy.Service/CommandLine/StartOptionsParser.cs` |
+| Strategy | The `Service` class uses various interfaces (`ILogger`, `IProcessFactory`, `IStreamWriterFactory`, `ITimerFactory`, `IPathValidator`) representing different strategies for logging, process creation, stream writing, timing, and path validation. Implementations can be swapped at runtime. Dapper repositories implement different query strategies depending on the data operation. | `Servy.Service/Service.cs`, `Servy.Infrastructure/Repositories/*` |
+| Observer | The `IProcessWrapper` defines events (`OutputDataReceived`, `ErrorDataReceived`, `Exited`) that allow other components to observe changes in the process state. | `Servy.Service/ProcessManagement/IProcessWrapper.cs` |
+| Dependency Injection | Constructors of many classes (e.g., `ServiceManager`, `ServiceCommands`, `Service`, repositories) take interfaces as parameters. This promotes loose coupling and testability. | Throughout `Servy.Core`, `Servy.Service`, `Servy.Infrastructure`, and `Servy` projects |
+| Repository | Provides an abstraction over the SQLite database. Encapsulates Dapper queries and commands, allowing the Core and Service layers to operate on strongly-typed objects without knowing SQL details. | `Servy.Infrastructure/Repositories/*` |
+
 ## Unit Tests
 While developing Servy, I made sure to write unit tests for every project in the solution. These tests help keep the code stable, prevent regressions, and make it easier to add new features with confidence.
 
@@ -1022,26 +1049,6 @@ All tests are automatically run on every commit through the GitHub Actions workf
 
 This setup helps catch issues early, ensures that every change is verified before being merged, and keeps Servy stable as it continues to grow.
 
-
-## Technology Stack
-
-### Core Technologies
-- **.NET 8.0+** - Primary development framework
-- **.NET Framework 4.8** - Development framework for compatibility with older Windows versions
-- **WPF (Windows Presentation Foundation)** - User interface
-- **Windows API** - Service management and system integration
-- **Windows Services** - Background process hosting
-
-### Development Tools
-- **C#** - Primary programming language
-- **Visual Studio** - IDE
-- **Inno Setup** - Installer creation
-- **Mermaid** - Architecture diagrams
-
-### System Requirements
-- **Operating System**: Windows 7 SP1 / 8 / 10 / 11 (x64) / Windows Server
-- **Runtime**: .NET 8.0+ / .NET Framework 4.8
-- **Privileges**: Administrator privileges (required for service installation)
 
 ## Contributing
 
