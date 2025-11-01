@@ -173,7 +173,6 @@ The main WPF application provides the user interface for creating and managing W
 - Health checks and automatic service recovery
 - Environment variables
 - Service dependencies
-- Monitor and manage services in real-time
 - Admin privilege management
 
 #### Class Diagram - Servy (Main Application)
