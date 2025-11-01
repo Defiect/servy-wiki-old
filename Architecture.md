@@ -40,6 +40,7 @@ The Servy codebase has grown to around **21,000 lines of code**, not including u
 
 ### Development Tools
 - **C#** - Primary programming language
+- **PowerShell** - Automation and scripting
 - **Visual Studio** - IDE
 - **Inno Setup** - Installer creation
 - **Mermaid** - Architecture diagrams
