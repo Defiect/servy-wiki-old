@@ -123,7 +123,7 @@ The Application or Orchestrator layer (for example, `ServiceManager`) coordinate
 
 This separation allows for flexible testing, easier maintenance, and adaptability, as the domain logic does not rely on concrete implementations or frameworks.
 
-
+<!--
 ```mermaid
 flowchart TB
     subgraph Domain["Servy.Core (Domain)"]
@@ -160,6 +160,7 @@ flowchart TB
     class B,C,D,E iface;
 
 ```
+-->
 
 ## Project Details
 
