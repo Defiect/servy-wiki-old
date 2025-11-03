@@ -1039,7 +1039,7 @@ Project | Description
 **Servy.UI.UnitTests** | Tests for shared UI components, helper services, and WPF utilities.
 **Servy.CLI.UnitTests** | Tests for the command-line interface that allows configuring and managing services through scripts or automation.
 **Servy.Core.UnitTests** | Tests for the shared logic, utilities, and data models used across the whole project.
-**Servy.Infrastructure.UnitTests** | Tests for data access, persistence, and integration with external systems like the SQLite database and configuration files.
+**Servy.Infrastructure.UnitTests** | Tests for data access, persistence, and integration with external systems like the SQLite database.
 **Servy.Service.UnitTests** | Tests for the Windows service executable that wraps and runs target applications.
 **Servy.Restarter.UnitTests** | Tests for the small utility responsible for restarting services when needed.
 
