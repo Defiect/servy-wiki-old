@@ -123,45 +123,6 @@ The Application or Orchestrator layer (for example, `ServiceManager`) coordinate
 
 This separation allows for flexible testing, easier maintenance, and adaptability, as the domain logic does not rely on concrete implementations or frameworks.
 
-<!--
-```mermaid
-flowchart TB
-    subgraph Domain["Servy.Core (Domain)"]
-        A[Service Domain]
-        B[IServiceRepository]
-        C[IServiceManager]
-        D[ISecurePassword]
-        E[IXmlServiceSerializer]
-    end
-
-    subgraph Infrastructure["Servy.Infrastructure"]
-        F[ServiceRepository]
-    end
-
-    subgraph Application["Application / Orchestrator"]
-        G[ServiceManager]
-    end
-
-
-    %% Implementations
-    G --> C
-    F --> B
-
-    %% Containments
-    G --> F
-    F --> D
-    F --> E
-
-    %% Domain relationships
-    A --> C
-
-    %% Styling
-    classDef iface fill:#f9f9f9,stroke:#999,stroke-width:1px,stroke-dasharray:3 3;
-    class B,C,D,E iface;
-
-```
--->
-
 ## Project Details
 
 ### Servy (Main Application)
