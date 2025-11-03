@@ -119,7 +119,7 @@ The diagram above represents Servy's layered architecture following Clean Archit
 
 The Infrastructure layer (`Servy.Infrastructure`) implements the Core interfaces, providing concrete functionality like database persistence (`ServiceRepository`).
 
-The Application or Orchestrator layer (for example, `ServiceManager`) coordinates domain operations, calling repositories and services, without containing business rules itself. In Clean Architecture terms, dependencies point inwards toward the Core, ensuring the inner domain remains stable even as infrastructure changes.
+The Application or Orchestrator layer coordinates domain operations, calling repositories and services, without containing business rules itself. In Clean Architecture terms, dependencies point inwards toward the Core, ensuring the inner domain remains stable even as infrastructure changes.
 
 This separation allows for flexible testing, easier maintenance, and adaptability, as the domain logic does not rely on concrete implementations or frameworks.
 
