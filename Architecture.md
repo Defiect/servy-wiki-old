@@ -126,29 +126,39 @@ This separation allows for flexible testing, easier maintenance, and adaptabilit
 
 ```mermaid
 flowchart TB
-    subgraph Core ["Servy.Core"]
-        A[Service Domain Model] 
-        B[IServiceRepository Interface]
-        C[IServiceManager Interface]
+    subgraph Domain["Servy.Core (Domain)"]
+        A[Service Domain]
+        B[IServiceRepository]
+        C[IServiceManager]
+        D[ISecurePassword]
+        E[IXmlServiceSerializer]
     end
 
-    subgraph Infrastructure ["Servy.Infrastructure"]
-        D[ServiceRepository Implementation]
-        E[Xml/Json Serialization Services]
-        F[SecurePassword Service]
+    subgraph Infrastructure["Servy.Infrastructure"]
+        F[ServiceRepository]
     end
 
-    subgraph Application ["Application / Orchestrator"]
+    subgraph Application["Application / Orchestrator"]
         G[ServiceManager]
     end
 
-    %% Dependencies
-    D --> B
-    E --> B
+
+    %% Implementations
+    G --> C
     F --> B
-    G --> A
-    G --> B
-    G --> D
+
+    %% Containments
+    G --> F
+    F --> D
+    F --> E
+
+    %% Domain relationships
+    A --> C
+
+    %% Styling
+    classDef iface fill:#f9f9f9,stroke:#999,stroke-width:1px,stroke-dasharray:3 3;
+    class B,C,D,E iface;
+
 ```
 
 ## Project Details
