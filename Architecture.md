@@ -117,6 +117,33 @@ Servy follows  Clean Architecture principles, separating responsibilities into d
 
 The diagram above represents Servy's layered architecture following Clean Architecture principles. At the center is the Core layer (`Servy.Core`), which contains the domain entities (`Service`), abstractions/interfaces (`IServiceRepository`, `IServiceManager`), XML/JSON serialization, and password encryption. External services and APIs arereferenced here, following the dependency inversion principle. This layer is independent of external dependencies, ensuring business logic remains decoupled and testable.
 
+```mermaid
+flowchart TB
+    subgraph Infrastructure ["Servy.Infrastructure"]
+        A[ServiceRepository Implementation]
+    end
+
+    subgraph Core ["Servy.Core"]
+        B[IServiceRepository]
+        C[Xml/Json Serialization Services]
+        D[SecurePassword Service]
+        E[Service Domain] 
+        F[IServiceManager]
+    end
+
+    subgraph Application ["Application / Orchestrator"]
+        G[ServiceCommands]
+    end
+
+    %% Dependencies
+    A --> B
+    A --> C
+    A --> D
+    G --> E
+    G --> F
+    G --> B
+```
+
 The Infrastructure layer (`Servy.Infrastructure`) implements the Core interfaces, providing concrete functionality like database persistence (`ServiceRepository`).
 
 The Application or Orchestrator layer coordinates domain operations, calling repositories and services, without containing business rules itself. In Clean Architecture terms, dependencies point inwards toward the Core, ensuring the inner domain remains stable even as infrastructure changes.
