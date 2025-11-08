@@ -74,8 +74,8 @@ Copyright © 2025 Akram El Assas. All rights reserved.
                                 environment variable expansion, example:
                                 --param="%ProgramData%\MyApp" --param="%MY_VAR%\bin"
 
-  --startupType                 Service startup type. Options: Automatic, Manual,
-                                Disabled.
+  --startupType                 Service startup type. Options: Automatic, AutomaticDelayedStart,
+                                Manual, Disabled.
 
   --priority                    Process priority level. Options: Idle, BelowNormal,
                                 Normal, AboveNormal, High, RealTime.
