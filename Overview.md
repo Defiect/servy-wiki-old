@@ -14,7 +14,7 @@ This tab lets you configure the main service properties such as name, descriptio
 
 Here you can set up recovery actions (restart, stop, or run a failure program) to automatically handle process crashes and failed health checks.
 
-<img alt="servy-config-recovery-3 2" src="https://github.com/user-attachments/assets/de236f79-7e6a-46c9-ba85-e71a2973ee30" />
+<img alt="servy-config-recovery-3 2" src="https://github.com/user-attachments/assets/93203dfd-013b-41ee-b48d-9dd8acf58da0" />
 
 ### Advanced
 
