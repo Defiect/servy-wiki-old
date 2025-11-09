@@ -28,7 +28,7 @@ This tab allows you to configure the service account, including support for loca
 
 Servy securely encrypts stored passwords using AES. For more details, see the [Security](https://github.com/aelassas/servy/wiki/Security) page.
 
-<img alt="servy-config-logon-3 2-1" src="https://github.com/user-attachments/assets/75f7b7ce-03d8-44e0-8864-94287a1113b1" />
+<img alt="servy-config-logon-3 2-1" src="https://github.com/user-attachments/assets/fd13a041-b368-44c4-9ff4-1b93cbce7491" />
 
 You can also run the service under: 
 
@@ -36,9 +36,9 @@ You can also run the service under: 
 * `NT AUTHORITY\LocalService`
 * Passwordless accounts
 
-<img alt="servy-config-logon-3 2-2" src="https://github.com/user-attachments/assets/9fa7a042-8546-401c-9291-5bf011b8f9b2" />
+<img alt="servy-config-logon-3 2-2" src="https://github.com/user-attachments/assets/626cac3d-e3d6-4eb3-afde-20b67376910d" />
 
-**Important:** Make sure to grant **full access** on `C:\ProgramData\Servy` to `NT AUTHORITY\NetworkService`, `NT AUTHORITY\LocalService`, or whichever account runs the service.
+**Important:** Make sure to grant **full access** on `%ProgramData%\Servy` to `NT AUTHORITY\NetworkService`, `NT AUTHORITY\LocalService`, or whichever account runs the service.
 
 ### Pre-Launch
 
