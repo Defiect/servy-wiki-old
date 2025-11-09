@@ -97,6 +97,12 @@ Copyright © 2025 Akram El Assas. All rights reserved.
 
   --recoveryAction              Recovery action on failure. Options: None,
                                 RestartService, RestartProcess, RestartComputer.
+                                Restart service and restart computer actions are 
+                                not available if the service runs under 
+                                NT AUTHORITY\NetworkService, NT AUTHORITY\LocalService, 
+                                or a user account without the required privileges. 
+                                Only the restart process action will be available 
+                                for these accounts.
 
   --maxRestartAttempts          Maximum restart attempts on failure.
 
