@@ -20,7 +20,7 @@ Here you can set up recovery actions (restart, stop, or run a failure program) t
 
 The advanced tab provides additional configuration options such as environment variables and service dependencies.
 
-<img alt="servy-config-advanced" src="https://github.com/user-attachments/assets/1c0e74db-e195-4b27-8d82-5edeb915cd76" />
+<img alt="servy-config-recovery-3 2" src="https://github.com/user-attachments/assets/bbefbd61-3894-4ec8-bd3b-63ba01b0e4be" />
 
 ### Log On
 
