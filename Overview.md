@@ -30,7 +30,11 @@ Servy securely encrypts stored passwords using AES. For more details, see the [S
 
 <img alt="servy-config-logon-3 1-1" src="https://github.com/user-attachments/assets/fc959ca7-536e-4540-8d09-7fc862d58794" />
 
-<br>
+You can also run the service under: 
+
+* `NT AUTHORITY\NetworkService`
+* `NT AUTHORITY\LocalService`
+* passwordless accounts
 
 <img alt="servy-config-logon-3 1-2" src="https://github.com/user-attachments/assets/181ee16e-8b10-4ee8-9ee1-a8a40d6333ab" />
 
