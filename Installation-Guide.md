@@ -118,8 +118,8 @@ You can uninstall Servy silently (without any UI) from an administrator command 
 
 To ensure smooth operation of the Servy Windows services, it is recommended to add the following folders to your Microsoft Defender or third-party antivirus exclusion list:
 ```
-C:\ProgramData\Servy
-C:\Program Files\Servy
+%ProgramData%\Servy
+%ProgramFiles%\Servy
 ```
 
 This prevents antivirus software from interfering with the execution of service binaries managed by Servy.
