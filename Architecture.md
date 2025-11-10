@@ -245,7 +245,7 @@ It is responsible for all **data persistence and retrieval operations**.
 
 #### Responsibilities
 
-- **Database Access** – Interacts with Servy's SQLite database (`Servy.db` by default in `C:\ProgramData\Servy\db\`).
+- **Database Access** – Interacts with Servy's SQLite database (`Servy.db` by default in `%ProgramData%\Servy\db\`).
 - **Data Persistence** – Reads and writes service configurations, logs, and related metadata.
 
 #### Dapper ORM
@@ -287,6 +287,7 @@ Windows Service executable that wraps and manages target processes.
 - Health checks and automatic service recovery
 - Run pre-launch and post-launch hooks
 - Handle service lifecycle operations
+- Prevent orphaned/zombie processes and ensuring resource cleanup
 
 **Service Lifecycle:**
 1. **OnStart** - Load configuration and start target process
