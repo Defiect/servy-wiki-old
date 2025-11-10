@@ -180,7 +180,7 @@ Servy Manager is the graphical interface for managing Windows services created w
 
 **Key Responsibilities:**
 - Persist service information in a local database to maintain a consistent view of installed and imported services  
-- Provide a user-friendly interface for managing the lifecycle of services (install, start, stop, restart, uninstall, remove)  
+- Provide a user-friendly interface for managing the lifecycle of services (install, edit, start, stop, restart, copy PID, uninstall, remove)  
 - Allow service configurations to be imported into the database without requiring immediate installation  
 - Offer tools for viewing and editing service configurations directly within the application  
 - Integrate with logging to make monitoring and troubleshooting services faster and more efficient  
