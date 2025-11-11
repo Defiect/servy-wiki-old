@@ -1,6 +1,6 @@
 ## Table of Contents
 - [Requirements](#requirements)
-  - [.NET 10.0+ Version](#net-80-version)
+  - [.NET 10.0+ Version](#net-100-version)
   - [.NET Framework 4.8 Version](#net-framework-48-version)
 - [Installation Options](#installation-options)
   - [Quick Install](#quick-install)
