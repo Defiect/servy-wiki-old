@@ -32,7 +32,7 @@ The Servy codebase has grown to around **22,000 lines of code**, not including u
 ## Technology Stack
 
 ### Core Technologies
-- **.NET 8.0+** - Primary development framework
+- **.NET 10.0+** - Primary development framework
 - **.NET Framework 4.8** - Development framework for compatibility with older Windows versions
 - **WPF (Windows Presentation Foundation)** - User interface
 - **Windows API** - Service management and system integration
@@ -47,7 +47,7 @@ The Servy codebase has grown to around **22,000 lines of code**, not including u
 
 ### System Requirements
 - **Operating System**: Windows 7 SP1 / 8 / 10 / 11 (x64) / Windows Server
-- **Runtime**: .NET 8.0+ / .NET Framework 4.8
+- **Runtime**: .NET 10.0+ / .NET Framework 4.8
 - **Privileges**: Administrator privileges (required for service installation)
 
 
