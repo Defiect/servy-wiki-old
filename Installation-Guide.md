@@ -1,6 +1,6 @@
 ## Table of Contents
 - [Requirements](#requirements)
-  - [.NET 8.0+ Version](#net-80-version)
+  - [.NET 10.0+ Version](#net-80-version)
   - [.NET Framework 4.8 Version](#net-framework-48-version)
 - [Installation Options](#installation-options)
   - [Quick Install](#quick-install)
@@ -10,7 +10,7 @@
 - [Antivirus and Microsoft Defender Exclusion](#antivirus-and-microsoft-defender-exclusion)
 
 Servy is available in two versions to support different Windows environments, ensuring maximum compatibility:
-* .NET 8.0+ version: `servy-x.x-x64-installer.exe`
+* .NET 10.0+ version: `servy-x.x-x64-installer.exe`
 * .NET Framework 4.8 version: `servy-x.x-net48-x64-installer.exe`
 
 <!--
@@ -20,13 +20,13 @@ Servy is available in two versions to support different Windows environments, en
 
 ## Requirements
 
-### .NET 8.0+ Version
+### .NET 10.0+ Version
 - Recommended for modern systems and includes the latest features and performance enhancements.
-- Published as a self-contained executable and does not require installing the .NET 8.0+ Desktop Runtime separately.
+- Published as a self-contained executable and does not require installing the .NET 10.0+ Desktop Runtime separately.
 - Supported OS: Windows 10, 11, or Windows Server (x64).
 
 <!--
-- If you choose to install or run the framework-dependent version, you must install the [.NET 8.0 Desktop Runtime](https://dotnet.microsoft.com/en-us/download/dotnet/8.0).
+- If you choose to install or run the framework-dependent version, you must install the [.NET 10.0 Desktop Runtime](https://dotnet.microsoft.com/en-us/download/dotnet/10.0).
 -->
 
 ### .NET Framework 4.8 Version
@@ -72,7 +72,7 @@ scoop install servy
 You can install Servy silently (without any UI) from an administrator command prompt using the following commands:
 
 ```powershell
-# For .NET 8.0+
+# For .NET 10.0+
 .\servy-1.9-x64-installer.exe /VERYSILENT /NORESTART /SUPPRESSMSGBOXES /SP- /CLOSEAPPLICATIONS /NOCANCEL
 
 # For .NET Framework 4.8
@@ -81,7 +81,7 @@ You can install Servy silently (without any UI) from an administrator command pr
 
 Using PowerShell:
 ```powershell
-# For .NET 8.0
+# For .NET 10.0
 Start-Process -FilePath ".\servy-1.9-x64-installer.exe" -ArgumentList '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP- /CLOSEAPPLICATIONS /NOCANCEL' -Verb RunAs -Wait
 
 # For .NET Framework 4.8
@@ -110,7 +110,7 @@ If you face any issues, enable logging by adding the following option:
 
 You can uninstall Servy silently (without any UI) from an administrator command prompt using the following command (PowerShell):
 ```powershell
-# For .NET 8.0+ and .NET Framework 4.8
+# For .NET 10.0+ and .NET Framework 4.8
 & "C:\Program Files\Servy\unins000.exe" /VERYSILENT /NORESTART /SUPPRESSMSGBOXES
 ```
 
