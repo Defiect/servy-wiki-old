@@ -2,7 +2,7 @@
 
 Servy is available in two versions, each maintained in a separate branch:
 
-* .NET 8.0+ version: located on the [`main`](https://github.com/aelassas/servy/tree/main) branch
+* .NET 10.0+ version: located on the [`main`](https://github.com/aelassas/servy/tree/main) branch
 * .NET Framework 4.8 version: located on the [`net48`](https://github.com/aelassas/servy/tree/net48) branch
 
 ## Build Instruction
@@ -10,9 +10,9 @@ Servy is available in two versions, each maintained in a separate branch:
 ### Requirements
 To build and run either version locally, you will need:  
 
-* [Visual Studio 2022](https://visualstudio.microsoft.com/vs/) (Community, Professional, or Enterprise edition) 
+* [Visual Studio 2026](https://visualstudio.microsoft.com/vs/) (Community, Professional, or Enterprise edition) 
 * .NET SDK matching the target version:  
-  * [.NET 8.0 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/8.0) for the `main` branch  
+  * [.NET 10.0 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) for the `main` branch  
   * .NET Framework 4.8 Developer Pack (included with Visual Studio) for the `net48` branch
 
 ### Steps
@@ -22,13 +22,13 @@ To build and run either version locally, you will need:
     ```
 2. Checkout the desired branch:  
     ```bash
-    # For .NET 8.0+ version  
+    # For .NET 10.0+ version  
     git checkout main  
 
     # For .NET Framework 4.8 version  
     git checkout net48  
     ```
-3. Open `Servy.sln` file in Visual Studio 2022 
+3. Open `Servy.sln` file in Visual Studio 2026 
 4. Restore NuGet packages
 5. Build the solution
 
