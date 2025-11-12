@@ -60,4 +60,16 @@ servy-cli install `
   --startupType="Automatic"
 ```
 
+## Run a PowerShell script as a Service
+
+```powershell
+servy-cli install `
+  --name="PowerShellScript" `
+  --description="PowerShell Script" `
+  --path="C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe" `
+  --params='-File \"C:\scripts\script\my script.ps1\"' `
+  --startupDir="C:\scripts\script\" `
+  --startupType="Automatic" 
+```
+
 **Tip:** You can view and manage all installed services visually using [Servy Manager](https://github.com/aelassas/servy/wiki/Servy-Manager), or automate deployments via [Servy CLI](https://github.com/aelassas/servy/wiki/Servy-CLI).
