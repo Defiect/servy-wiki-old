@@ -68,7 +68,7 @@ servy-cli install `
   --description="PowerShell Script" `
   --path="C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe" `
   --params='-File \"C:\scripts\script\my script.ps1\"' `
-  --startupDir="C:\scripts\script\" `
+  --startupDir="C:\scripts\script" `
   --startupType="Automatic" 
 ```
 
