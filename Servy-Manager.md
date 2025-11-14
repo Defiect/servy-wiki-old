@@ -38,7 +38,7 @@ In addition, Servy Manager allows you to import service configurations (XML/JSON
 
 Servy Manager is distributed in multiple editions to cover modern and older systems:  
 
-- .NET 8.0+ (recommended)  
+- .NET 10.0+ (recommended)  
   - Self-contained installer  
   - Does not require any .NET runtime
 
