@@ -1,4 +1,4 @@
-Services can be installed and configured easily through the **Servy GUI**, but this page focuses on real-world examples using the **Servy CLI** for automation, scripting, and CI/CD scenarios.
+Services can be installed and configured easily through the **Servy GUI**, but this page focuses on real-world examples using the Servy CLI for automation, scripting, and CI/CD scenarios.
 
 Once [installed](https://github.com/aelassas/servy/wiki/Installation-Guide), the CLI executable is available at:  
 ```
