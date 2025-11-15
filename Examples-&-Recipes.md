@@ -27,6 +27,19 @@ servy-cli install `
   --startupDir="C:\apps\scripts" `
   --startupType="Automatic"
 ```
+
+## Run a Go App as a Service
+
+```powershell
+servy-cli install `
+  --name="MyGoService" `
+  --description="Go background service" `
+  --path="C:\apps\my-go-app\my-go-app.exe" `
+  --params="--port=8080 --mode=worker" `
+  --startupDir="C:\apps\my-go-app" `
+  --startupType="Automatic"
+```
+
 ## Run a Java JAR as a Service
 ```powershell
 servy-cli install `
@@ -37,6 +50,30 @@ servy-cli install `
   --startupDir="C:\apps\springboot" `
   --startupType="Automatic"
 ```
+
+## Run a Rust or C++ App as a Service
+
+```powershell
+servy-cli install `
+  --name="MyRustService" `
+  --description="Rust background service" `
+  --path="C:\apps\rustsvc\rust_svc.exe" `
+  --startupDir="C:\apps\rustsvc" `
+  --startupType="Automatic"
+```
+
+## Run a PHP App as a Service
+
+```powershell
+servy-cli install `
+  --name="MyPHPWorker" `
+  --description="PHP queue worker" `
+  --path="C:\php\php.exe" `
+  --params="C:\apps\worker\queue-worker.php" `
+  --startupDir="C:\apps\worker" `
+  --startupType="Automatic"
+```
+
 ## Run a .NET App as a Service
 
 ```powershell
@@ -70,6 +107,18 @@ servy-cli install `
   --params='-File \"C:\scripts\script\my script.ps1\"' `
   --startupDir="C:\scripts\script" `
   --startupType="Automatic" 
+```
+
+## Run a Batch File as a Service
+
+```powershell
+servy-cli install `
+  --name="MyBatchScript" `
+  --description="Batch automation job" `
+  --path="C:\Windows\System32\cmd.exe" `
+  --params="/c C:\scripts\backup-job.bat" `
+  --startupDir="C:\scripts" `
+  --startupType="Automatic"
 ```
 
 **Tip:** You can view and manage all installed services visually using [Servy Manager](https://github.com/aelassas/servy/wiki/Servy-Manager), or automate deployments via [Servy CLI](https://github.com/aelassas/servy/wiki/Servy-CLI).
