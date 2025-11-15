@@ -121,4 +121,16 @@ servy-cli install `
   --startupType="Automatic"
 ```
 
+## Run a AutoHotKey script as a Service
+
+```powershell
+servy-cli install `
+  --name="AutoHotkeyService" `
+  --description="Batch automation job" `
+  --path="C:\Program Files\AutoHotkey\v2\AutoHotkey.exe" `
+  --params="C:\scripts\service.ahk" `
+  --startupDir="C:\scripts" `
+  --startupType="Automatic"
+```
+
 **Tip:** You can view and manage all installed services visually using [Servy Manager](https://github.com/aelassas/servy/wiki/Servy-Manager), or automate deployments via [Servy CLI](https://github.com/aelassas/servy/wiki/Servy-CLI).
