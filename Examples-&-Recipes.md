@@ -101,8 +101,8 @@ servy-cli install `
 
 ```powershell
 servy-cli install `
-  --name="PowerShellScript" `
-  --description="PowerShell Script" `
+  --name="MyPowerShellScript" `
+  --description="Batch automation job" `
   --path="C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe" `
   --params='-File \"C:\scripts\script\my script.ps1\"' `
   --startupDir="C:\scripts\script" `
@@ -125,7 +125,7 @@ servy-cli install `
 
 ```powershell
 servy-cli install `
-  --name="AutoHotkeyService" `
+  --name="MyAutoHotkeyService" `
   --description="Batch automation job" `
   --path="C:\Program Files\AutoHotkey\v2\AutoHotkey.exe" `
   --params="C:\scripts\service.ahk" `
