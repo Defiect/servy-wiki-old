@@ -121,7 +121,7 @@ servy-cli install `
   --startupType="Automatic"
 ```
 
-## Run a AutoHotkey script as a Service
+## Run an AutoHotkey script as a Service
 
 ```powershell
 servy-cli install `
