@@ -1,3 +1,32 @@
+## Table of Contents
+
+1. [Introduction](#introduction)
+1. [Note on `--params` Usage](#note-on--params-usage)
+1. [Run a Node.js / Express App as a Service](#run-a-nodejs--express-app-as-a-service)
+1. [Run a Python Script as a Service](#run-a-python-script-as-a-service)
+1. [Run a Go App as a Service](#run-a-go-app-as-a-service)
+1. [Run a Java JAR as a Service](#run-a-java-jar-as-a-service)
+1. [Run a Rust App as a Service](#run-a-rust-app-as-a-service)
+1. [Run a C/C++ Compiled App Script as a Service](#run-a-cc-compiled-app-script-as-a-service)
+1. [Run a PHP App as a Service](#run-a-php-app-as-a-service)
+1. [Run a Perl Script as a Service](#run-a-perl-script-as-a-service)
+1. [Run a Ruby App as a Service](#run-a-ruby-app-as-a-service)
+1. [Run a Haskell App as a Service](#run-a-haskell-app-as-a-service)
+1. [Run a .NET App as a Service](#run-a-net-app-as-a-service)
+1. [Run a PowerShell Script as a Service](#run-a-powershell-script-as-a-service)
+1. [Run a Batch File as a Service](#run-a-batch-file-as-a-service)
+1. [Run an AutoHotkey Script as a Service](#run-an-autohotkey-script-as-a-service)
+1. [Run a VBScript as a Service](#run-a-vbscript-as-a-service)
+1. [Run a WSL Bash Script as a Service](#run-a-wsl-bash-script-as-a-service)
+1. [Run a Julia Script as a Service](#run-a-julia-script-as-a-service)
+1. [Run a Dart Server or Script as a Service](#run-a-dart-server-or-script-as-a-service)
+1. [Run an Elixir Script as a Service](#run-an-elixir-script-as-a-service)
+1. [Run an R Script as a Service](#run-an-r-script-as-a-service)
+1. [Run a Lua Script as a Service](#run-a-lua-script-as-a-service)
+1. [Tips & Notes](#tips--notes)
+
+## Introduction
+
 Services can be installed and configured easily through the Servy GUI, but this page focuses on real-world examples using the Servy CLI for automation, scripting, and CI/CD scenarios.
 
 Once [installed](https://github.com/aelassas/servy/wiki/Installation-Guide), the CLI executable is available at:  
@@ -5,7 +34,11 @@ Once [installed](https://github.com/aelassas/servy/wiki/Installation-Guide), the
 C:\Program Files\Servy\servy-cli.exe
 ```
 
+## Note on `--params` Usage
+
 **Note:** If the value of `--params` in `install` command includes arguments that start with `--`, use an equals sign (=) to prevent parsing issues. Example: `--params="--mode=production --port=7008"` Without the equals sign, the CLI might interpret `--mode` or `--port` as its own options instead of part of the service parameters.
+
+
 
 ## Run a Node.js / Express App as a Service
 ```powershell
@@ -106,6 +139,16 @@ servy-cli install `
   --path="C:\Ruby32\bin\ruby.exe" `
   --params="C:\apps\rubyapp\app.rb" `
   --startupDir="C:\apps\rubyapp" `
+  --startupType="Automatic"
+```
+
+## Run a Haskell App as a Service
+```powershell
+servy-cli install `
+  --name="MyHaskellService" `
+  --description="Haskell background worker" `
+  --path="C:\apps\haskell\myapp.exe" `
+  --startupDir="C:\apps\haskell" `
   --startupType="Automatic"
 ```
 
@@ -253,5 +296,41 @@ servy-cli install `
   --startupDir="C:\apps\dart" `
   --startupType="Automatic"
 ```
+
+
+## Run an Elixir Script as a Service
+```powershell
+servy-cli install `
+  --name="MyElixirService" `
+  --description="Elixir background worker" `
+  --path="C:\Program Files\Elixir\bin\elixir.bat" `
+  --params="C:\apps\elixir\worker.exs" `
+  --startupDir="C:\apps\elixir" `
+  --startupType="Automatic"
+```
+
+## Run an R Script as a Service
+```powershell
+servy-cli install `
+  --name="MyRService" `
+  --description="R background job" `
+  --path="C:\Program Files\R\R-4.4.1\bin\Rscript.exe" `
+  --params="C:\apps\r\job.R" `
+  --startupDir="C:\apps\r" `
+  --startupType="Automatic"
+```
+
+## Run a Lua Script as a Service
+```powershell
+servy-cli install `
+  --name="MyLuaService" `
+  --description="Lua automation script" `
+  --path="C:\Lua\5.4\lua.exe" `
+  --params="C:\apps\lua\script.lua" `
+  --startupDir="C:\apps\lua" `
+  --startupType="Automatic"
+```
+
+## Tips & Notes
 
 **Tip:** You can view and manage all installed services visually using [Servy Manager](https://github.com/aelassas/servy/wiki/Servy-Manager), or automate deployments via [Servy CLI](https://github.com/aelassas/servy/wiki/Servy-CLI).
