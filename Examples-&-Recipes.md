@@ -128,7 +128,6 @@ servy-cli install `
 **Notes:**
 
 * This runs the entire `docker-compose.yml` stack as a background service.
-* You can add `-d` in `--params` if you want detached mode (recommended for services).
 
 ## Run a Python Script as a Service
 ```powershell
