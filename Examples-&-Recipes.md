@@ -3,6 +3,8 @@
 1. [Introduction](#introduction)
 1. [Note on `--params` Usage](#note-on---params-usage)
 1. [Run a Node.js / Express App as a Service](#run-a-nodejs--express-app-as-a-service)
+1. [Run a Deno App as a Service](#run-a-deno-app-as-a-service)
+1. [Run a Bun App as a Service](#run-a-bun-app-as-a-service)
 1. [Run a Python Script as a Service](#run-a-python-script-as-a-service)
 1. [Run a Go App as a Service](#run-a-go-app-as-a-service)
 1. [Run a Java JAR as a Service](#run-a-java-jar-as-a-service)
@@ -58,6 +60,40 @@ servy-cli install `
   --startupDir="C:\apps\myapp" `
   --startupType="Automatic"
 ```
+## Run a Deno App as a Service
+
+```powershell
+servy-cli install `
+  --name="MyDenoService" `
+  --description="Deno background script" `
+  --path="C:\tools\deno\deno.exe" `
+  --params="run --allow-net C:\apps\deno\worker.ts" `
+  --startupDir="C:\apps\deno" `
+  --startupType="Automatic"
+```
+
+**Notes:**
+
+* The `--allow-net` flag is just an example; add other permissions (`--allow-read`, `--allow-write`, etc.) as needed.
+* Works for both scripts and Deno HTTP servers.
+
+## Run a Bun App as a Service
+
+```powershell
+servy-cli install `
+  --name="MyBunService" `
+  --description="Bun backend service" `
+  --path="C:\tools\bun\bun.exe" `
+  --params="C:\apps\bun\server.ts" `
+  --startupDir="C:\apps\bun" `
+  --startupType="Automatic"
+```
+
+**Notes:**
+
+* Bun automatically detects whether the file is a script or server.
+* You can pass arguments like `--port 3000` in `--params` if needed.
+
 ## Run a Python Script as a Service
 ```powershell
 servy-cli install `
