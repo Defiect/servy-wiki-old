@@ -27,6 +27,8 @@
 1. [Run a Zig App as a Service](#run-a-zig-app-as-a-service)
 1. [Run a Pascal/Delphi App as a Service](#run-a-pascaldelphi-app-as-a-service)
 1. [Run a Fortran App as a Service](#run-a-fortran-app-as-a-service)
+1. [Run an Elixir Script as a Service](#run-an-elixir-script-as-a-service)
+1. [Run an Erlang Script as a Service](#run-an-erlang-script-as-a-service)
 1. [Tips & Notes](#tips--notes)
 1. [See Also](#see-also)
 
@@ -388,6 +390,38 @@ servy-cli install `
   --startupDir="C:\apps\fortran" `
   --startupType="Automatic"
 ```
+
+### Run an Elixir Script as a Service
+
+```powershell
+servy-cli install `
+  --name="MyElixirService" `
+  --description="Elixir background worker" `
+  --path="C:\Program Files\Elixir\bin\elixir.bat" `
+  --params="C:\apps\elixir\worker.exs" `
+  --startupDir="C:\apps\elixir" `
+  --startupType="Automatic"
+```
+
+**Notes:**
+
+* For Elixir, you can point `--params` to any `.exs` script or mix task.
+
+### Run an Erlang Script or App as a Service
+
+```powershell
+servy-cli install `
+  --name="MyErlangService" `
+  --description="Erlang background worker" `
+  --path="C:\Program Files\erl-25.3\bin\erl.exe" `
+  --params="-noshell -s my_app start -s init stop" `
+  --startupDir="C:\apps\erlang" `
+  --startupType="Automatic"
+```
+
+**Notes:**
+* For Erlang, the `-s` parameters start the desired module and function. Adjust according to your OTP app.
+
 
 ## Tips & Notes
 
