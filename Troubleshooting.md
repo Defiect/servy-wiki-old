@@ -1,15 +1,110 @@
-## Common Issues
+This page lists the most common issues people run into when using Servy, along with clear, real-world fixes. If something isn't working the way you expect, start here, as the solution may already be covered below.
 
-**Service won't start**  
-- Verify the executable path is correct.  
-- Ensure the working directory is set if the app relies on relative paths.
-- Open Servy Manager, and check logs.
+### Service won't start
 
-**"Access Denied" errors**  
-- Run Servy as administrator.
+This is one of the most common problems when wrapping an app as a Windows service.
 
-**Logs not appearing**  
-- Check that stdout/stderr paths are writable and not blocked by antivirus.
+Possible causes & fixes:
 
-**Health checks failing too soon**  
-- Increase the heartbeat interval or max failed checks.
+* Missing working directory
+  Many apps (Node.js, Python, .NET, Java…) rely on relative paths.
+  *Real case:* A user had a Node app that read `./config.json`. It worked manually but failed as a service because Servy launched it from `C:\Program Files\nodejs\`. Setting the working directory fixed it.
+* File not found or missing dependencies
+  Ensure all DLLs, configs or runtimes exist where your app expects them.
+  *Example:* .NET apps missing runtime dependencies will silently fail.
+* App crashes instantly
+  Open Servy Manager: Logs, or check the rotating log files. You'll usually see the exception there.
+* Environment variables missing
+  If your app relies on variables like `PATH`, `NODE_ENV`, `ASPNETCORE_ENVIRONMENT`, etc., define them in the service config.
+
+
+
+### "Access Denied" errors
+
+These issues typically happen when Windows blocks something.
+
+Possible causes & fixes:
+
+* Servy not running as Administrator
+  Some operations (installing a service, binding ports <1024, writing to protected locations) require elevation.
+* Logs or working directory located in a protected folder
+  *Real case:* Writing logs to `C:\Program Files\MyApp\logs` caused access issues.
+  Fix: Use a writable path like `C:\ServyData\logs` or adjust permissions.
+* The wrapped app itself needs admin rights
+  Example: Apps that manage firewall rules or interact with drivers.
+
+
+
+### Logs not appearing
+
+If your stdout/stderr logs are empty, Servy is running, but your app's output isn't being captured.
+
+Possible causes & fixes:
+
+* Log directory is read-only or blocked by antivirus
+  *Real case:* Windows Defender blocked file writes for an EXE that looked "suspicious." Adding an exclusion fixed it.
+* Your application doesn't flush output
+  Some apps buffer logs until the process ends.
+  Fix: Enable unbuffered output or add explicit flush calls.
+* Path points to a non-existing directory
+  Servy won't create nested directories automatically.
+* Your app logs to its own file instead of stdout/stderr
+  Check your internal logging settings.
+
+
+
+### Health checks failing too soon
+
+This happens when Servy thinks the app is unhealthy even though it's simply slow to start or performs heavy initialization.
+
+Possible causes & fixes:
+
+* Startup time too long for the provided heartbeat interval
+  Increase `HeartbeatInterval` and/or `MaxFailedChecks`.
+* Health endpoint slow or unavailable at boot
+  *Example:* Apps that load large ML models or warm up caches.
+* Temporary database/network failures during startup
+  If your app connects to SQL Server, Redis, or external APIs, a brief delay may trigger a false health-check failure.
+
+
+
+### Process starts but exits immediately
+
+* The app expects user interaction
+  GUI apps or apps that open a console window will quit instantly when run headless.
+* The app crashes due to missing dependencies
+  Check logs for missing DLLs, config errors, or runtime mismatches.
+* Bad command-line arguments
+  Incorrect flags or environment-specific paths can cause instant termination.
+
+
+
+### Service installed but not visible in Windows Services
+
+* You may be running Servy from a different elevation context.
+  *Real case:* Installing a service as admin in one user session, then checking Services under a restricted user showed nothing.
+* Refresh the list or reopen `services.msc`.
+* Ensure the service name doesn't conflict with an existing Windows service.
+
+
+
+### Service won't uninstall
+
+* Another tool (Task Manager, monitoring agent, antivirus) might still be holding a handle to the process.
+  Stop the service manually first.
+* Run Servy Manager in administrator mode.
+* Check if Windows marked the service for deletion — sometimes you must reboot.
+
+
+
+### High CPU or memory usage
+
+* Your app might behave differently as a background service.
+  Example: relative paths may cause it to load or write huge data files.
+* Use the correct working directory to prevent accidental file creation in system folders.
+
+### Changes not applying after updating configuration
+
+* Restarting the Windows service is required for config changes to take effect.
+* Cached configs: Some apps read config only at startup.
+* Ensure there are no trailing commas, broken JSON, or duplicated fields in your config file.
