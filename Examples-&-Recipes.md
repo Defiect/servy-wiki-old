@@ -37,7 +37,7 @@
 
 Servy can turn any app into a native Windows service. On this page you'll find examples for the most popular languages and frameworks, ready to run as background services.
 
-Services can be installed and configured easily through the Servy Desktop App or the PowerShell module, but this page focuses on real-world examples using the Servy CLI for automation, scripting, and CI/CD scenarios.
+Services can be installed and configured easily through the Servy Desktop App or the PowerShell module, but this page focuses on real-world examples using the Servy CLI for automation, scripting, and CI/CD pipelines.
 
 Once [installed](https://github.com/aelassas/servy/wiki/Installation-Guide), the CLI executable is available at:  
 ```
