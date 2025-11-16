@@ -9,7 +9,6 @@
 1. [Run a Rust App as a Service](#run-a-rust-app-as-a-service)
 1. [Run a C/C++ Compiled App Script as a Service](#run-a-cc-compiled-app-script-as-a-service)
 1. [Run a PHP App as a Service](#run-a-php-app-as-a-service)
-1. [Run a Perl Script as a Service](#run-a-perl-script-as-a-service)
 1. [Run a Ruby App as a Service](#run-a-ruby-app-as-a-service)
 1. [Run a Haskell App as a Service](#run-a-haskell-app-as-a-service)
 1. [Run a .NET App as a Service](#run-a-net-app-as-a-service)
@@ -23,6 +22,7 @@
 1. [Run an Elixir Script as a Service](#run-an-elixir-script-as-a-service)
 1. [Run an R Script as a Service](#run-an-r-script-as-a-service)
 1. [Run a Lua Script as a Service](#run-a-lua-script-as-a-service)
+1. [Run a Perl Script as a Service](#run-a-perl-script-as-a-service)
 1. [Tips & Notes](#tips--notes)
 
 ## Introduction
@@ -115,18 +115,6 @@ servy-cli install `
   --path="C:\php\php.exe" `
   --params="C:\apps\worker\queue-worker.php" `
   --startupDir="C:\apps\worker" `
-  --startupType="Automatic"
-```
-
-## Run a Perl Script as a Service
-
-```powershell
-servy-cli install `
-  --name="MyPerlService" `
-  --description="Perl Script" `
-  --path="C:\Perl64\bin\perl.exe" `
-  --params="C:\apps\perl-task\task.pl" `
-  --startupDir="C:\apps\perl-task" `
   --startupType="Automatic"
 ```
 
@@ -328,6 +316,18 @@ servy-cli install `
   --path="C:\Lua\5.4\lua.exe" `
   --params="C:\apps\lua\script.lua" `
   --startupDir="C:\apps\lua" `
+  --startupType="Automatic"
+```
+
+## Run a Perl Script as a Service
+
+```powershell
+servy-cli install `
+  --name="MyPerlService" `
+  --description="Perl Script" `
+  --path="C:\Perl64\bin\perl.exe" `
+  --params="C:\apps\perl-task\task.pl" `
+  --startupDir="C:\apps\perl-task" `
   --startupType="Automatic"
 ```
 
