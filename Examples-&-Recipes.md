@@ -24,6 +24,9 @@
 1. [Run a Lua Script as a Service](#run-a-lua-script-as-a-service)
 1. [Run a Perl Script as a Service](#run-a-perl-script-as-a-service)
 1. [Run an OCaml Script or App as a Service](#run-an-ocaml-script-or-app-as-a-service)
+1. [Run a Zig App as a Service](#run-a-zig-app-as-a-service)
+1. [Run a Pascal/Delphi App as a Service](#run-a-pascaldelphi-app-as-a-service)
+1. [Run a Fortran App as a Service](#run-a-fortran-app-as-a-service)
 1. [Tips & Notes](#tips--notes)
 1. [See Also](#see-also)
 
@@ -355,6 +358,36 @@ servy-cli install `
 ```
 
 This way, you can run either scripts or compiled OCaml apps as Windows services using Servy.
+
+## Run a Zig App as a Service
+```powershell
+servy-cli install `
+  --name="MyZigService" `
+  --description="Zig background worker" `
+  --path="C:\apps\zig\myapp.exe" `
+  --startupDir="C:\apps\zig" `
+  --startupType="Automatic"
+```
+
+## Run a Pascal/Delphi App as a Service
+```powershell
+servy-cli install `
+  --name="MyPascalService" `
+  --description="Delphi background app" `
+  --path="C:\apps\pascal\worker.exe" `
+  --startupDir="C:\apps\pascal" `
+  --startupType="Automatic"
+```
+
+## Run a Fortran App as a Service
+```powershell
+servy-cli install `
+  --name="MyFortranService" `
+  --description="Fortran computational service" `
+  --path="C:\apps\fortran\worker.exe" `
+  --startupDir="C:\apps\fortran" `
+  --startupType="Automatic"
+```
 
 ## Tips & Notes
 
