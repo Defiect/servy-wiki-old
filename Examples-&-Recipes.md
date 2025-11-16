@@ -9,7 +9,7 @@
 1. [Run a Go App as a Service](#run-a-go-app-as-a-service)
 1. [Run a Java JAR as a Service](#run-a-java-jar-as-a-service)
 1. [Run a Rust App as a Service](#run-a-rust-app-as-a-service)
-1. [Run a C/C++ Compiled App Script as a Service](#run-a-cc-compiled-app-script-as-a-service)
+1. [Run a C/C++ Compiled App as a Service](#run-a-cc-compiled-app-as-a-service)
 1. [Run a PHP App as a Service](#run-a-php-app-as-a-service)
 1. [Run a Ruby App as a Service](#run-a-ruby-app-as-a-service)
 1. [Run a Haskell App as a Service](#run-a-haskell-app-as-a-service)
@@ -139,7 +139,7 @@ servy-cli install `
   --startupType="Automatic"
 ```
 
-## Run a C/C++ Compiled App Script as a Service
+## Run a C/C++ Compiled App as a Service
 
 ```powershell
 servy-cli install `
