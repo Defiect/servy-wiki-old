@@ -378,7 +378,7 @@ servy-cli install `
   --startupType="Automatic"
 ```
 
-### Run an Elixir Script as a Service
+## Run an Elixir Script as a Service
 
 ```powershell
 servy-cli install `
@@ -391,7 +391,7 @@ servy-cli install `
 ```
 For Elixir, you can point `--params` to any `.exs` script or mix task.
 
-### Run an Erlang Script as a Service
+## Run an Erlang Script as a Service
 
 ```powershell
 servy-cli install `
