@@ -327,22 +327,26 @@ sequenceDiagram
     Service->>Restarter: Restart service
 ```
 
-
-
 ## Design Patterns
 
-The Servy architecture implements several well-established design patterns:
+The Servy architecture makes use of several well-known design patterns.
 
-| Pattern | Usage | Location |
-|---------|-------|----------|
-| MVVM | Separates the UI (View) from the business logic (Model) using a ViewModel. Extensively used in the Servy UI and Servy Manager projects for data binding and command handling. | `Servy/ViewModels`, `Servy/Models`, `Servy/MainWindow.xaml` |
-| Factory Method | Used for creating instances of `IServiceControllerWrapper`, `IProcessWrapper`, `IStreamWriter`, `ITimer`, and Dapper-based repository objects. Decouples client code from concrete implementations. | `Servy.Core/Services/ServiceManager.cs`, `Servy.Service/ProcessManagement/ProcessFactory.cs`, `Servy.Service/StreamWriters/StreamWriterFactory.cs`, `Servy.Service/Timers/TimerFactory.cs`, `Servy.Infrastructure/Repositories/RepositoryFactory.cs` |
-| Adapter | `ServiceControllerWrapper` adapts `System.ServiceProcess.ServiceController` to `IServiceControllerWrapper`. `RotatingStreamWriterAdapter` adapts `Servy.Core.IO.RotatingStreamWriter` to `IStreamWriter`. `TimerAdapter` adapts `System.Timers.Timer` to `ITimer`. Dapper-based repositories adapt raw SQL queries to strongly-typed DTOs. | `Servy.Core/Services/ServiceControllerWrapper.cs`, `Servy.Service/.../RotatingStreamWriterAdapter.cs`, `Servy.Service/Timers/TimerAdapter.cs`, `Servy.Infrastructure/Repositories/DapperRepositoryAdapter.cs` |
-| Singleton | The `StartOptionsParser` is a static class, providing a single point of access for parsing command-line arguments. | `Servy.Service/CommandLine/StartOptionsParser.cs` |
-| Strategy | The `Service` class uses various interfaces (`ILogger`, `IProcessFactory`, `IStreamWriterFactory`, `ITimerFactory`, `IPathValidator`) representing different strategies for logging, process creation, stream writing, timing, and path validation. Implementations can be swapped at runtime. Dapper repositories implement different query strategies depending on the data operation. | `Servy.Service/Service.cs`, `Servy.Infrastructure/Repositories/*` |
-| Observer | The `IProcessWrapper` defines events (`OutputDataReceived`, `ErrorDataReceived`, `Exited`) that allow other components to observe changes in the process state. | `Servy.Service/ProcessManagement/IProcessWrapper.cs` |
-| Dependency Injection | Constructors of many classes (e.g., `ServiceManager`, `ServiceCommands`, `Service`, repositories) take interfaces as parameters. This promotes loose coupling and testability. | Throughout `Servy.Core`, `Servy.Service`, `Servy.Infrastructure`, and `Servy` projects |
-| Repository | Provides an abstraction over the SQLite database. Encapsulates Dapper queries and commands, allowing the Core and Service layers to operate on strongly-typed objects without knowing SQL details. | `Servy.Infrastructure/Repositories/*` |
+Servy uses **MVVM** to separate the UI (View) from the business logic (Model) through ViewModels. This pattern is used heavily in both the Servy UI and the Servy Manager projects, especially for data binding and command handling. You can see this in the `Servy/ViewModels`, `Servy/Models`, and `Servy/MainWindow.xaml` files.
+
+The **Factory Method** pattern appears in many parts of the system. It is used to create instances of interfaces such as `IServiceControllerWrapper`, `IProcessWrapper`, `IStreamWriter`, `ITimer`, and the various Dapper-based repository objects. This helps keep client code decoupled from the actual implementations. Examples are located in `Servy.Core/Services/ServiceManager.cs`, `Servy.Service/ProcessManagement/ProcessFactory.cs`, `Servy.Service/StreamWriters/StreamWriterFactory.cs`, `Servy.Service/Timers/TimerFactory.cs`, and `Servy.Infrastructure/Repositories/RepositoryFactory.cs`.
+
+The **Adapter** pattern is used in multiple places to wrap system classes or internal utilities. For example, `ServiceControllerWrapper` adapts `System.ServiceProcess.ServiceController` to `IServiceControllerWrapper`. `RotatingStreamWriterAdapter` wraps `Servy.Core.IO.RotatingStreamWriter` behind the `IStreamWriter` interface. `TimerAdapter` adapts `System.Timers.Timer` to `ITimer`. The Dapper repositories also act as adapters by mapping raw SQL queries to strongly-typed DTOs. These can be found in files such as `Servy.Core/Services/ServiceControllerWrapper.cs`, `Servy.Service/.../RotatingStreamWriterAdapter.cs`, `Servy.Service/Timers/TimerAdapter.cs`, and `Servy.Infrastructure/Repositories/DapperRepositoryAdapter.cs`.
+
+Servy also uses the **Singleton** pattern. For example, `StartOptionsParser` is implemented as a static class, providing a single global entry point for parsing command-line arguments. This lives in `Servy.Service/CommandLine/StartOptionsParser.cs`.
+
+The **Strategy** pattern is used throughout the `Service` class. It depends on interfaces like `ILogger`, `IProcessFactory`, `IStreamWriterFactory`, `ITimerFactory`, and `IPathValidator`, each representing a different strategy for logging, process creation, stream writing, timing, or path validation. These strategies can be swapped at runtime. The Dapper repositories also use different query strategies depending on the data operation being performed. Relevant code is in `Servy.Service/Service.cs` and `Servy.Infrastructure/Repositories`.
+
+The architecture applies the **Observer** pattern as well. The `IProcessWrapper` interface defines events such as `OutputDataReceived`, `ErrorDataReceived`, and `Exited`, allowing other components to observe and react to changes in process state. This is implemented in `Servy.Service/ProcessManagement/IProcessWrapper.cs`.
+
+Servy employs **Dependency Injection** across many parts of the codebase. Constructors for classes like `ServiceManager`, `ServiceCommands`, `Service`, and repository classes take interfaces as parameters, promoting loose coupling and making the system easier to test. This approach is used across the `Servy.Core`, `Servy.Service`, `Servy.Infrastructure`, and `Servy` projects.
+
+Finally, the **Repository** pattern provides a clean abstraction over the SQLite database. Dapper queries and commands are wrapped inside repository classes, so the Core and Service layers operate on strongly-typed objects without needing to know any SQL details. These repositories are located in `Servy.Infrastructure/Repositories`.
+
 
 ## Unit Tests
 While developing Servy, I made sure to write unit tests for every project in the solution. These tests help keep the code stable, prevent regressions, and make it easier to add new features with confidence.
