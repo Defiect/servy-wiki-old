@@ -19,7 +19,6 @@
 1. [Run a WSL Bash Script as a Service](#run-a-wsl-bash-script-as-a-service)
 1. [Run a Julia Script as a Service](#run-a-julia-script-as-a-service)
 1. [Run a Dart Server or Script as a Service](#run-a-dart-server-or-script-as-a-service)
-1. [Run an Elixir Script as a Service](#run-an-elixir-script-as-a-service)
 1. [Run an R Script as a Service](#run-an-r-script-as-a-service)
 1. [Run a Lua Script as a Service](#run-a-lua-script-as-a-service)
 1. [Run a Perl Script as a Service](#run-a-perl-script-as-a-service)
@@ -289,18 +288,6 @@ servy-cli install `
   --path="C:\tools\dart-sdk\bin\dart.exe" `
   --params="C:\apps\dart\server.dart" `
   --startupDir="C:\apps\dart" `
-  --startupType="Automatic"
-```
-
-
-## Run an Elixir Script as a Service
-```powershell
-servy-cli install `
-  --name="MyElixirService" `
-  --description="Elixir background worker" `
-  --path="C:\Program Files\Elixir\bin\elixir.bat" `
-  --params="C:\apps\elixir\worker.exs" `
-  --startupDir="C:\apps\elixir" `
   --startupType="Automatic"
 ```
 
