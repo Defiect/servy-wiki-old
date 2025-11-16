@@ -5,6 +5,8 @@
 1. [Run a Node.js / Express App as a Service](#run-a-nodejs--express-app-as-a-service)
 1. [Run a Deno App as a Service](#run-a-deno-app-as-a-service)
 1. [Run a Bun App as a Service](#run-a-bun-app-as-a-service)
+1. [Run a Docker Container as a Service](#run-a-docker-container-as-a-service)
+1. [Run a Docker Compose Stack as a Service](#run-a-docker-compose-stack-as-a-service)
 1. [Run a Python Script as a Service](#run-a-python-script-as-a-service)
 1. [Run a Go App as a Service](#run-a-go-app-as-a-service)
 1. [Run a Java JAR as a Service](#run-a-java-jar-as-a-service)
@@ -93,6 +95,40 @@ servy-cli install `
 
 * Bun automatically detects whether the file is a script or server.
 * You can pass arguments like `--port 3000` in `--params` if needed.
+
+## Run a Docker Container as a Service
+
+```powershell
+servy-cli install `
+  --name="MyDockerService" `
+  --description="Docker container service" `
+  --path="C:\Program Files\Docker\Docker\resources\bin\docker.exe" `
+  --params="run --rm --name myapp -p 8080:80 myimage:latest" `
+  --startupDir="C:\Program Files\Docker\Docker\resources\bin" `
+  --startupType="Automatic"
+```
+
+**Notes:**
+
+* `--rm` ensures the container is cleaned up when it stops.
+* Adjust `-p` and `myimage:latest` as needed.
+
+## Run a Docker Compose Stack as a Service
+
+```powershell
+servy-cli install `
+  --name="MyDockerComposeService" `
+  --description="Docker Compose stack service" `
+  --path="C:\Program Files\Docker\Docker\resources\bin\docker-compose.exe" `
+  --params="-f C:\apps\mycompose\docker-compose.yml up" `
+  --startupDir="C:\apps\mycompose" `
+  --startupType="Automatic"
+```
+
+**Notes:**
+
+* This runs the entire `docker-compose.yml` stack as a background service.
+* You can add `-d` in `--params` if you want detached mode (recommended for services).
 
 ## Run a Python Script as a Service
 ```powershell
@@ -441,7 +477,6 @@ servy-cli install `
   --startupType="Automatic"
 ```
 For Erlang, the `-s` parameters start the desired module and function. Adjust according to your OTP app.
-
 
 ## Tips & Notes
 
