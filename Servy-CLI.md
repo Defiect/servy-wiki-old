@@ -259,14 +259,14 @@ Below is an example usage of the `install` command with a pre-launch script:
 ```
 
 ## Additional Commands
-* `uninstall` — Uninstall an existing service by name.
-* `start` — Start a Windows service by name.
-* `stop` — Stop a Windows service by name.
-* `restart` — Restart a Windows service by name.
-* `status` — Get a Windows service status by name.
-* `export` — Export a Servy Windows service configuration to a configuration file.
-* `import` — Import a Windows service configuration into Servy's database.
-* `version` — Show CLI version.
+* `uninstall`: Uninstall an existing service by name.
+* `start`: Start a Windows service by name.
+* `stop`: Stop a Windows service by name.
+* `restart`: Restart a Windows service by name.
+* `status`: Get a Windows service status by name.
+* `export`: Export a Servy Windows service configuration to a configuration file.
+* `import`: Import a Windows service configuration into Servy's database.
+* `version`: Show CLI version.
 
 ## Tips
 * Always run the CLI with Administrator privileges when executing commands that modify Windows services.
