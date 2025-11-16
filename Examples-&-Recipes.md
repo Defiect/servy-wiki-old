@@ -344,7 +344,7 @@ servy-cli install `
   --startupType="Automatic"
 ```
 
-If you compiled your OCaml code to a native executable (e.g., worker.exe), you can skip ocaml.exe and set --path directly to the executable:
+If you compiled your OCaml code to a native executable (e.g., `worker.exe`), you can skip `ocaml.exe` and set `--path` directly to the executable:
 ```powershell
 servy-cli install `
   --name="MyOCamlService" `
