@@ -51,7 +51,7 @@ servy-cli install `
   --startupType="Automatic"
 ```
 
-## Run a Rust or C++ App as a Service
+## Run a Rust App as a Service
 
 ```powershell
 servy-cli install `
@@ -59,6 +59,17 @@ servy-cli install `
   --description="Rust background service" `
   --path="C:\apps\rustsvc\rust_svc.exe" `
   --startupDir="C:\apps\rustsvc" `
+  --startupType="Automatic"
+```
+
+## Run a C/C++ Compiled App Script as a Service
+
+```powershell
+servy-cli install `
+  --name="MyCppService" `
+  --description="C++ Application" `
+  --path="C:\apps\cpp-service\service.exe" `
+  --startupDir="C:\apps\cpp-service" `
   --startupType="Automatic"
 ```
 
@@ -71,6 +82,30 @@ servy-cli install `
   --path="C:\php\php.exe" `
   --params="C:\apps\worker\queue-worker.php" `
   --startupDir="C:\apps\worker" `
+  --startupType="Automatic"
+```
+
+## Run a Perl Script as a Service
+
+```powershell
+servy-cli install `
+  --name="MyPerlService" `
+  --description="Perl Script" `
+  --path="C:\Perl64\bin\perl.exe" `
+  --params="C:\apps\perl-task\task.pl" `
+  --startupDir="C:\apps\perl-task" `
+  --startupType="Automatic"
+```
+
+## Run a Ruby App as a Service
+
+```powershell
+servy-cli install `
+  --name="MyRubyApp" `
+  --description="Ruby background app" `
+  --path="C:\Ruby32\bin\ruby.exe" `
+  --params="C:\apps\rubyapp\app.rb" `
+  --startupDir="C:\apps\rubyapp" `
   --startupType="Automatic"
 ```
 
@@ -142,5 +177,81 @@ When a script runs as a service, it can start immediately when Windows starts. I
 The main limitation is that Windows services cannot normally interact with the desktop. This means hotkeys, mouse actions, sending keystrokes and interacting with windows on the screen will not work when the script runs as a service. These kinds of features require a user session, so they only work if the script runs after login, for example through the Startup folder or the Task Scheduler with "run at logon".
 
 A service is useful when you want something to run early and silently with no user involved. But if your AutoHotkey script needs to press keys, respond to hotkeys, show windows or control applications on the screen, then running it as a service will not work well. In that case, starting it after login is the right option.
+
+## Run a VBScript as a Service
+
+```powershell
+servy-cli install `
+  --name="MyVBScript" `
+  --description="VBScript automation job" `
+  --path="C:\Windows\System32\cscript.exe" `
+  --params="C:\scripts\tasks\job.vbs" `
+  --startupDir="C:\scripts\tasks" `
+  --startupType="Automatic"
+```
+
+If you prefer wscript.exe (windowed, but still works as a service):
+
+```powershell
+servy-cli install `
+  --name="MyVBScript" `
+  --description="VBScript automation job" `
+  --path="C:\Windows\System32\wscript.exe" `
+  --params="C:\scripts\tasks\job.vbs" `
+  --startupDir="C:\scripts\tasks" `
+  --startupType="Automatic"
+```
+
+## Run a WSL Bash Script as a Service
+
+```powershell
+servy-cli install `
+  --name="MyWSLScript" `
+  --description="WSL Bash script service" `
+  --path="C:\Windows\System32\wsl.exe" `
+  --params="bash /home/user/scripts/run.sh" `
+  --startupDir="C:\Windows\System32" `
+  --startupType="Automatic"
+```
+
+If you need a specific distribution:
+
+```powershell
+servy-cli install `
+  --name="MyUbuntuWSLService" `
+  --description="WSL Ubuntu service job" `
+  --path="C:\Windows\System32\wsl.exe" `
+  --params="-d Ubuntu bash /home/user/app/start.sh" `
+  --startupDir="C:\Windows\System32" `
+  --startupType="Automatic"
+```
+
+## Run a Julia Script as a Service
+
+*(Used for ML jobs, analytics, long-running computation workers)*
+
+```powershell
+servy-cli install `
+  --name="MyJuliaService" `
+  --description="Julia analytics worker" `
+  --path="C:\Julia-1.10\bin\julia.exe" `
+  --params="C:\apps\julia\worker.jl" `
+  --startupDir="C:\apps\julia" `
+  --startupType="Automatic"
+```
+
+## Run a Dart Server or Script as a Service
+
+*(Shelf web services, background workers, API servers, etc.)*
+
+```powershell
+servy-cli install `
+  --name="MyDartService" `
+  --description="Dart backend service" `
+  --path="C:\tools\dart-sdk\bin\dart.exe" `
+  --params="C:\apps\dart\server.dart" `
+  --startupDir="C:\apps\dart" `
+  --startupType="Automatic"
+```
 
 **Tip:** You can view and manage all installed services visually using [Servy Manager](https://github.com/aelassas/servy/wiki/Servy-Manager), or automate deployments via [Servy CLI](https://github.com/aelassas/servy/wiki/Servy-CLI).
