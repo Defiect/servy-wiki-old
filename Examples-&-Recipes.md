@@ -1,7 +1,7 @@
 ## Table of Contents
 
 1. [Introduction](#introduction)
-1. [Note on `--params` Usage](#note-on--params-usage)
+1. [Note on `--params` Usage](note-on---params-usage)
 1. [Run a Node.js / Express App as a Service](#run-a-nodejs--express-app-as-a-service)
 1. [Run a Python Script as a Service](#run-a-python-script-as-a-service)
 1. [Run a Go App as a Service](#run-a-go-app-as-a-service)
