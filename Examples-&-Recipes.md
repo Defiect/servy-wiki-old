@@ -389,12 +389,9 @@ servy-cli install `
   --startupDir="C:\apps\elixir" `
   --startupType="Automatic"
 ```
+For Elixir, you can point `--params` to any `.exs` script or mix task.
 
-**Notes:**
-
-* For Elixir, you can point `--params` to any `.exs` script or mix task.
-
-### Run an Erlang Script or App as a Service
+### Run an Erlang Script as a Service
 
 ```powershell
 servy-cli install `
@@ -405,9 +402,7 @@ servy-cli install `
   --startupDir="C:\apps\erlang" `
   --startupType="Automatic"
 ```
-
-**Notes:**
-* For Erlang, the `-s` parameters start the desired module and function. Adjust according to your OTP app.
+For Erlang, the `-s` parameters start the desired module and function. Adjust according to your OTP app.
 
 
 ## Tips & Notes
