@@ -23,6 +23,7 @@
 1. [Run an R Script as a Service](#run-an-r-script-as-a-service)
 1. [Run a Lua Script as a Service](#run-a-lua-script-as-a-service)
 1. [Run a Perl Script as a Service](#run-a-perl-script-as-a-service)
+1. [Run an OCaml Script or App as a Service](#run-an-ocaml-script-or-app-as-a-service)
 1. [Tips & Notes](#tips--notes)
 1. [See Also](#see-also)
 
@@ -331,6 +332,29 @@ servy-cli install `
   --startupDir="C:\apps\perl-task" `
   --startupType="Automatic"
 ```
+
+## Run an OCaml Script or App as a Service
+```powershell
+servy-cli install `
+  --name="MyOCamlService" `
+  --description="OCaml background worker" `
+  --path="C:\OCaml\bin\ocaml.exe" `
+  --params="C:\apps\ocaml\worker.ml" `
+  --startupDir="C:\apps\ocaml" `
+  --startupType="Automatic"
+```
+
+If you compiled your OCaml code to a native executable (e.g., worker.exe), you can skip ocaml.exe and set --path directly to the executable:
+```powershell
+servy-cli install `
+  --name="MyOCamlService" `
+  --description="OCaml compiled worker" `
+  --path="C:\apps\ocaml\worker.exe" `
+  --startupDir="C:\apps\ocaml" `
+  --startupType="Automatic"
+```
+
+This way, you can run either scripts or compiled OCaml apps as Windows services using Servy.
 
 ## Tips & Notes
 
