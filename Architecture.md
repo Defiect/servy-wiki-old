@@ -331,7 +331,7 @@ sequenceDiagram
 
 The Servy architecture makes use of several well-known design patterns.
 
-Servy uses **MVVM** to separate the UI (View) from the business logic (Model) through ViewModels. This pattern is used heavily in both the Servy UI and the Servy Manager projects, especially for data binding and command handling. You can see this in the `Servy/ViewModels`, `Servy/Models`, and `Servy/MainWindow.xaml` files.
+Servy uses **MVVM** to separate the UI (View) from the business logic (Model) through ViewModels. This pattern is used heavily in both the Servy UI and the Servy Manager projects, especially for data binding and command handling.
 
 The **Factory Method** pattern appears in many parts of the system. It is used to create instances of interfaces such as `IServiceControllerWrapper`, `IProcessWrapper`, `IStreamWriter`, `ITimer`, and the various Dapper-based repository objects. This helps keep client code decoupled from the actual implementations.
 
