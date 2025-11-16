@@ -21,7 +21,7 @@ Use the sidebar to browse installation guides, configuration options, and more.
 * Redirect stdout and stderr to log files with automatic size-based rotation.
 * Prevent orphaned and zombie processes with improved lifecycle management and resource cleanup.
 * Monitor and manage services in real time.
-* Compatible with Windows 7–11 x64 and Windows Server editions.
+* Compatible with Windows 7-11 x64 and Windows Server editions.
 
 ## Who is it for?
 
