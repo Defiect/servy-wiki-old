@@ -17,7 +17,7 @@ Servy can be installed and managed programmatically, making it suitable for auto
 ## 1. Installation Options
 
 ### 1.1 Manual Download & Silent Install
-**.NET 8 version (x64)**  
+**.NET 10 version (x64)**  
 ```
 https://github.com/aelassas/servy/releases/download/v1.9/servy-1.9-x64-installer.exe
 ```
