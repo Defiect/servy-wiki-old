@@ -1,13 +1,16 @@
 ## Table of Contents
-- [Requirements](#requirements)
-  - [.NET 10.0+ Version](#net-100-version)
-  - [.NET Framework 4.8 Version](#net-framework-48-version)
-- [Installation Options](#installation-options)
-  - [Quick Install](#quick-install)
-  - [Manual Download and Install](#manual-download-and-install)
-    - [Silent Install](#silent-install)
-    - [Silent Uninstall](#silent-uninstall)
-- [Antivirus and Microsoft Defender Exclusion](#antivirus-and-microsoft-defender-exclusion)
+1.[Introduction](#introduction)
+1.[Requirements](#requirements)
+  1.[.NET 10.0+ Version](#net-100-version)
+  1.[.NET Framework 4.8 Version](#net-framework-48-version)
+1.[Installation Options](#installation-options)
+  1.[Quick Install](#quick-install)
+  1.[Manual Download and Install](#manual-download-and-install)
+    1.[Silent Install](#silent-install)
+    1.[Silent Uninstall](#silent-uninstall)
+1.[Antivirus and Microsoft Defender Exclusion](#antivirus-and-microsoft-defender-exclusion)
+
+## Introduction
 
 Servy is available in two versions to support different Windows environments, ensuring maximum compatibility:
 * .NET 10.0+ version: `servy-x.x-x64-installer.exe`
