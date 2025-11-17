@@ -1,14 +1,14 @@
 ## Table of Contents
-1.[Introduction](#introduction)
-1.[Requirements](#requirements)
-  1.[.NET 10.0+ Version](#net-100-version)
-  1.[.NET Framework 4.8 Version](#net-framework-48-version)
-1.[Installation Options](#installation-options)
-  1.[Quick Install](#quick-install)
-  1.[Manual Download and Install](#manual-download-and-install)
-    1.[Silent Install](#silent-install)
-    1.[Silent Uninstall](#silent-uninstall)
-1.[Antivirus and Microsoft Defender Exclusion](#antivirus-and-microsoft-defender-exclusion)
+1. [Introduction](#introduction)
+1. [Requirements](#requirements)
+  1. [.NET 10.0+ Version](#net-100-version)
+  1. [.NET Framework 4.8 Version](#net-framework-48-version)
+1. [Installation Options](#installation-options)
+  1. [Quick Install](#quick-install)
+  1. [Manual Download and Install](#manual-download-and-install)
+    1. [Silent Install](#silent-install)
+    1. [Silent Uninstall](#silent-uninstall)
+1. [Antivirus and Microsoft Defender Exclusion](#antivirus-and-microsoft-defender-exclusion)
 
 ## Introduction
 
