@@ -479,9 +479,10 @@ For Erlang, the `-s` parameters start the desired module and function. Adjust ac
 
 ## Tips & Notes
 
-**Tip:** You can view and manage all installed services visually using [Servy Manager](https://github.com/aelassas/servy/wiki/Servy-Manager), or automate deployments via [Servy CLI](https://github.com/aelassas/servy/wiki/Servy-CLI) or [Servy PowerShell Module](./Servy-PowerShell-Module).
+**Tip:** You can view and manage all installed services visually using Servy Manager, or automate deployments via Servy CLI or Servy PowerShell Module.
 
 ## See Also
+* [Installation Guide](./Installation-Guide)
 * [Overview](./Overview)
 * [Servy CLI](./Servy-CLI)
 * [Servy PowerShell Module](./Servy-PowerShell-Module)
