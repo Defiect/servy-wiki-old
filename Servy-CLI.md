@@ -64,6 +64,10 @@ Copyright © 2025 Akram El Assas. All rights reserved.
 
   -n, --name                    Required. Unique service name to install.
 
+  --displayName                 The human-readable name shown in the Windows 
+                                Services console (services.msc). If left
+                                empty, the service name will be used instead.
+
   -d, --description             Description of the service.
 
   -p, --path                    Required. Path to the executable process.
