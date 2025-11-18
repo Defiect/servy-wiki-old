@@ -3,6 +3,7 @@
 1. Open **Servy** as administrator.  
 2. Fill in the service details:  
    - **Service Name** – required  
+   - **Service Display Name** – optional (The human-readable name shown in the Windows Services console (services.msc). If left empty, the service name will be used instead.)
    - **Description** – optional  
    - **Startup Type** – optional  
    - **Process Path** – required (path to executable)  
