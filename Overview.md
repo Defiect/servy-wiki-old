@@ -8,7 +8,7 @@ The following figures illustrate the key parts of the desktop app, Manager app, 
 
 This tab lets you configure the main service properties such as name, description, executable path, startup directory, and startup type.
 
-<img alt="servy-config-main" src="https://github.com/user-attachments/assets/92a62938-73be-4c06-b277-b4c7e9c95fe2" />
+<img alt="servy-config-main-3 6" src="https://github.com/user-attachments/assets/457959d5-a03f-4135-8a6f-b023820678af" />
 
 ### Recovery
 
