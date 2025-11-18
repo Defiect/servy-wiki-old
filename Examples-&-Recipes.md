@@ -2,7 +2,7 @@
 
 1. [Introduction](#introduction)
 1. [Note on `--params` Usage](#note-on---params-usage)
-1. [Run a Node.js / Express App as a Service](#run-a-nodejs--express-app-as-a-service)
+1. [Run a Node.js / Next.js / Express App as a Service](#run-a-nodejs--nextjs--express-app-as-a-service)
 1. [Run a Deno App as a Service](#run-a-deno-app-as-a-service)
 1. [Run a Bun App as a Service](#run-a-bun-app-as-a-service)
 1. [Run a Docker Container as a Service](#run-a-docker-container-as-a-service)
@@ -52,7 +52,7 @@ C:\Program Files\Servy\servy-cli.exe
 
 
 
-## Run a Node.js / Express App as a Service
+## Run a Node.js / Next.js / Express App as a Service
 ```powershell
 servy-cli install `
   --name="MyNodeApp" `
