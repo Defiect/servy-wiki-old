@@ -54,11 +54,6 @@ Install-ServyService `
   -StartupDir "C:\Program Files\Wexflow Server\Wexflow.Server" `
   -Params "Wexflow.Server.dll" `
   -StartupType "Automatic" `
-  -EnableHealth `
-  -HeartbeatInterval 5 `
-  -MaxFailedChecks 1 `
-  -MaxRestartAttempts 2 `
-  -RecoveryAction RestartService
 ```
 
 ### Export Service Configuration
