@@ -62,6 +62,34 @@ servy-cli install `
   --startupDir="C:\apps\myapp" `
   --startupType="Automatic"
 ```
+
+Run an npm script (`npm start`) as a Service:
+```powershell
+servy-cli install `
+  --name="MyNodeApp" `
+  --description="Node.js App via npm" `
+  --path="C:\Program Files\nodejs\npm.cmd" `
+  --params="start" `
+  --startupDir="C:\apps\myapp" `
+  --startupType="Automatic"
+```
+
+Run a Next.js Production App as a Service:
+```powershell
+servy-cli install `
+  --name="MyNextApp" `
+  --description="Next.js App" `
+  --path="C:\Program Files\nodejs\npm.cmd" `
+  --params="start" `
+  --startupDir="C:\apps\myapp" `
+  --startupType="Automatic"
+```
+This runs:
+```
+npm start -> next start
+```
+which is the correct way to run Next.js in production.
+
 ## Run a Deno App as a Service
 
 ```powershell
