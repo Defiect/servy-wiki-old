@@ -17,7 +17,7 @@ Use the sidebar to browse installation guides, configuration options, and more.
 * Modern, user-friendly UI: Real-time monitoring with CPU & RAM usage, logs, and status tracking for all services.
 * Full CLI and PowerShell support: Automate service management in scripts, CI/CD pipelines, or batch deployments.
 * Set service name, description, startup type, priority, environment variables, dependencies, and parameters.
-* Run services as Local System, local user, domain account, or DOMAIN\gMSA$ for Group Managed Service Accounts.
+* Run services as Local System, local or domain accounts, Active Directory accounts, or gMSAs
 * Redirect stdout and stderr to log files with automatic size-based rotation.
 * Prevent orphaned and zombie processes with improved lifecycle management and resource cleanup.
 * Monitor and manage services in real time.
