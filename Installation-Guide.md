@@ -90,6 +90,9 @@ Start-Process -FilePath ".\servy-1.9-x64-installer.exe" -ArgumentList '/VERYSILE
 
 # For .NET Framework 4.8
 Start-Process -FilePath ".\servy-1.9-net48-x64-installer.exe" -ArgumentList '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP- /CLOSEAPPLICATIONS /NOCANCEL' -Verb RunAs -Wait
+
+# Refresh PATH in current session
+$env:Path = [Environment]::GetEnvironmentVariable("Path", "Machine")
 ```
 
 You need to wait a little while for Servy to finish installing.
