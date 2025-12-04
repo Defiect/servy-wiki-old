@@ -22,7 +22,6 @@ Passwords are securely encrypted using AES with a key and IV protected via Windo
 * Specify the export file path and confirm
 
 ## CLI
-* Navigate to the directory containing **servy-cli.exe**
 * Run the following command to export in XML format:
   ```
   .\servy-cli.exe export -n MyRegisteredService -c xml -p "C:\MyRegisteredService.xml"
@@ -204,7 +203,6 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
 If valid, the configuration is  displayed in the UI. If the service is installed, the configuration is persisted in the database.
 
 ## CLI
-* Navigate to the directory containing **servy-cli.exe**
 * Run the following command to import in XML format:
   ```
   .\servy-cli.exe import -c xml -p "C:\MyRegisteredService.xml"
