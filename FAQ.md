@@ -62,7 +62,7 @@ Yes, you can configure both arguments and working directory for the post-launch 
 Yes, the post-launch process runs independently of the main service process.
 
 ## Can Servy send notifications or emails on service failures or restarts?  
-Yes, Servy can generate [notifications](https://github.com/aelassas/servy/wiki/Service-Event-Notifications) and send emails when an error occurs, helping you stay informed about service health without constantly checking logs.
+Yes, Servy can generate notifications and send emails when an error occurs, helping you stay informed about service health without constantly checking logs.
 
 ## Does Servy support running services under custom user accounts?  
 Yes, you can run a service under LocalSystem, domain accounts, AD, gMSA, or any custom user account with the required permissions.
