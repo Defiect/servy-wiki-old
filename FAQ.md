@@ -55,17 +55,17 @@ Servy waits for a configurable timeout (default 10 seconds) to ensure the main p
 ## What happens if the service stops while the post-launch process is waiting?  
 Servy uses a cancellation token tied to the service lifecycle. If the service stops before the post-launch process runs, the wait is canceled and the post-launch process will not run.
 
-## Can I pass arguments and environment variables to the post-launch process?
-Yes, you can configure both arguments and working directory for the post-launch process. Environment variables are expanded before execution.
+## Can I pass arguments to the post-launch process?
+Yes, you can configure both arguments and working directory for the post-launch process.
 
 ## Can I use post-launch for long-running scripts?
 Yes, the post-launch process runs independently of the main service process.
 
 ## Can Servy send notifications or emails on service failures or restarts?  
-Yes, Servy can generate notifications and send emails when an error occurs, helping you stay informed about service health without constantly checking logs.
+Yes, Servy can generate [notifications](https://github.com/aelassas/servy/wiki/Service-Event-Notifications) and send emails when an error occurs, helping you stay informed about service health without constantly checking logs.
 
 ## Does Servy support running services under custom user accounts?  
-Yes, you can run a service under LocalSystem, gMSA, or any custom user account with the required permissions.
+Yes, you can run a service under LocalSystem, domain accounts, AD, gMSA, or any custom user account with the required permissions.
 
 ## Can I use Servy in automated deployments (CI/CD)?  
 Absolutely. Servy provides a CLI and a PowerShell module, making it easy to script service installation and configuration as part of automated workflows.
@@ -74,7 +74,7 @@ Absolutely. Servy provides a CLI and a PowerShell module, making it easy to scri
 Yes, Servy Manager includes a log viewer with filtering and search, so you can quickly diagnose issues without leaving the app.
 
 ## How does Servy handle child processes?  
-On .NET 8+, Servy can terminate the entire process tree when stopping or restarting a service. On .NET Framework 4.8, it uses WMI to recursively kill child processes.
+On .NET 10+, Servy can terminate the entire process tree when stopping or restarting a service. On .NET Framework 4.8, it uses WMI to recursively kill all child processes.
 
 ## What happens if I uninstall Servy?  
 Services installed with Servy remain registered in Windows until you explicitly uninstall them. You can remove them safely through Servy Manager or CLI.
@@ -87,4 +87,4 @@ If a service is already installed, you can update its configuration, such as des
 
 
 ## How does Servy stops the app?
-If the child process is a console app, Servy sends a Ctrl+C signal to stop it gracefully. It waits 10 seconds for the process to exit; if it doesn’t, Servy forces a kill of the entire process tree. If the child process is not a console app, Ctrl+C is not sent. Servy attempts a graceful shutdown by closing the app, waits 10 seconds, and then forces a kill of the entire process tree if it hasn’t exited.
+If the child process is a console app, Servy sends a `Ctrl+C` signal to stop it gracefully. It waits 10 seconds for the process to exit; if it doesn't, Servy forces a kill of the entire process tree. If the child process is not a console app, `Ctrl+C` is not sent. Servy attempts a graceful shutdown by closing the app, waits 10 seconds, and then forces a kill of the entire process tree if it hasn't exited.
