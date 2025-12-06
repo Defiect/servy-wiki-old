@@ -143,9 +143,8 @@ Copyright © 2025 Akram El Assas. All rights reserved.
 
   --user                        The service account username (e.g., .\username,
                                 DOMAIN\username, or DOMAIN\gMSA$ for Group Managed
-                                Service Accounts). Make sure to grant read and write access 
-                                on C:\ProgramData\Servy to NT AUTHORITY\NetworkService, 
-                                NT AUTHORITY\LocalService, or whichever account runs 
+                                Service Accounts). Make sure to grant write access 
+                                on %ProgramData%\Servy to whichever account runs 
                                 the service.
 
   --password                    The service account password.
