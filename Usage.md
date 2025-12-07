@@ -1,6 +1,6 @@
 ## Running an Executable as a Service
 
-1. Open **Servy** as administrator.  
+1. Open **Servy**.  
 2. Fill in the service details:  
    - **Service Name** – required  
    - **Service Display Name** – optional (The human-readable name shown in the Windows Services console (services.msc). If left empty, the service name will be used instead.)
