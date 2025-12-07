@@ -38,10 +38,10 @@ You can set up recovery actions (restart, stop, or run a failure program) to aut
   --params="C:\Apps\App\index.js" `
   --startupType="Automatic" `
   --enableHealth `
-  --heartbeatInterval=10 `
-  --maxFailedChecks=3 `
+  --heartbeatInterval="10" `
+  --maxFailedChecks="3" `
   --recoveryAction="RestartService" `
-  --maxRestartAttempts=5 `
+  --maxRestartAttempts="5" `
 ```
 
 **Tip:** Combining health monitoring with service dependencies and pre-launch scripts ensures your services start reliably and automatically recover from failures.
