@@ -87,6 +87,7 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
 | 2     | Automatic | The service starts automatically by the Service Control Manager during system startup. |
 | 3     | Manual    | The service must be started manually by the user or an application. |
 | 4     | Disabled  | The service is disabled and cannot be started. |
+| 5     | AutomaticDelayedStart| The service starts automatically, but with a delay after other auto-start services. |
 
 ### Priority
 
