@@ -18,7 +18,7 @@ Servy includes **built-in health monitoring** to ensure that your services are r
 
 You can set up recovery actions (restart, stop, or run a failure program) to automatically handle process crashes and failed health checks.
 
-<img alt="servy-config-recovery" src="https://github.com/user-attachments/assets/24174f43-b3d5-4ed1-9364-1c2c67a88b20" />  
+<img alt="servy-config-recovery-3 2" src="https://github.com/user-attachments/assets/93203dfd-013b-41ee-b48d-9dd8acf58da0" />
 
 ## CLI Options
 
@@ -31,17 +31,17 @@ You can set up recovery actions (restart, stop, or run a failure program) to aut
 ## CLI Example
 ```powershell
 .\servy-cli install `
-  --name "My NodeJS Service" `
-  --description "My NodeJS Server" `
-  --path "C:\Program Files\nodejs\node.exe" `
-  --startupDir "C:\Apps\App" `
-  --params "C:\Apps\App\index.js" `
-  --startupType Automatic `
+  --name="My NodeJS Service" `
+  --description="My NodeJS Server" `
+  --path="C:\Program Files\nodejs\node.exe" `
+  --startupDir="C:\Apps\App" `
+  --params="C:\Apps\App\index.js" `
+  --startupType="Automatic" `
   --enableHealth `
-  --heartbeatInterval 10 `
-  --maxFailedChecks 3 `
-  --recoveryAction RestartService `
-  --maxRestartAttempts 5 `
+  --heartbeatInterval=10 `
+  --maxFailedChecks=3 `
+  --recoveryAction="RestartService" `
+  --maxRestartAttempts=5 `
 ```
 
 **Tip:** Combining health monitoring with service dependencies and pre-launch scripts ensures your services start reliably and automatically recover from failures.
