@@ -33,19 +33,19 @@ The pre-launch script is executed **synchronously**. If it fails or times out (a
 
 ```powershell
 .\servy-cli install `
-  -n MyService `
-  -d "Runs app with dynamic config" `
-  -p "C:\Apps\App\App.exe" `
-  --startupDir "C:\Apps\App" `
-  --params "--mode=production" `
-  --preLaunchPath "C:\Scripts\GenerateConfig.ps1" `
-  --preLaunchStartupDir "C:\Scripts" `
-  --preLaunchParams "-VaultUrl https://vault.example.com -SecretName AppSecrets" `
-  --preLaunchEnv "ENV=production;API_KEY=abcdef123" `
-  --preLaunchStdout "C:\Logs\prelaunch_stdout.log" `
-  --preLaunchStderr "C:\Logs\prelaunch_stderr.log" `
-  --preLaunchTimeout "60" `
-  --preLaunchRetryAttempts "2" `
+  -n="MyService" `
+  -d="Runs app with dynamic config" `
+  -p="C:\Apps\App\App.exe" `
+  --startupDir="C:\Apps\App" `
+  --params="--mode=production" `
+  --preLaunchPath="C:\Scripts\GenerateConfig.ps1" `
+  --preLaunchStartupDir="C:\Scripts" `
+  --preLaunchParams="-VaultUrl https://vault.example.com -SecretName AppSecrets" `
+  --preLaunchEnv="ENV=production;API_KEY=abcdef123" `
+  --preLaunchStdout="C:\Logs\prelaunch_stdout.log" `
+  --preLaunchStderr="C:\Logs\prelaunch_stderr.log" `
+  --preLaunchTimeout="60" `
+  --preLaunchRetryAttempts="2" `
   --preLaunchIgnoreFailure `
 ```
 
@@ -64,12 +64,12 @@ The pre-launch script is executed **synchronously**. If it fails or times out (a
 
 ```powershell
 .\servy-cli install `
-  -n MyService `
-  -d "Runs app with dynamic config" `
-  -p "C:\Apps\App\App.exe" `
-  --startupDir "C:\Apps\App" `
-  --params "--mode=production" `
-  --postLaunchPath "C:\Scripts\Notify.ps1" `
-  --postLaunchStartupDir "C:\Scripts" `
-  --postLaunchParams "-VaultUrl https://vault.example.com -SecretName AppSecrets" `
+  -n="MyService" `
+  -d="Runs app with dynamic config" `
+  -p="C:\Apps\App\App.exe" `
+  --startupDir="C:\Apps\App" `
+  --params="--mode=production" `
+  --postLaunchPath="C:\Scripts\Notify.ps1" `
+  --postLaunchStartupDir="C:\Scripts" `
+  --postLaunchParams="-VaultUrl https://vault.example.com -SecretName AppSecrets" `
 ```
