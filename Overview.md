@@ -16,7 +16,7 @@ This tab lets you configure the main service properties such as name, descriptio
 
 ### Logging
 
-This tab lets you configure `stdout/stderr` logging, including size-based log rotation, the maximum number of rotated log files to retain, and additional options such as enabling debug logs.
+This tab lets you configure `stdout`/`stderr` logging, including size-based log rotation, the maximum number of rotated log files to retain, and additional options such as enabling debug logs.
 
 <img alt="servy-config-logging-4 0" src="https://github.com/user-attachments/assets/e861818a-79d0-46f4-9cf2-ea240ea5edcb" />
 
