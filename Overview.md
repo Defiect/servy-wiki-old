@@ -8,7 +8,17 @@ The following figures illustrate the key parts of the desktop app, Manager app, 
 
 This tab lets you configure the main service properties such as name, description, executable path, startup directory, and startup type.
 
+<!--
 <img alt="servy-config-main-3 7" src="https://github.com/user-attachments/assets/d5bb49eb-fefd-4e15-9c48-871a95d228a6" />
+-->
+
+<img alt="servy-config-main-4 0" src="https://github.com/user-attachments/assets/2c3d1fe6-369e-42f6-ac3b-ce36165205b8" />
+
+### Logging
+
+This tab lets you configure `stdout/stderr` logging, including size-based log rotation, the maximum number of rotated log files to retain, and additional options such as enabling debug logs.
+
+<img alt="servy-config-logging-4 0" src="https://github.com/user-attachments/assets/e861818a-79d0-46f4-9cf2-ea240ea5edcb" />
 
 ### Recovery
 
