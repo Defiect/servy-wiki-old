@@ -48,7 +48,7 @@ You can also run the service under: 
 
 <img alt="servy-config-logon-3 2-2" src="https://github.com/user-attachments/assets/626cac3d-e3d6-4eb3-afde-20b67376910d" />
 
-**Important:** Make sure to grant **full access** on `%ProgramData%\Servy` to `NT AUTHORITY\NetworkService`, `NT AUTHORITY\LocalService`, or whichever account runs the service.
+**Important:** Make sure to grant **write access** on `%ProgramData%\Servy` to whichever account runs the service.
 
 ### Pre-Launch
 
