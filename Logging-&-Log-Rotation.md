@@ -37,6 +37,7 @@ The Logging tab lets you configure `stdout`/`stderr` logging, including size-bas
 - `--stderr` – Path to stderr log file.  
 - `--enableRotation` – Enable log rotation.  
 - `--rotationSize` – Log rotation size in Megabytes (MB).  
+- `--maxRotations` - Maximum rotated log files to retain. Set to `0` for unlimited.
 
 ### CLI Example
 ```powershell
@@ -52,6 +53,7 @@ The Logging tab lets you configure `stdout`/`stderr` logging, including size-bas
   --stderr="C:\Apps\App\stderr.log" `
   --enableRotation `
   --rotationSize="10"
+  --maxRotations="5"
 ```
 
 **Tip:** Combine log rotation with health monitoring and pre-launch scripts to maintain robust service management and avoid disk space issues.
