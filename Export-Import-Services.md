@@ -52,8 +52,12 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
 | Priority | int? | No | Process priority of the service (integer value from [Priority](#priority) table). |
 | StdoutPath | string? | No | Optional path for the standard output log. |
 | StderrPath | string? | No | Optional path for the standard error log. |
-| EnableRotation | bool? | No | Whether log rotation is enabled. |
+| EnableRotation | bool? | No | Whether size-based log rotation is enabled. |
 | RotationSize | int? | No | Maximum size of the log file in bytes before rotation. |
+| EnableDateRotation | bool? | No | Whether date-based log rotation is enabled. |
+| DateRotationType | int? | No | Date rotation type. (integer value from [DateRotationType](#daterotationtype) table). |
+| MaxRotations| int? | No | Max log files to keep. Set to `0` for unlimited. |
+| EnableDebugLogs | bool? | No | Whether to enable debug logs in event log. Not recommended on production environments, as these logs may contain sensitive data. |
 | EnableHealthMonitoring | bool? | No | Whether health monitoring is enabled. |
 | HeartbeatInterval | int? | No | Heartbeat interval in seconds for health monitoring. |
 | MaxFailedChecks | int? | No | Maximum number of consecutive failed health checks before triggering recovery. |
@@ -99,6 +103,15 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
 | 3     | AboveNormal | The process has above normal priority, higher than normal but lower than high. |
 | 4     | High        | The process has high priority, it receives more CPU time compared to normal priority. |
 | 5     | RealTime    | The process has real-time priority, the highest priority. Use with caution as it can monopolize CPU resources and starve other processes. |
+
+
+### DateRotationType
+
+| Value | Name      | Description |
+|-------|-----------|-------------|
+| 0     | Daily | Rotates the log file once per calendar day (UTC). |
+| 1     | Weekly    | Rotates the log file once per calendar week (UTC). |
+| 2     | Monthly | Rotates the log file once per calendar month (UTC). |
 
 ### RecoveryAction
 
