@@ -23,9 +23,9 @@ Servy assigns specific **Event IDs** to distinguish between types of service log
 
 ## Logging Settings
 
-The Logging tab lets you configure `stdout`/`stderr` logging, including size-based log rotation, the maximum number of rotated log files to retain, and additional options such as enabling debug logs.
+The Logging tab lets you configure `stdout`/`stderr` logging, including size-based log rotation, date-based log rotation, the maximum number of rotated log files to retain, and additional options such as enabling debug logs.
 
-<img alt="servy-config-logging-4 0" src="https://github.com/user-attachments/assets/e861818a-79d0-46f4-9cf2-ea240ea5edcb" />
+<img alt="servy-config-logging-4 0-2" src="https://github.com/user-attachments/assets/0aa10551-e113-4a54-9ecb-ca56a4c2d681" />
 
 - **Stdout/Stderr File Paths** – optional. Specify paths for standard output and error logs.  
 - **Rotation Size** – optional. Maximum log file size in Megabytes (MB). Must be greater than 1 MB. When the limit is reached, logs are rotated automatically.
