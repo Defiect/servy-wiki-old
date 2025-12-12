@@ -35,8 +35,10 @@ The Logging tab lets you configure `stdout`/`stderr` logging, including size-bas
 
 - `--stdout` – Path to stdout log file.  
 - `--stderr` – Path to stderr log file.  
-- `--enableRotation` – Enable log rotation.  
+- `--enableSizeRotation` – Enable size-based log rotation.  
 - `--rotationSize` – Log rotation size in Megabytes (MB).  
+- `--enableDateRotation` – Enable date-based log rotation.  
+- `--dateRotationType` – Date rotation type (Daily, Weekly, Monthly).
 - `--maxRotations` - Maximum rotated log files to retain. Set to `0` for unlimited.
 
 ### CLI Example
@@ -51,7 +53,7 @@ The Logging tab lets you configure `stdout`/`stderr` logging, including size-bas
   --priority="Normal" `
   --stdout="C:\Apps\App\stdout.log" `
   --stderr="C:\Apps\App\stderr.log" `
-  --enableRotation `
+  --enableSizeRotation `
   --rotationSize="10"
   --maxRotations="5"
 ```
