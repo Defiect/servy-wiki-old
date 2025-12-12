@@ -18,7 +18,7 @@ Use the sidebar to browse installation guides, configuration options, and more.
 * Full CLI and PowerShell support: Automate service management in scripts, CI/CD pipelines, or batch deployments.
 * Set service name, description, startup type, priority, environment variables, dependencies, and parameters.
 * Run services as Local System, local or domain accounts, Active Directory accounts, or gMSAs.
-* Redirect stdout and stderr to log files with automatic size-based rotation.
+* Redirect stdout and stderr to log files with automatic size-based and date-based rotations.
 * Prevent orphaned and zombie processes with improved lifecycle management and resource cleanup.
 * Monitor and manage services in real time.
 * Compatible with Windows 7-11 x64 and Windows Server editions.
