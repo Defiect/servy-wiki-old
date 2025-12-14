@@ -24,7 +24,7 @@
 
 Servy is a Windows application that lets you run any executable as a Windows service through a simple CLI or GUI interface. It provides a reliable, fully managed solution to automate app startup, monitor running processes, and ensure background execution on Windows platforms ranging from Windows 7 SP1 up to Windows 11 and Windows Server editions.
 
-Designed as an open-source alternative to NSSM and FireDaemon Pro, Servy is built entirely in C# for simplicity, transparency, and seamless integration into your workflows and automation pipelines.
+Designed as an alternative to NSSM, WinSW and FireDaemon Pro, Servy is built entirely in C# for simplicity, transparency, and seamless integration into your workflows and automation pipelines.
 
 The Servy codebase has grown to around **23,000 lines of code**, not including unit tests, build scripts, or automation workflows. It’s a fairly large project that covers everything from the core logic and service management engine to the desktop app, CLI, and background service. Even though it has many parts, the code is organized into clear, separate projects to keep things maintainable and easy to understand. This structure makes it easier to work on specific features or fix bugs without affecting other parts of the system.
 
