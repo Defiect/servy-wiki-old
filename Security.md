@@ -4,6 +4,16 @@ Servy securely encrypts stored passwords and environment variables using AES enc
 
 The AES encryption key and initialization vector (IV) are protected using Windows DPAPI with the `LocalMachine` scope. This ensures the key and IV can only be decrypted and used on the same machine where they were created.
 
+## Security Model & Limitations
+
+Servy manages service definitions and related state in a shared configuration directory under `%ProgramData%\Servy`. All accounts running Servy services must have full access to `%ProgramData%\Servy`.
+
+Servy does not implement isolation between different Windows accounts or services that share this configuration directory. In practice this means:
+
+* Any account with write access to `%ProgramData%\Servy` may be able to influence the configuration or behavior of other Servy-managed services on the same machine.
+* You should treat all accounts used to run Servy services that share this directory as being in the same trust boundary.
+* Servy is not intended for multi-tenant or hostile/untrusted workloads, or for scenarios where services running under different accounts must be strictly isolated from each other. If you require strict isolation between services, consider using separate machines/VMs or alternative mechanisms that enforce per-service isolation between Windows accounts.
+
 ## File Locations
 
 Servy stores the AES key and IV in the following files:
