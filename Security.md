@@ -18,7 +18,7 @@ Servy does not implement isolation between different Windows accounts or service
 
 Servy stores the AES key and IV in the following files:
 
-```powershell
+```
 # AES Key
 %ProgramData%\Servy\security\aes_key.dat
 
