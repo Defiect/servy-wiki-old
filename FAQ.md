@@ -86,5 +86,14 @@ Yes. While services usually run background tasks, Servy can also host GUI apps a
 If a service is already installed, you can update its configuration, such as description, executable path, user account, and other options, through Servy Manager. Simply open the service's configuration, make your changes, and click Install to apply them. Finally, restart the service to ensure all changes take effect.
 
 
-## How does Servy stops the app?
+## How does Servy stop the app?
 If the child process is a console app, Servy sends a `Ctrl+C` signal to stop it gracefully. It waits 10 seconds for the process to exit; if it doesn't, Servy forces a kill of the entire process tree. If the child process is not a console app, `Ctrl+C` is not sent. Servy attempts a graceful shutdown by closing the app, waits 10 seconds, and then forces a kill of the entire process tree if it hasn't exited.
+
+
+## Does Servy support ClickOnce-like update behavior?
+
+Servy supports ClickOnce-like update behavior in a service-safe way. Because it controls the full service lifecycle, you can stop the service cleanly, replace or switch binaries, and start it again automatically. This can be driven by a PowerShell script, an external updater, or a pre-launch hook that checks for updates before the service starts.
+
+Servy also exposes both a CLI and a PowerShell module, which makes this straightforward to automate. You can stop the service, update the executable or script that the service runs, and start it again using a few scripted commands. This works the same whether the service runs a compiled binary or a PowerShell script, and it does not require any interactive session.
+
+This approach works reliably in non-interactive environments, starts at boot, and fits well with automation and CI/CD pipelines. In practice, it gives you the same end result people expect from ClickOnce, automatic updates with minimal effort, but implemented in a way that is appropriate for always-running background services rather than desktop applications.
