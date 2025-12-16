@@ -1,6 +1,6 @@
 ## Overview
 
-Servy securely encrypts stored passwords using AES encryption.
+Servy securely encrypts stored passwords and environment variables using AES encryption.
 
 The AES encryption key and initialization vector (IV) are protected using Windows DPAPI with the `LocalMachine` scope. This ensures the key and IV can only be decrypted and used on the same machine where they were created.
 
