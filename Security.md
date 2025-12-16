@@ -6,7 +6,7 @@ The AES encryption key and initialization vector (IV) are protected using Window
 
 ## Security Model & Limitations
 
-Servy manages service definitions and related state in a shared configuration directory under `%ProgramData%\Servy`. All accounts running Servy services must have full access to `%ProgramData%\Servy`.
+Servy manages service definitions and related state in a shared configuration directory under `%ProgramData%\Servy`. All accounts running Servy services must have write access to `%ProgramData%\Servy`.
 
 Servy does not implement isolation between different Windows accounts or services that share this configuration directory. In practice this means:
 
