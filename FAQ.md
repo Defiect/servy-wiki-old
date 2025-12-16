@@ -94,6 +94,8 @@ If the child process is a console app, Servy sends a `Ctrl+C` signal to stop it 
 
 Servy supports ClickOnce-like update behavior in a service-safe way. Because it controls the full service lifecycle, you can stop the service cleanly, replace or switch binaries, and start it again automatically. This can be driven by a PowerShell script, an external updater, or a pre-launch hook that checks for updates before the service starts.
 
+The recommended approach is to set a pre-launch hook from Servy desktop app/CLI/PowerSell module that checks for updates before the service starts. This ensures the update happens at a safe point, without file locking or race conditions, and without requiring a separate scheduled task or user session.
+
 Servy also exposes both a CLI and a PowerShell module, which makes this straightforward to automate. You can stop the service, update the executable or script that the service runs, and start it again using a few scripted commands. This works the same whether the service runs a compiled binary or a PowerShell script, and it does not require any interactive session.
 
 This approach works reliably in non-interactive environments, starts at boot, and fits well with automation and CI/CD pipelines. In practice, it gives you the same end result people expect from ClickOnce, automatic updates with minimal effort, but implemented in a way that is appropriate for always-running background services rather than desktop applications.
