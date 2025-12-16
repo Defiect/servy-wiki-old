@@ -20,10 +20,10 @@ Servy stores the AES key and IV in the following files:
 
 ```powershell
 # AES Key
-C:\ProgramData\Servy\security\aes_key.dat
+%ProgramData%\Servy\security\aes_key.dat
 
 # AES IV
-C:\ProgramData\Servy\security\aes_iv.dat
+%ProgramData%\Servy\security\aes_iv.dat
 ```
 
 ## Changing Keys
