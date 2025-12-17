@@ -32,6 +32,12 @@ To build and run either version locally, you will need:
 4. Restore NuGet packages
 5. Build the solution
 
+**Important:**
+
+For the `net48` version, the build must target the `x64` platform. `Any CPU` is not supported because the `SourceGear.sqlite3` package does not support `Any CPU` builds.
+
+For the `main` version, `Any CPU` builds are fully supported.
+
 ### Running the applications
 * To run the GUI version: set the startup project to `apps/Servy` and run
 * To run the Manager: set the startup project to `apps/Servy.Manager` and run
