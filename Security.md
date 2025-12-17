@@ -40,7 +40,7 @@ Only replace these files if:
 
 * **Backup first:** Keep a secure backup of the existing key and IV before making changes
 * **Restart required:** Restart the Servy app after modifying these files
-* **Restrict access:** Limit access to the `C:\ProgramData\Servy\security` folder so only trusted administrators can read/write these files
+* **Restrict access:** Limit access to the `%ProgramData%\Servy\security` folder so only trusted administrators can read/write these files
 * **Do not share across machines:** Because DPAPI `LocalMachine` scope is used, copying the files to another machine will not work
 
 ## Troubleshooting
