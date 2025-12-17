@@ -7,14 +7,14 @@ Once you install Servy, the CLI executable will be available at:
 C:\Program Files\Servy\servy-cli.exe
 ```
 
-Starting from v4.0, after installation, the Servy directory is automatically added to the system **PATH** environment variable. This allows you to run `servy-cli.exe` directly from any elevated Command Prompt or PowerShell session.
+After installation, the Servy directory is automatically added to the system **PATH** environment variable. This allows you to run `servy-cli.exe` directly from any elevated Command Prompt or PowerShell session.
 
 **Important:** If you face any issues with the CLI in automated or non-interactive environments (e.g., CI/CD, Ansible, WinRM), use `--quiet` or `-q` options to suppress interactive output such as spinners or loading animations.
 
 ## Basic Usage
 To get started, open a command prompt or PowerShell window, navigate to the CLI folder, and run:
 ```
-PS C:\Program Files\Servy> .\servy-cli.exe help
+PS> servy-cli help
 Servy.CLI 1.0.0+8991a88b22fbe4e6ab547a6583da826efdfe2932
 Copyright © 2025 Akram El Assas. All rights reserved.
 
@@ -43,7 +43,7 @@ Copyright © 2025 Akram El Assas. All rights reserved.
 ## Command Help
 For detailed help on any command, append the command name after `--help`. For example, to get help for the `start` command:
 ```
-PS C:\Program Files\Servy> .\servy-cli start --help
+PS> servy-cli start --help
 Servy.CLI 1.0.0+98dbe218852cc1ca08a0734aee4003a039dae976
 Copyright © 2025 Akram El Assas. All rights reserved.
 
@@ -60,7 +60,7 @@ Copyright © 2025 Akram El Assas. All rights reserved.
 The main command for installing a Windows service is `install`. Here is its detailed usage:
 
 ```
-PS C:\Program Files\Servy> .\servy-cli.exe install --help
+PS> servy-cli install --help
 Servy.CLI 4.0.0+2803e7f199fecf937d0830a5aa71deb90c324521
 Copyright © 2025 Akram El Assas. All rights reserved.
 
@@ -238,7 +238,7 @@ Copyright © 2025 Akram El Assas. All rights reserved.
 
 Below is an example usage of the `install` command:
 ````powershell
-.\servy-cli install `
+servy-cli install `
   --quiet `
   --name="My NodeJS Service" `
   --description="My NodeJS Server" `
@@ -264,7 +264,7 @@ Below is an example usage of the `install` command:
 
 Below is an example usage of the `install` command with a pre-launch script:
 ```powershell
-  .\servy-cli install `
+  servy-cli install `
   --quiet `
   --name="MyLegacyService" `
   --description="Runs legacy app with dynamic config" `
