@@ -1,6 +1,6 @@
 ## Running an Executable as a Service
 
-**Important:** If the service does not run under `LocalSystem`, ensure that the account running the service has write access to `%ProgramData%\Servy`.
+**Important:** If the service does not run under `LocalSystem`, `LocalService` or `NetworkService`, ensure that the account running the service has write access to `%ProgramData%\Servy`.
 
 1. Open **Servy**.  
 2. Fill in the service details:  
